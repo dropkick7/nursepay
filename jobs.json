@@ -9,7 +9,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/2331",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "RN"
   },
   {
@@ -22,7 +22,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/5267",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "CRNA"
   },
   {
@@ -35,7 +35,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/576",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "CRNA"
   },
   {
@@ -48,7 +48,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/4533",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": null
   },
   {
@@ -61,7 +61,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/5045",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "NP"
   },
   {
@@ -74,7 +74,20 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/3293",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
+    "rateKey": "NP"
+  },
+  {
+    "hospital": "UCSF",
+    "role": "APRN",
+    "title": "Nurse Practitioner PD - UCSF Department of Psychiatry and Behavioral Sciences",
+    "city": "San Francisco",
+    "shift": "Variable",
+    "length": "12",
+    "workStyle": "Onsite",
+    "pay": "",
+    "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/5684",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "NP"
   },
   {
@@ -87,7 +100,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/3562",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "RN"
   },
   {
@@ -100,7 +113,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/3519",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "RN"
   },
   {
@@ -113,7 +126,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/Oakland-CA-United-States/5624",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "RN"
   },
   {
@@ -126,7 +139,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/2796",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "RN"
   },
   {
@@ -139,7 +152,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/Oakland-CA-United-States/3901",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "RN"
   },
   {
@@ -152,7 +165,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/Oakland-CA-United-States/5379",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "RN"
   },
   {
@@ -165,7 +178,7 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/Oakland-CA-United-States/4864",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "RN"
   },
   {
@@ -178,8 +191,47 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/2507",
-    "pulled": "2026-11-22T18:14:42.000Z",
+    "pulled": "2026-11-28T04:39:58.000Z",
     "rateKey": "CRNASr"
+  },
+  {
+    "hospital": "Sutter",
+    "role": "APRN",
+    "title": "Nurse Practitioner-ICU Per Diem, Mission Bernal Campus",
+    "city": "San Francisco",
+    "shift": "Variable",
+    "length": "12",
+    "workStyle": "Onsite",
+    "pay": "$98.38 to $142.64/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-134795/Nurse-Practitioner-ICU-Per-Diem-Mission-Bernal-Campus",
+    "pulled": "2026-11-28T12:02:50.000Z",
+    "rateKey": null
+  },
+  {
+    "hospital": "Sutter",
+    "role": "RN",
+    "title": "Staff Nurse II, MSICU",
+    "city": "San Francisco",
+    "shift": "Noc",
+    "length": "12",
+    "workStyle": "Onsite",
+    "pay": "$87.46 to $118.34/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-140184/Staff-Nurse-II-MSICU",
+    "pulled": "2026-11-28T12:02:50.000Z",
+    "rateKey": "RN"
+  },
+  {
+    "hospital": "Sutter",
+    "role": "RN",
+    "title": "Staff Nurse II, 9 East Oncology",
+    "city": "San Francisco",
+    "shift": "Noc",
+    "length": "8",
+    "workStyle": "Onsite",
+    "pay": "$84.50 to $114.34/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-139429/Staff-Nurse-II-9-East-Oncology",
+    "pulled": "2026-11-28T12:02:50.000Z",
+    "rateKey": "RN"
   },
   {
     "hospital": "Sutter",
@@ -191,7 +243,7 @@
     "workStyle": "Onsite",
     "pay": "$87.46 to $118.34/hr",
     "url": "https://jobs.sutterhealth.org/us/en/job/R-143940/Staff-Nurse-II-Surgery",
-    "pulled": "2026-11-23T02:08:51.000Z",
+    "pulled": "2026-11-28T12:02:50.000Z",
     "rateKey": "RN"
   },
   {
@@ -204,7 +256,7 @@
     "workStyle": "Onsite",
     "pay": "$81.26 to $109.95/hr",
     "url": "https://jobs.sutterhealth.org/us/en/job/R-142603/Staff-Nurse-II-Cardiology-EKG",
-    "pulled": "2026-11-23T02:08:51.000Z",
+    "pulled": "2026-11-28T12:02:50.000Z",
     "rateKey": "RN"
   },
   {
@@ -217,20 +269,7 @@
     "workStyle": "Onsite",
     "pay": "$104.86 to $146.80/hr",
     "url": "https://jobs.sutterhealth.org/us/en/job/R-145291/Nursing-Administrative-Supervisor",
-    "pulled": "2026-11-23T02:08:51.000Z",
-    "rateKey": "RN"
-  },
-  {
-    "hospital": "Sutter",
-    "role": "RN",
-    "title": "Nursing Administrative Supervisor",
-    "city": "Santa Rosa",
-    "shift": "Variable",
-    "length": "8",
-    "workStyle": "Onsite",
-    "pay": "$99.87 to $139.81/hr",
-    "url": "https://jobs.sutterhealth.org/us/en/job/R-145091/Nursing-Administrative-Supervisor",
-    "pulled": "2026-11-23T02:08:51.000Z",
+    "pulled": "2026-11-28T12:02:50.000Z",
     "rateKey": "RN"
   },
   {
@@ -243,7 +282,7 @@
     "workStyle": "Onsite",
     "pay": "$68.73 to $94.00/hr",
     "url": "https://jobs.sutterhealth.org/us/en/job/R-141203/Registered-Nurse-II-Birthing-Center",
-    "pulled": "2026-11-23T02:08:51.000Z",
+    "pulled": "2026-11-28T12:02:50.000Z",
     "rateKey": "RN"
   },
   {
@@ -256,20 +295,7 @@
     "workStyle": "Onsite",
     "pay": "$87.46 to $118.34/hr",
     "url": "https://jobs.sutterhealth.org/us/en/job/R-140183/Staff-Nurse-II-MSICU",
-    "pulled": "2026-11-23T02:08:51.000Z",
-    "rateKey": "RN"
-  },
-  {
-    "hospital": "Sutter",
-    "role": "RN",
-    "title": "Nursing Administrative Supervisor",
-    "city": "Santa Rosa",
-    "shift": "Variable",
-    "length": "8",
-    "workStyle": "Onsite",
-    "pay": "$99.87 to $139.81/hr",
-    "url": "https://jobs.sutterhealth.org/us/en/job/R-145093/Nursing-Administrative-Supervisor",
-    "pulled": "2026-11-23T02:08:51.000Z",
+    "pulled": "2026-11-28T12:02:50.000Z",
     "rateKey": "RN"
   },
   {
@@ -282,59 +308,20 @@
     "workStyle": "Onsite",
     "pay": "$86.79 to $121.51/hr",
     "url": "https://jobs.sutterhealth.org/us/en/job/R-146272/Nursing-Administrative-Supervisor",
-    "pulled": "2026-11-23T02:08:51.000Z",
+    "pulled": "2026-11-28T12:02:50.000Z",
     "rateKey": "RN"
   },
   {
     "hospital": "Sutter",
     "role": "RN",
-    "title": "Ambulatory Services RN II, Preop/PACU Per Diem",
-    "city": "Los Altos",
-    "shift": "Variable",
-    "length": "8",
-    "workStyle": "Onsite",
-    "pay": "$86.27 to $120.77/hr",
-    "url": "https://jobs.sutterhealth.org/us/en/job/R-144405/Ambulatory-Services-RN-II-Preop-PACU-Per-Diem",
-    "pulled": "2026-11-23T02:08:51.000Z",
-    "rateKey": "RN"
-  },
-  {
-    "hospital": "Sutter",
-    "role": "RN",
-    "title": "Ambulatory Services Nurse II, PACU Admissions Per Diem",
-    "city": "San Carlos",
+    "title": "Staff Nurse II, Lactation Consultant",
+    "city": "Santa Rosa",
     "shift": "Day",
-    "length": "8",
+    "length": "12",
     "workStyle": "Onsite",
-    "pay": "$86.27 to $120.77/hr",
-    "url": "https://jobs.sutterhealth.org/us/en/job/R-145745/Ambulatory-Services-Nurse-II-PACU-Admissions-Per-Diem",
-    "pulled": "2026-11-23T02:08:51.000Z",
-    "rateKey": "RN"
-  },
-  {
-    "hospital": "Sutter",
-    "role": "RN",
-    "title": "Ambulatory Services Nurse II, Preop/PACU Nights, Per Diem",
-    "city": "San Jose",
-    "shift": "Variable",
-    "length": "8",
-    "workStyle": "Onsite",
-    "pay": "$86.27 to $120.77/hr",
-    "url": "https://jobs.sutterhealth.org/us/en/job/R-131560/Ambulatory-Services-Nurse-II-Preop-PACU-Nights-Per-Diem",
-    "pulled": "2026-11-23T02:08:51.000Z",
-    "rateKey": "RN"
-  },
-  {
-    "hospital": "Sutter",
-    "role": "RN",
-    "title": "Ambulatory Services Nurse II, Preop/PACU Nights, Per Diem",
-    "city": "San Jose",
-    "shift": "Variable",
-    "length": "8",
-    "workStyle": "Onsite",
-    "pay": "$86.27 to $120.77/hr",
-    "url": "https://jobs.sutterhealth.org/us/en/job/R-131565/Ambulatory-Services-Nurse-II-Preop-PACU-Nights-Per-Diem",
-    "pulled": "2026-11-23T02:08:51.000Z",
+    "pay": "$80.00 to $106.14/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-146613/Staff-Nurse-II-Lactation-Consultant",
+    "pulled": "2026-11-28T12:02:50.000Z",
     "rateKey": "RN"
   },
   {
@@ -347,59 +334,124 @@
     "workStyle": "Onsite",
     "pay": "",
     "url": "https://jobs.sutterhealth.org/us/en/job/R-146017/Registered-Nurse-Birthing-Center",
-    "pulled": "2026-11-23T02:08:51.000Z",
+    "pulled": "2026-11-28T12:02:50.000Z",
     "rateKey": "RN"
   },
   {
-    "hospital": "Kaiser",
-    "role": "APRN",
-    "title": "Certified Nurse Midwife",
-    "city": "Vallejo",
-    "shift": "Variable",
-    "length": "24",
+    "hospital": "Sutter",
+    "role": "RN",
+    "title": "Staff Nurse II, Perinatal",
+    "city": "Santa Cruz",
+    "shift": "Noc",
+    "length": "8",
     "workStyle": "Onsite",
-    "pay": "",
-    "url": "https://www.kaiserpermanentejobs.org/job/vallejo/certified-nurse-midwife/641/103491617552",
-    "pulled": "2026-11-23T02:08:51.000Z",
-    "rateKey": null
+    "pay": "$126.50 to $126.50/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-146830/Staff-Nurse-II-Perinatal",
+    "pulled": "2026-11-28T12:02:50.000Z",
+    "rateKey": "RN"
   },
   {
-    "hospital": "Kaiser",
-    "role": "APRN",
-    "title": "CRNA",
-    "city": "Oakland",
-    "shift": "Variable",
-    "length": "24",
+    "hospital": "Sutter",
+    "role": "RN",
+    "title": "Registered Nurse II, Medical Surgical",
+    "city": "San Francisco",
+    "shift": "Eve",
+    "length": "8",
     "workStyle": "Onsite",
-    "pay": "",
-    "url": "https://www.kaiserpermanentejobs.org/job/oakland/crna/641/101632731040",
-    "pulled": "2026-11-23T02:08:51.000Z",
-    "rateKey": null
+    "pay": "$89.55 to $104.14/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-146704/Registered-Nurse-II-Medical-Surgical",
+    "pulled": "2026-11-28T12:02:50.000Z",
+    "rateKey": "RN"
   },
   {
-    "hospital": "Kaiser",
-    "role": "APRN",
-    "title": "Certified Nurse Midwife",
-    "city": "San Leandro",
-    "shift": "Variable",
-    "length": "24",
+    "hospital": "Sutter",
+    "role": "RN",
+    "title": "Staff Nurse II, Intensive Care Unit",
+    "city": "Santa Rosa",
+    "shift": "Day",
+    "length": "12",
     "workStyle": "Onsite",
-    "pay": "",
-    "url": "https://www.kaiserpermanentejobs.org/job/san-leandro/certified-nurse-midwife/641/102525724656",
-    "pulled": "2026-11-23T02:08:51.000Z",
-    "rateKey": null
+    "pay": "$77.29 to $102.55/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-139772/Staff-Nurse-II-Intensive-Care-Unit",
+    "pulled": "2026-11-28T12:02:50.000Z",
+    "rateKey": "RN"
+  },
+  {
+    "hospital": "Sutter",
+    "role": "RN",
+    "title": "Staff Nurse II, Intensive Care Unit",
+    "city": "Santa Rosa",
+    "shift": "Day",
+    "length": "12",
+    "workStyle": "Onsite",
+    "pay": "$77.29 to $102.55/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-141206/Staff-Nurse-II-Intensive-Care-Unit",
+    "pulled": "2026-11-28T12:02:50.000Z",
+    "rateKey": "RN"
+  },
+  {
+    "hospital": "Sutter",
+    "role": "RN",
+    "title": "Nursing Administrative Supervisor",
+    "city": "Santa Rosa",
+    "shift": "Variable",
+    "length": "8",
+    "workStyle": "Onsite",
+    "pay": "$99.87 to $139.81/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-145093/Nursing-Administrative-Supervisor",
+    "pulled": "2026-11-28T12:02:50.000Z",
+    "rateKey": "RN"
+  },
+  {
+    "hospital": "Sutter",
+    "role": "RN",
+    "title": "Nursing Administrative Supervisor",
+    "city": "Santa Rosa",
+    "shift": "Variable",
+    "length": "8",
+    "workStyle": "Onsite",
+    "pay": "$99.87 to $139.81/hr",
+    "url": "https://jobs.sutterhealth.org/us/en/job/R-145091/Nursing-Administrative-Supervisor",
+    "pulled": "2026-11-28T12:02:50.000Z",
+    "rateKey": "RN"
   },
   {
     "hospital": "SF DPH (ZSFG)",
     "role": "RN",
     "title": "Per Diem Registered Nurse - All Specialties (DPH)",
-    "city": "San Francisco, CA",
+    "city": "San Francisco",
     "shift": "Not specified",
     "length": "Not specified",
     "workStyle": "Onsite",
     "pay": "$105.63 to $141.43/hr",
     "url": "https://careers.sf.gov/role/?id=3743990015109685",
-    "pulled": "",
+    "pulled": "2026-11-28T13:08:58.000Z",
     "rateKey": null
+  },
+  {
+    "hospital": "Kaiser",
+    "role": "RN",
+    "title": "Nurse Case Manager II",
+    "city": "Novato",
+    "shift": "Day",
+    "length": "8",
+    "workStyle": "Variable",
+    "pay": "$100 to $115.28 /hr",
+    "url": "https://www.kaiserpermanentejobs.org/job/novato/nurse-case-manager-ii/641/102632039088",
+    "pulled": "2026-11-29T08:00:00.000Z",
+    "rateKey": "StaffNurseII"
+  },
+  {
+    "hospital": "Kaiser",
+    "role": "RN",
+    "title": "Nurse Case Manager II - Skilled Nursing Facility",
+    "city": "Novato",
+    "shift": "Day",
+    "length": "8",
+    "workStyle": "Variable",
+    "pay": "$100 to $115.28 /hr",
+    "url": "https://www.kaiserpermanentejobs.org/job/novato/nurse-case-manager-ii-skilled-nursing-facility/641/102568241440",
+    "pulled": "2026-11-29T08:00:00.000Z",
+    "rateKey": "StaffNurseII"
   }
 ]
