@@ -453,5 +453,31 @@
     "url": "https://www.kaiserpermanentejobs.org/job/novato/nurse-case-manager-ii-skilled-nursing-facility/641/102568241440",
     "pulled": "2026-11-29T08:00:00.000Z",
     "rateKey": "StaffNurseII"
+  },
+  {
+    "hospital": "Kaiser",
+    "role": "RN",
+    "title": "Staff Nurse II - Lactation - Oakland, Per Diem",
+    "city": "Oakland",
+    "shift": "Day",
+    "length": "8",
+    "workStyle": "Onsite",
+    "pay": "$112.18 to $133.26/hr",
+    "url": "https://www.kaiserpermanentejobs.org/job/oakland/staff-nurse-ii-lactation-oakland-per-diem/641/102482054176",
+    "pulled": "2026-11-29T08:00:00.000Z",
+    "rateKey": "StaffNurseII"
+  },
+  {
+    "hospital": "Kaiser",
+    "role": "RN",
+    "title": "Staff Nurse II - Roseville Wound Care - Per Diem",
+    "city": "Roseville",
+    "shift": "Day",
+    "length": "8",
+    "workStyle": "Onsite",
+    "pay": "$112.18 to $133.26/hr",
+    "url": "https://www.kaiserpermanentejobs.org/job/roseville/staff-nurse-ii-roseville-wound-care-per-diem/641/102876905376",
+    "pulled": "2026-11-29T08:00:00.000Z",
+    "rateKey": "StaffNurseII"
   }
 ]
