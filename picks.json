@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-23T15:20:09",
+  "generated_at": "2026-11-29T10:10:49",
   "picks": [
     {
-      "ticked": false,
+      "ticked": true,
       "hospital": "UCSF",
       "title": "Nurse Anesthetist SR PD",
       "city": "San Francisco",
@@ -12,7 +12,7 @@
       "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/5267"
     },
     {
-      "ticked": false,
+      "ticked": true,
       "hospital": "Sutter",
       "title": "Ambulatory Services RN II, Preop/PACU Per Diem",
       "city": "Los Altos",
@@ -22,7 +22,7 @@
       "url": "https://jobs.sutterhealth.org/us/en/job/R-144405/Ambulatory-Services-RN-II-Preop-PACU-Per-Diem"
     },
     {
-      "ticked": false,
+      "ticked": true,
       "hospital": "Sutter",
       "title": "Staff Nurse II, Surgery",
       "city": "San Francisco",
@@ -32,7 +32,7 @@
       "url": "https://jobs.sutterhealth.org/us/en/job/R-143940/Staff-Nurse-II-Surgery"
     },
     {
-      "ticked": false,
+      "ticked": true,
       "hospital": "Sutter",
       "title": "Staff Nurse II, MSICU",
       "city": "San Francisco",
@@ -42,7 +42,7 @@
       "url": "https://jobs.sutterhealth.org/us/en/job/R-140183/Staff-Nurse-II-MSICU"
     },
     {
-      "ticked": false,
+      "ticked": true,
       "hospital": "UCSF",
       "title": "Per Diem Nurse - Weill Infusion",
       "city": "San Francisco",
@@ -52,7 +52,7 @@
       "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/3562"
     },
     {
-      "ticked": false,
+      "ticked": true,
       "hospital": "UCSF",
       "title": "Per-Diem Registered Nurse - Vascular Access",
       "city": "San Francisco",
