@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://nursepay.co/nurse-pay-vs-rent-bay-area.html">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bay Area RN Pay vs. Rent: Can a Nurse Actually Afford to Live Here? | NursePay</title>
+  <meta name="description" content="Real nurse hourly pay vs. 2BR median rent across Bay Area cities — Oakland, San Francisco, San Jose, Fremont, and more. See how many hours you work just to cover rent." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #3461FF; --teal-dark: #2347E0; --teal-light: #EEF2FF;
+      --text: #1a1a1a; --text-mid: #444; --text-muted: #777;
+      --border: #e5e5e5; --bg: #ffffff; --bg-soft: #f9f9f9;
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); font-size: 15px; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: 'Roboto Mono', monospace; }
+
+    /* ---- nav ---- */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 60px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 100; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; color: var(--teal); letter-spacing: -0.3px; }
+    .logo svg { width: 28px; height: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+    .nav-links a { font-size: 14px; color: var(--text-mid); font-weight: 500; transition: color 0.15s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links .btn-nav { background: var(--teal); color: #fff; padding: 6px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+    .nav-links .btn-nav:hover { background: var(--teal-dark); color: #fff; }
+    .nav-links .btn-nav-outline { border: 1.5px solid var(--teal); color: var(--teal); padding: 5px 15px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+    .nav-links .btn-nav-outline:hover { background: var(--teal-light); }
+    .has-dropdown { position: relative; padding: 19px 0; }
+    .has-dropdown > a::after { content: " \25BE"; font-size: 11px; }
+    .dropdown { display: none; position: absolute; top: 100%; left: -12px; min-width: 190px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 0; box-shadow: 0 6px 20px rgba(0,0,0,0.08); list-style: none; z-index: 101; }
+    .dropdown a { display: block; padding: 8px 16px; white-space: nowrap; }
+    .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { display: block; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
+    .mobile-menu { display: none; position: absolute; top: 60px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 0.75rem 1.5rem 1rem; z-index: 99; flex-direction: column; }
+    .mobile-menu a { display: block; padding: 0.65rem 0; font-size: 15px; font-weight: 500; color: var(--text-mid); border-bottom: 1px solid var(--border); }
+    .mobile-menu a:last-child { border-bottom: none; color: var(--text-mid); font-weight: 500; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a.m-btn { text-align: center; border-radius: 8px; padding: 0.7rem 1rem; margin: 0.4rem 0; border-bottom: none; font-weight: 600; }
+    .mobile-menu a.m-btn-fill { background: var(--teal); color: #fff; }
+    .mobile-menu a.m-btn-outline { border: 1.5px solid var(--teal); color: var(--teal); }
+    .mobile-menu .m-label { display: block; padding: 0.9rem 0 0.2rem; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    @media (max-width: 1060px) { .nav-links { display: none; } .hamburger { display: flex; } }
+
+    /* ---- post layout ---- */
+    .hero { max-width: 720px; margin: 0 auto; padding: 3.5rem 2rem 2rem; }
+    .hero .kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 0.6rem; }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.18; letter-spacing: -0.5px; margin-bottom: 1rem; }
+    .hero .byline { font-size: 13.5px; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .hero .lede { font-size: 1.1rem; color: var(--text-mid); line-height: 1.65; border-left: 3px solid var(--teal); padding-left: 1.1rem; margin-bottom: 2rem; }
+
+    .post { max-width: 720px; margin: 0 auto; padding: 0 2rem 4rem; }
+    .post h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.2px; margin: 2.4rem 0 0.75rem; }
+    .post h3 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 0.5rem; color: var(--text); }
+    .post p { color: var(--text-mid); margin-bottom: 1rem; line-height: 1.72; }
+    .post p strong { color: var(--text); font-weight: 600; }
+    .post a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ---- city table ---- */
+    .tbl-wrap { overflow-x: auto; margin: 1.5rem 0; }
+    .city-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .city-tbl th { background: var(--bg-soft); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--border); white-space: nowrap; }
+    .city-tbl td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .city-tbl tr:hover td { background: var(--bg-soft); }
+    .city-tbl .city-name { font-weight: 600; color: var(--text); }
+    .city-tbl .mono { font-size: 13.5px; }
+    .bar-cell { min-width: 120px; }
+    .bar-track { background: #f0f0f0; border-radius: 999px; height: 7px; width: 100%; overflow: hidden; }
+    .bar-fill { height: 7px; border-radius: 999px; }
+    .pill { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .pill-green { background: #e6f9f0; color: #1a7a4a; }
+    .pill-yellow { background: #fff8e1; color: #8a6a00; }
+    .pill-red { background: #fdeaea; color: #a01010; }
+
+    /* ---- math box ---- */
+    .math-box { background: var(--teal-light); border: 1px solid #c5d4ff; border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; font-size: 14px; }
+    .math-box .title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 0.6rem; }
+    .math-box .line { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #d8e4ff; }
+    .math-box .line:last-child { border-bottom: none; font-weight: 700; color: var(--text); }
+    .math-box .line span:first-child { color: var(--text-mid); }
+    .math-box .line span:last-child { font-family: 'Roboto Mono', monospace; }
+
+    /* ---- callout ---- */
+    .callout { background: var(--bg-soft); border-left: 3px solid var(--border); padding: 1rem 1.25rem; margin: 1.5rem 0; font-size: 14px; color: var(--text-mid); border-radius: 0 6px 6px 0; }
+    .callout strong { color: var(--text); }
+
+    /* ---- CTA ---- */
+    .cta-block { background: var(--teal); border-radius: 12px; padding: 2rem; margin: 2.5rem 0; text-align: center; color: #fff; }
+    .cta-block p { color: rgba(255,255,255,0.85); font-size: 15px; margin-bottom: 1rem; }
+    .cta-block a { display: inline-block; background: #fff; color: var(--teal); font-weight: 700; padding: 10px 24px; border-radius: 8px; font-size: 14px; }
+    .cta-block a:hover { background: #eef2ff; }
+    .cta-block h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+
+    /* ---- see also ---- */
+    .see-also { border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 2rem; font-size: 13.5px; }
+    .see-also strong { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); display: block; margin-bottom: 0.5rem; }
+    .see-also a { display: inline-block; color: var(--teal); margin-right: 1.5rem; }
+
+    /* ---- sources ---- */
+    .sources { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+    .sources strong { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.5rem; }
+    .sources li { margin-left: 1.2rem; margin-bottom: 0.3rem; }
+
+    @media (max-width: 600px) {
+      .hero, .post { padding-left: 1rem; padding-right: 1rem; }
+      .city-tbl th, .city-tbl td { padding: 9px 10px; }
+      .bar-cell { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#3461FF"/><path d="M7 20V10l7-3 7 3v10" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 20v-5h6v5" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    NursePay
+  </a>
+  <ul class="nav-links">
+    <li><a href="submit.html" class="btn-nav">Share Your Pay</a></li>
+    <li><a href="browse.html" class="btn-nav-outline">Browse Pay</a></li>
+    <li class="has-dropdown">
+      <a href="california.html">California Nurse Pay</a>
+      <ul class="dropdown">
+        <li><a href="california.html">Compare Hospitals</a></li>
+        <li><a href="california-nurse-salary.html">Salary by City</a></li>
+        <li><a href="contracts.html">Wage Tables</a></li>
+        <li><a href="nurse-pay-vs-rent-bay-area.html" style="color:var(--teal);font-weight:600;">Pay vs. Rent</a></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <a href="per-diem.html">Per Diem Jobs</a>
+      <ul class="dropdown">
+        <li><a href="per-diem.html">Bay Area Shifts</a></li>
+        <li><a href="per-diem-agencies.html">Agency Directory</a></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <a href="stories.html">From Real Nurses</a>
+      <ul class="dropdown">
+        <li><a href="stories.html">Nurse Stories</a></li>
+        <li><a href="per-diem-agency-experience.html">Agency Experience</a></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <a href="#">About Me</a>
+      <ul class="dropdown">
+        <li><a href="index.html#about">About NursePay</a></li>
+      </ul>
+    </li>
+  </ul>
+  <button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu">
+  <span class="m-label">California Nurse Pay</span>
+  <a href="california.html">Compare Hospitals</a>
+  <a href="california-nurse-salary.html">Salary by City</a>
+  <a href="contracts.html">Wage Tables</a>
+  <a href="nurse-pay-vs-rent-bay-area.html">Pay vs. Rent</a>
+  <span class="m-label">Per Diem Jobs</span>
+  <a href="per-diem.html">Bay Area Shifts</a>
+  <a href="per-diem-agencies.html">Agency Directory</a>
+  <span class="m-label">From Real Nurses</span>
+  <a href="stories.html">Nurse Stories</a>
+  <a href="per-diem-agency-experience.html">Agency Experience</a>
+  <a href="submit.html" class="m-btn m-btn-fill">Share Your Pay</a>
+  <a href="browse.html" class="m-btn m-btn-outline">Browse Pay</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="kicker">Bay Area · Pay vs. Rent</div>
+  <h1>Can a Bay Area nurse actually afford to live here?</h1>
+  <div class="byline">NursePay · December 2026 · Based on anonymous nurse submissions + Apartment List rent data</div>
+  <div class="lede">
+    Bay Area nurses earn some of the highest RN wages in the country. But rent is also among the highest in the country. This post runs the actual math — city by city — so you can see how many hours a 36-hour-week nurse works just to pay rent.
+  </div>
+</div>
+
+<!-- POST BODY -->
+<div class="post">
+
+  <p>The Bay Area is both the best and worst place to be a nurse. Best, because union contracts here — Kaiser, UCSF, Sutter — have pushed RN wages higher than almost anywhere else in the country. Worst, because a two-bedroom apartment in San Francisco now costs more per month than many nurses in other states earn in a month.</p>
+
+  <p>So what does the math actually look like? We pulled real nurse pay submissions from NursePay alongside December 2026 rent data from Apartment List to build this city-by-city comparison.</p>
+
+  <h2>The city-by-city breakdown</h2>
+
+  <p>The table below uses <strong>median hourly pay from nurse submissions</strong> on this site, and <strong>median 2-bedroom rent</strong> from Apartment List's December 2026 report. Monthly income assumes a standard 36-hour week (156 hours/month), gross, before taxes.</p>
+
+  <div class="tbl-wrap">
+    <table class="city-tbl" id="cityRentTable">
+      <thead>
+        <tr>
+          <th>City</th>
+          <th>Median RN pay</th>
+          <th>Gross/mo <small style="font-weight:400;text-transform:none;">(36 hr/wk)</small></th>
+          <th>Median 2BR rent</th>
+          <th>Rent share</th>
+          <th class="bar-cell"></th>
+          <th>Hours to cover rent</th>
+        </tr>
+      </thead>
+      <tbody id="cityRows"></tbody>
+    </table>
+  </div>
+
+  <p style="font-size:13px; color: var(--text-muted); margin-top: -0.5rem;">Nurse pay: median from NursePay submissions (n varies; see <a href="california-nurse-salary.html">salary by city</a> for counts). Rent: Apartment List December 2026 median 2BR.</p>
+
+  <h2>What the numbers mean</h2>
+
+  <p>The standard rule of thumb is that rent should be no more than 30% of gross income. By that measure, <strong>Oakland is the only major Bay Area city where the median nurse submission clears that bar</strong> — a $90/hr RN bringing in roughly $14,040/month gross is paying about 18% of income on a median 2BR.</p>
+
+  <p>San Francisco is tighter. At the submission median of $80/hr, the monthly gross is $12,480, and the median 2BR runs $4,512 — that's <strong>36% of gross pay, before taxes</strong>. After federal and state taxes, it's closer to half of take-home.</p>
+
+  <p>San Jose looks like the sweet spot on paper: a $100/hr median and $3,240 rent puts rent at 24% of gross. But the submission count for San Jose is small (n=3), so treat that median with caution.</p>
+
+  <h2>The contract rate changes everything</h2>
+
+  <p>The submission medians above include all RNs — per diem, staff, new grads, travelers. If you're a year-5 Kaiser or UCSF staff nurse, the picture looks different:</p>
+
+  <div class="math-box">
+    <div class="title">Kaiser Oakland — Year 5 RN (CNA contract, Jan 2026)</div>
+    <div class="line"><span>Hourly rate (step 5)</span><span>$131.30/hr</span></div>
+    <div class="line"><span>Monthly gross (36 hr/wk, 156 hrs)</span><span>$20,483</span></div>
+    <div class="line"><span>Median 2BR rent — Oakland</span><span>$2,580/mo</span></div>
+    <div class="line"><span>Rent as % of gross</span><span>13%</span></div>
+  </div>
+
+  <div class="math-box">
+    <div class="title">UCSF — Step 4.5 RN (CRONA contract, 2026)</div>
+    <div class="line"><span>Hourly rate (step 4.5)</span><span>$128.21/hr</span></div>
+    <div class="line"><span>Monthly gross (36 hr/wk, 156 hrs)</span><span>$19,961</span></div>
+    <div class="line"><span>Median 2BR rent — San Francisco</span><span>$4,512/mo</span></div>
+    <div class="line"><span>Rent as % of gross</span><span>23%</span></div>
+  </div>
+
+  <p>A year-5 Kaiser nurse in Oakland earning $131/hr — the kind of rate that shows up in the high end of our submissions — is paying about 13 cents of every gross dollar on a median 2BR. That's objectively strong. The challenge is getting there: year 1 at Kaiser pays $112.19/hr, still excellent, but the rent math is tighter early in your career.</p>
+
+  <h2>The new grad reality</h2>
+
+  <p>The harder math is for new grads. A new RN not yet hired into a union hospital might be working at a non-contract facility for $50–$65/hr — rates that do show up in NursePay submissions from the Bay. At $57/hr gross, the monthly income on a 36-hour week is about $8,892. A median SF 2BR at $4,512 eats <strong>51% of gross income</strong>. That's why so many Bay Area nurses share housing, commute from the East Bay or Peninsula, or stay with family.</p>
+
+  <div class="callout">
+    <strong>Oakland as a base:</strong> Several nurses in NursePay submissions listed Oakland as their city while working at UCSF or SF General. At Oakland rent levels ($2,580/mo median 2BR), even a $60/hr RN is spending only 29% of gross on housing — just under the 30% threshold.
+  </div>
+
+  <h2>What about Fremont and Walnut Creek?</h2>
+
+  <p>Further out in the East Bay, rent comes down meaningfully. Fremont's median 2BR is $3,023 (Apartment List, Dec 2026) and Walnut Creek runs about $3,254 (Zumper, Dec 2026). The tradeoff is commute — Fremont BART to UCSF Parnassus is not trivial — but for nurses working evening or overnight shifts who can avoid rush hour, the math is compelling.</p>
+
+  <p>We don't have enough NursePay submissions yet from Fremont or Walnut Creek to report a reliable city-level median. If you work at Washington Hospital (Fremont) or John Muir (Walnut Creek), <a href="submit.html">adding your pay</a> helps build that picture.</p>
+
+  <h2>The bottom line</h2>
+
+  <p>Bay Area nurses are not suffering on paper — $70–$130+/hr wages are real, and union contracts protect those rates. But the rent math is unforgiving, especially early in a career or at non-union facilities. The cities where nursing pay most clearly outpaces rent: Oakland (especially for Kaiser or Highland nurses), and the South Bay for anyone at UCSF, Stanford, or large Santa Clara health systems.</p>
+
+  <p>The most strained market: San Francisco itself, where even experienced nurses at non-contract rates are spending 35–50% of gross on housing.</p>
+
+  <div class="cta-block">
+    <h3>What does rent look like for you?</h3>
+    <p>When you submit your pay, you can optionally add your 2BR rent. It helps nurses in your city see the real picture.</p>
+    <a href="submit.html">Add your pay + rent →</a>
+  </div>
+
+  <div class="see-also">
+    <strong>See also</strong>
+    <a href="california-nurse-salary.html">California salary by city →</a>
+    <a href="california.html">Compare hospitals →</a>
+    <a href="contracts.html">Wage tables →</a>
+    <a href="per-diem.html">Bay Area per diem shifts →</a>
+  </div>
+
+  <div class="sources">
+    <strong>Sources</strong>
+    <ul>
+      <li>Nurse pay: NursePay anonymous submissions, December 2026</li>
+      <li>2BR rent (SF, Oakland, San Jose, Fremont): <a href="https://www.apartmentlist.com/rent-report/ca/san-francisco" target="_blank" rel="noopener">Apartment List December 2026 Rent Report</a></li>
+      <li>2BR rent (Walnut Creek): <a href="https://www.zumper.com/rent-research/walnut-creek-ca" target="_blank" rel="noopener">Zumper, December 2026</a></li>
+      <li>Kaiser wage rates: Kaiser CNA Appendix A, effective January 2026 (5.25% increase)</li>
+      <li>UCSF wage rates: CRONA contract, 2026</li>
+    </ul>
+  </div>
+
+</div><!-- /post -->
+
+<script>
+// City data: [name, medianHourly, rent2br, rentSource]
+// monthlyGross = hourly * 156  (36 hr/wk * 52 / 12)
+// hours to cover rent = rent / hourly
+var CITIES = [
+  {city:'Oakland',       pay:90,   rent:2580, n:4},
+  {city:'San Jose',      pay:100,  rent:3240, n:3},
+  {city:'San Leandro',   pay:87,   rent:null, n:4},
+  {city:'Palo Alto',     pay:82,   rent:null, n:2},
+  {city:'San Francisco', pay:80,   rent:4512, n:32},
+  {city:'Fremont',       pay:null, rent:3023, n:0},
+  {city:'Walnut Creek',  pay:null, rent:3254, n:0},
+];
+
+var HRS_MO = 156; // 36hr/wk * 52wk / 12
+
+function rentPill(pct) {
+  if (pct === null) return '';
+  if (pct < 0.30) return '<span class="pill pill-green">' + Math.round(pct*100) + '% of gross</span>';
+  if (pct < 0.40) return '<span class="pill pill-yellow">' + Math.round(pct*100) + '% of gross</span>';
+  return '<span class="pill pill-red">' + Math.round(pct*100) + '% of gross</span>';
+}
+
+function barColor(pct) {
+  if (pct < 0.30) return '#1a9e62';
+  if (pct < 0.40) return '#e8a800';
+  return '#d64040';
+}
+
+function fmt(n) {
+  return '$' + n.toLocaleString();
+}
+
+(function buildTable() {
+  var tbody = document.getElementById('cityRows');
+  var maxRent = Math.max.apply(null, CITIES.filter(function(c){return c.rent;}).map(function(c){return c.rent;}));
+
+  CITIES.forEach(function(c) {
+    var monthlyGross = c.pay ? c.pay * HRS_MO : null;
+    var pct = (monthlyGross && c.rent) ? c.rent / monthlyGross : null;
+    var hrsToRent = (c.pay && c.rent) ? Math.round(c.rent / c.pay) : null;
+    var barW = c.rent ? Math.round(c.rent / maxRent * 100) : 0;
+    var bc = pct ? barColor(pct) : '#ccc';
+
+    var payCell = c.pay
+      ? '<span class="mono">$' + c.pay + '/hr</span>' + (c.n < 5 ? '<sup style="color:var(--text-muted);font-size:10px;" title="Small sample">*</sup>' : '')
+      : '<span style="color:var(--text-muted);font-size:13px;">—</span>';
+
+    var grossCell = monthlyGross
+      ? '<span class="mono">' + fmt(monthlyGross) + '</span>'
+      : '<span style="color:var(--text-muted);font-size:13px;">—</span>';
+
+    var rentCell = c.rent
+      ? '<span class="mono">' + fmt(c.rent) + '/mo</span>'
+      : '<span style="color:var(--text-muted);font-size:13px;">—</span>';
+
+    var pillCell = pct !== null ? rentPill(pct) : '<span style="color:var(--text-muted);font-size:13px;">—</span>';
+
+    var barCell = c.rent
+      ? '<div class="bar-track"><div class="bar-fill" style="width:'+barW+'%;background:'+bc+';"></div></div>'
+      : '';
+
+    var hrsCell = hrsToRent !== null
+      ? '<span class="mono">' + hrsToRent + ' hrs</span>'
+      : '<span style="color:var(--text-muted);font-size:13px;">—</span>';
+
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td class="city-name">' + c.city + '</td>'
+      + '<td>' + payCell + '</td>'
+      + '<td>' + grossCell + '</td>'
+      + '<td>' + rentCell + '</td>'
+      + '<td>' + pillCell + '</td>'
+      + '<td class="bar-cell">' + barCell + '</td>'
+      + '<td>' + hrsCell + '</td>';
+    tbody.appendChild(tr);
+  });
+})();
+</script>
+
+</body>
+</html>
