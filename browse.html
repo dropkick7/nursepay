@@ -198,6 +198,14 @@
     gtag('js', new Date());
     gtag('config', 'G-CR556L6MGE');
   </script>
+  <!-- Microsoft Clarity zo2iicpsda — UNCOMMENT after disclosure/privacy wording is approved by Casey
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zo2iicpsda");
+  </script>
+  -->
 <script>
   (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
   .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
@@ -575,6 +583,8 @@ function renderDetail(d, i) {
 function toggleExpand(i) {
   const el = document.getElementById('expanded-'+i);
   const btn = document.getElementById('toggle-btn-'+i);
+  // GA4: "How we calculated this" click
+  if (el && !el.classList.contains('open') && typeof gtag === 'function') gtag('event', 'browse_calc_expand');
   if (!el) return;
   el.classList.toggle('open');
   if (btn) btn.textContent = el.classList.contains('open') ? 'Hide details ▴' : 'How we calculated this ▾';
@@ -629,9 +639,21 @@ function renderTable() {
 }
 
 function toggleDetail(idx) {
+  const opening = activeIdx !== idx;
   activeIdx = activeIdx===idx ? null : idx;
   renderTable();
-  if (activeIdx!==null) setTimeout(()=>{ const el=document.querySelector(`.detail-row:nth-child(${activeIdx*2+2})`); if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'}); },50);
+  if (activeIdx!==null) {
+    setTimeout(()=>{ const el=document.querySelector(`.detail-row:nth-child(${activeIdx*2+2})`); if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'}); },50);
+    // GA4: row opened — log position and specialty only, no personal data
+    const d = getFiltered()[idx];
+    if (opening && d && typeof gtag === 'function') {
+      gtag('event', 'browse_row_opened', {
+        row_specialty: d.specialty || '',
+        row_state: d.state || '',
+        row_position: d.position || ''
+      });
+    }
+  }
 }
 
 document.querySelectorAll('thead th[data-col]').forEach(th => {
@@ -642,6 +664,8 @@ document.querySelectorAll('thead th[data-col]').forEach(th => {
     document.querySelectorAll('thead th').forEach(h => h.classList.remove('sort-asc','sort-desc'));
     th.classList.add(sortDir === -1 ? 'sort-desc' : 'sort-asc');
     renderTable();
+    // GA4: sort click
+    if (typeof gtag === 'function') gtag('event', 'browse_sort_click', { sort_column: col, sort_direction: sortDir === -1 ? 'desc' : 'asc' });
   });
 });
 
@@ -651,6 +675,8 @@ document.querySelectorAll('thead th[data-col]').forEach(th => {
     const hasFilter = document.getElementById('search').value || document.getElementById('filter-state').value || document.getElementById('filter-specialty').value || document.getElementById('filter-position').value;
     document.getElementById('clear-btn').style.display = hasFilter ? 'inline-block' : 'none';
     renderTable();
+    // GA4: filter change
+    if (typeof gtag === 'function') gtag('event', 'browse_filter_change', { filter_id: id, filter_value: document.getElementById(id).value });
   })
 );
 
@@ -659,6 +685,8 @@ function clearFilters() {
   document.getElementById('filter-specialty').value=''; document.getElementById('filter-position').value='';
   document.getElementById('clear-btn').style.display='none';
   activeIdx=null; currentPage=1; renderTable();
+  // GA4: reset/clear filters
+  if (typeof gtag === 'function') gtag('event', 'browse_reset_filters');
 }
 
 function changePage(dir) {
@@ -678,6 +706,27 @@ async function loadData() {
 }
 
 loadData();
+
+// GA4: "See available shifts" link clicks (delegated — rendered dynamically)
+document.addEventListener('click', function(e) {
+  const link = e.target.closest('a[href="per-diem.html"]');
+  if (link && link.closest('.detail-panel') && typeof gtag === 'function') {
+    gtag('event', 'browse_shifts_link_click');
+  }
+});
+
+// GA4: dead-zone table cell clicks (clicks on a data-row cell that do nothing, i.e. row is already open)
+document.addEventListener('click', function(e) {
+  const cell = e.target.closest('td');
+  const row  = e.target.closest('tr.data-row');
+  if (cell && row && typeof gtag === 'function') {
+    // toggleDetail fires first; if activeIdx is null after click that means it was just closed, not dead
+    // We fire a separate event for any td click that isn't a button/link
+    if (!e.target.closest('button') && !e.target.closest('a')) {
+      gtag('event', 'browse_cell_click', { cell_index: cell.cellIndex });
+    }
+  }
+});
 </script>
 
 <script>
