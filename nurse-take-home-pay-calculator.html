@@ -1177,7 +1177,15 @@ function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isO
     } else if (info.type === 'flat') {
       lines.push({label:'State income tax', eq: info.rate + '% flat rate (' + state + ') \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
     } else {
-      lines.push({label:'State income tax', eq: 'CA graduated brackets (1%\u201313.3%), <a href="https://www.ftb.ca.gov/file/personal/tax-calculator-tables-rates/" target="_blank" rel="noopener">CA FTB 2026</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
+      // Find CA top bracket used
+      const caInfo = STATE_TAX['CA'];
+      const caBracketNames = ['1%','2%','4%','6%','8%','9.3%','10.3%','11.3%','12.3%','13.3%'];
+      let caTopBracket = '1%';
+      for (let i = 0; i < caInfo.brackets.length; i++) {
+        if (annualGross > caInfo.brackets[i][0]) caTopBracket = caBracketNames[i];
+        else break;
+      }
+      lines.push({label:'State income tax', eq: 'CA graduated brackets, top bracket ' + caTopBracket + '. <a href="https://www.ftb.ca.gov/tax-rates" target="_blank" rel="noopener">CA FTB 2026</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
     }
   }
   // After tax
