@@ -1159,7 +1159,7 @@ function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isO
     fedSlices.push(bracketNames[i] + ' on ' + fmtNR(slice));
   }
   const topBracket = bracketNames[fedSlices.length - 1] || '';
-  lines.push({label:'Federal income tax', eq: '<a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS brackets</a>, single filer. Each bracket only applies to the income within that range — your top bracket is ' + topBracket + ', but only the last slice is taxed at that rate. → <strong>' + fmtNR(monthlyFed) + '/mo</strong>'});
+  lines.push({label:'Federal income tax', eq: '<a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS brackets</a>, single filer, top bracket ' + topBracket + ' → <strong>' + fmtNR(monthlyFed) + '/mo</strong>'});
   // SS
   const ssMonthly = Math.min(annualGross, SS_CAP) * SS_RATE / 12;
   lines.push({label:'Social Security', eq: '<a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">SSA 2026</a>: 6.2% on wages up to $184,500 \u2192 <strong>' + fmtNR(ssMonthly) + '/mo</strong>'});
