@@ -96,6 +96,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nursepay.co/nurse-take-home-pay-calculator.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nursepay.co/california-nurse-salary.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nursepay.co/nurse-pay-vs-rent-bay-area.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nursepay.co/funding.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://nursepay.co/submit.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
