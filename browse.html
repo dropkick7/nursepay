@@ -37,9 +37,9 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 0; }
     thead { position: static; }
     thead th { background: var(--bg-soft); padding: 9px 12px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); white-space: normal; cursor: pointer; user-select: none; max-width: 120px; line-height: 1.3; }
-    thead th::after { content: ' ⇅'; font-size: 11px; opacity: 1; color: #1a2fa0; font-weight: 900; }
-    thead th.sort-asc::after { content: ' ▲'; opacity: 1; color: var(--blue); }
-    thead th.sort-desc::after { content: ' ▼'; opacity: 1; color: var(--blue); }
+    thead th::after { content: ' ↕'; font-size: 10px; opacity: 0.5; color: var(--text-muted); font-weight: 400; }
+    thead th.sort-asc::after { content: ' ↑'; opacity: 1; color: var(--blue); font-weight: 700; }
+    thead th.sort-desc::after { content: ' ↓'; opacity: 1; color: var(--blue); font-weight: 700; }
     thead th.sort-asc, thead th.sort-desc { color: var(--blue); }
     thead th:hover { color: var(--blue); }
     tbody tr.data-row { border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s; scroll-margin-top: 120px; }
@@ -292,7 +292,7 @@
   <select id="filter-license"><option value="">All Licenses</option></select>
   <select id="filter-shift"><option value="">All Shifts</option></select>
   <select id="filter-position"><option value="">All Positions</option></select>
-  <button id="clear-btn" onclick="clearFilters()" style="display:none; font-size:12px; color:var(--blue); background:none; border:1px solid var(--blue); border-radius:6px; padding:5px 12px; cursor:pointer; font-family:inherit;">Clear filters</button>
+  <button id="clear-btn" onclick="clearFilters()" style="font-size:12px; color:var(--blue); background:none; border:1px solid var(--blue); border-radius:6px; padding:5px 12px; cursor:pointer; font-family:inherit;">Reset filters</button>
   <span class="filter-count" id="count"></span>
 </div>
 
@@ -307,15 +307,16 @@
         <tr>
           <th data-col="city">City<br>State</th>
           <th data-col="specialty">Specialty</th>
-          <th data-col="license">License<br>Yrs exp</th>
+          <th data-col="license">License</th>
+          <th data-col="years_exp">Yrs<br>Exp</th>
           <th data-col="position">Position<br>Shift</th>
-          <th data-col="hourly_rate">Pay<br>$/hr</th>
-          <th data-col="take_home">Est. take-home<br>after taxes &amp; rent</th>
+          <th data-col="hourly_rate">Hourly pay<br>(reported by nurses)</th>
           <th data-col="date">Submitted</th>
         </tr>
       </thead>
       <tbody id="table-body">
         <tr><td colspan="7" class="empty">Loading pay data…</td></tr>
+
       </tbody>
     </table>
   </div>
@@ -327,6 +328,8 @@
       <button class="page-btn" id="next-btn" onclick="changePage(1)">Next →</button>
     </div>
   </div>
+  <p style="margin-top:0.75rem; font-size:13px; color:var(--text-muted);">Want to see your take-home after taxes and rent? <a href="nurse-take-home-pay-calculator.html" style="color:var(--blue); text-decoration:underline;">Estimate your take-home pay →</a></p>
+  <p style="margin-top:0.4rem; font-size:11px; color:#bbb;">▲ / ▼ next to a pay rate = above or below the state average in this dataset</p>
 </div>
 
 <script>
@@ -591,7 +594,13 @@ function toggleExpand(i) {
 
 function renderTable() {
   function getVal(d, col) {
-    if (col === 'take_home') { const {afterTax} = calcMonthly(d.hourly_rate, (getTax(d.state).default||27)); return d.rent_2br ? afterTax - d.rent_2br : 0; }
+    if (col === 'years_exp') {
+      // numeric sort: parse range like "5-10" → lower bound; plain number → itself
+      const v = d.years_exp;
+      if (v == null || v === '') return -1;
+      const n = parseFloat(String(v));
+      return isNaN(n) ? -1 : n;
+    }
     if (col === 'score') return calcScore(d, allData) || 0;
     if (col === 'date') {
       const raw = d.date || d.submission_date;
@@ -619,17 +628,17 @@ function renderTable() {
 
   const tbody = document.getElementById('table-body');
   if (!filtered.length) {
-    tbody.innerHTML='<tr><td colspan="7" class="empty" style="padding-top:2.5rem;">No entries match your filters — try removing one or broadening your search.</td></tr>';
+    tbody.innerHTML='<tr><td colspan="7" class="empty" style="padding-top:2.5rem;">No entries match your filters — try Reset filters or broaden your search.</td></tr>';
     return;
   }
   tbody.innerHTML = page.map((d,i) => `
     <tr class="data-row${activeIdx===i?' active':''}" onclick="toggleDetail(${i})">
       <td><span style="font-weight:500;">${d.city}</span><br><span style="font-size:11px;color:var(--text-muted)">${d.state}</span></td>
       <td>${d.specialty||'—'}</td>
-      <td><span>${d.license||'—'}</span><br><span style="font-size:11px;color:var(--text-muted)">${d.years_exp||'0'} yrs</span></td>
+      <td>${d.license||'—'}</td>
+      <td style="text-align:center;">${d.years_exp != null ? d.years_exp : '—'}</td>
       <td><span>${d.position||'—'}</span><br><span style="font-size:11px;color:var(--text-muted)">${d.shift||'—'}</span></td>
-      <td class="pay">${fmtHr(d.hourly_rate)}<span class="arrow">▼</span></td>
-      <td style="color:#16A34A;font-weight:600;">${(() => { const {afterTax} = calcMonthly(d.hourly_rate, (getTax(d.state).default||27)); return d.rent_2br ? fmt(afterTax - d.rent_2br)+'/mo' : '—'; })()}</td>
+      <td class="pay">${fmtHr(d.hourly_rate)}<span class="pay-tri" title="▲ above average pay for this location · ▼ below average pay for this location" style="font-size:10px;color:var(--text-muted);margin-left:4px;">${(()=>{ const avg = allData.filter(x=>x.state===d.state).reduce((s,x)=>s+x.hourly_rate,0)/(allData.filter(x=>x.state===d.state).length||1); return d.hourly_rate > avg*1.05 ? '▲' : d.hourly_rate < avg*0.95 ? '▼' : ''; })()}</span></td>
       <td style="font-size:11px;color:var(--text-muted);">${d.date ? d.date.split('-').slice(1).concat(d.date.split('-')[0]).join('/') : '—'}</td>
     </tr>
     <tr class="detail-row" style="display:${activeIdx===i?'table-row':'none'}">
@@ -671,8 +680,6 @@ document.querySelectorAll('thead th[data-col]').forEach(th => {
 ['search','filter-state','filter-specialty','filter-license','filter-shift','filter-position'].forEach(id =>
   document.getElementById(id).addEventListener('input', () => {
     activeIdx=null; currentPage=1;
-    const hasFilter = document.getElementById('search').value || document.getElementById('filter-state').value || document.getElementById('filter-specialty').value || document.getElementById('filter-position').value;
-    document.getElementById('clear-btn').style.display = hasFilter ? 'inline-block' : 'none';
     renderTable();
     // GA4: filter change
     if (typeof gtag === 'function') gtag('event', 'browse_filter_change', { filter_id: id, filter_value: document.getElementById(id).value });
@@ -680,9 +687,10 @@ document.querySelectorAll('thead th[data-col]').forEach(th => {
 );
 
 function clearFilters() {
-  document.getElementById('search').value=''; document.getElementById('filter-state').value='';
-  document.getElementById('filter-specialty').value=''; document.getElementById('filter-position').value='';
-  document.getElementById('clear-btn').style.display='none';
+  ['search','filter-state','filter-specialty','filter-license','filter-shift','filter-position'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
   activeIdx=null; currentPage=1; renderTable();
   // GA4: reset/clear filters
   if (typeof gtag === 'function') gtag('event', 'browse_reset_filters');
