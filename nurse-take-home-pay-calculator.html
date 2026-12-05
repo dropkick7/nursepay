@@ -1146,8 +1146,20 @@ function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isO
   const lines = [];
   // Gross
   lines.push({label:'Gross pay', eq: '$' + parseFloat(hourly).toFixed(2) + '/hr \u00d7 ' + hoursPerWeek + ' hrs/week \u00d7 4.33 weeks = <strong>' + fmtNR(monthlyGross) + '/mo</strong>'});
-  // Federal
-  lines.push({label:'Federal income tax', eq: '<a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS brackets</a>, single filer, $16,100 standard deduction \u2192 <strong>' + fmtNR(monthlyFed) + '/mo</strong>'});
+  // Federal \u2014 show bracket breakdown
+  const taxable = Math.max(0, annualGross - FED_STD_DED);
+  const bracketNames = ['10%','12%','22%','24%','32%','35%','37%'];
+  const fedSlices = [];
+  for (let i = 0; i < FED_BRACKETS.length; i++) {
+    const lo = FED_BRACKETS[i][0];
+    const rate = FED_BRACKETS[i][1];
+    const hi = i + 1 < FED_BRACKETS.length ? FED_BRACKETS[i+1][0] : Infinity;
+    if (taxable <= lo) break;
+    const slice = Math.min(taxable, hi) - lo;
+    fedSlices.push(bracketNames[i] + ' on ' + fmtNR(slice));
+  }
+  const fedBreakdown = 'Taxable: ' + fmtNR(taxable) + ' (' + fmtNR(annualGross) + ' \u2212 $16,100 std deduction). Brackets: ' + fedSlices.join(', ') + '.';
+  lines.push({label:'Federal income tax', eq: '<a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS brackets</a>, single filer. ' + fedBreakdown + ' Total: <strong>' + fmtNR(monthlyFed) + '/mo</strong>'});
   // SS
   const ssMonthly = Math.min(annualGross, SS_CAP) * SS_RATE / 12;
   lines.push({label:'Social Security', eq: '<a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">SSA 2026</a>: 6.2% on wages up to $184,500 \u2192 <strong>' + fmtNR(ssMonthly) + '/mo</strong>'});
