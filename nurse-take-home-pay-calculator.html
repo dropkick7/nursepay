@@ -60,15 +60,12 @@
     .input-group .prefix-wrap { position: relative; }
     .input-group .prefix-wrap::before { content: '$'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; pointer-events: none; }
     .input-group .prefix-wrap input { padding-left: 22px; }
+    .input-group .prefix-wrap.no-prefix::before { display: none; }
+    .input-group .prefix-wrap.no-prefix input { padding-left: 12px; }
     .own-rent-row { margin-top: 0.25rem; }
     .own-rent-toggle { font-size: 12px; color: var(--blue); cursor: pointer; background: none; border: none; font-family: inherit; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
     .own-rent-field { display: none; margin-top: 0.6rem; }
     .own-rent-field.open { display: block; }
-    .shifts-row { margin-top: 0.75rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-    .shifts-row label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
-    .shifts-row select { padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; font-family: inherit; color: var(--text); background: #fff; outline: none; }
-    .shifts-row select:focus { border-color: var(--blue); }
-
     /* Results */
     .results { display: none; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
     .results.visible { display: block; }
@@ -88,11 +85,26 @@
 
     /* How this is calculated */
     .calc-detail { margin-top: 1rem; }
-    .calc-toggle-btn { font-size: 12px; color: var(--blue); background: none; border: none; cursor: pointer; font-family: inherit; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
-    .calc-expanded { display: none; margin-top: 0.75rem; padding: 1rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; color: var(--text-mid); line-height: 1.65; }
-    .calc-expanded.open { display: block; }
+    .calc-detail-heading { font-size: 12px; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+    .calc-expanded { padding: 1rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; color: var(--text-mid); line-height: 1.65; }
     .calc-expanded p { margin-bottom: 0.5rem; }
     .calc-expanded p:last-child { margin-bottom: 0; }
+    .calc-math-block { margin-bottom: 0.75rem; }
+    .calc-math-eq { font-family: 'Inter', monospace; font-size: 12px; color: var(--text); padding: 0.3rem 0; border-bottom: 1px solid #f0f0f0; }
+    .calc-math-eq:last-child { border-bottom: none; }
+    .calc-math-eq .eq-label { color: var(--text-muted); min-width: 120px; display: inline-block; }
+    .calc-math-eq a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Rent toggle buttons */
+    .rent-toggle-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+    .own-rent-toggle, .data-rent-toggle { font-size: 12px; color: var(--blue); cursor: pointer; background: none; border: 1px solid var(--blue); font-family: inherit; padding: 4px 10px; border-radius: 5px; text-decoration: none; }
+    .own-rent-toggle:hover, .data-rent-toggle:hover { background: var(--blue-light); }
+    .own-rent-toggle.active, .data-rent-toggle.active { background: var(--blue); color: #fff; }
+    .own-rent-field { display: none; margin-top: 0.6rem; }
+    .own-rent-field.open { display: block; }
+    .data-rent-display { margin-top: 0.6rem; padding: 0.6rem 0.9rem; background: var(--blue-light); border: 1px solid #c5d0ff; border-radius: 7px; }
+    .data-rent-value { font-size: 14px; font-weight: 700; color: var(--blue); }
+    .data-rent-source { font-size: 11px; color: var(--text-muted); margin-top: 0.2rem; }
 
     /* Cards */
     .cards-row { display: flex; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap; }
@@ -186,7 +198,7 @@
 
 <div class="page-wrap">
   <h1>Nurse take home pay calculator</h1>
-  <p class="intro">Type your hourly rate and where you work, and I'll show a rough monthly take home pay after taxes and rent. It's made for RNs, whether you work staff or per diem, and the California numbers are the most complete. Everything on this page is calculated by NursePay. It's an estimate, not what nurses reported.</p>
+  <p class="intro">This is a calculator for entertainment purposes only. For accurate tax guidance, contact a financial professional.</p>
 
   <div class="calc-card">
     <div class="inputs-grid">
@@ -258,24 +270,24 @@
         </select>
       </div>
       <div class="input-group">
-        <label>Shifts per week</label>
-        <div class="shifts-row" style="margin-top:0;">
-          <select id="shifts-select">
-            <option value="2">2 × 12-hr</option>
-            <option value="3" selected>3 × 12-hr</option>
-            <option value="4">4 × 12-hr</option>
-            <option value="5">5 × 8-hr (40 hr/wk)</option>
-          </select>
-        </div>
+        <label for="hours-week">Hours per week</label>
+        <div class="prefix-wrap no-prefix"><input type="number" id="hours-week" placeholder="e.g. 36" min="1" max="80" step="1" inputmode="numeric" value="36" /></div>
       </div>
     </div>
     <div class="own-rent-row">
-      <button class="own-rent-toggle" id="own-rent-toggle" onclick="toggleOwnRent()">Already know your rent? Type it here.</button>
+      <div class="rent-toggle-row">
+        <button class="own-rent-toggle" id="own-rent-toggle" onclick="toggleOwnRent()">Type your own rent</button>
+        <button class="data-rent-toggle" id="data-rent-toggle" onclick="useDataRent()">Use rent from our data</button>
+      </div>
       <div class="own-rent-field" id="own-rent-field">
         <div class="input-group">
           <label for="own-rent-input">Your monthly rent</label>
           <div class="prefix-wrap"><input type="number" id="own-rent-input" placeholder="e.g. 1800" min="0" max="99999" step="1" inputmode="numeric" /></div>
         </div>
+      </div>
+      <div class="data-rent-display" id="data-rent-display" style="display:none;">
+        <div class="data-rent-value" id="data-rent-value"></div>
+        <div class="data-rent-source" id="data-rent-source"></div>
       </div>
     </div>
 
@@ -309,9 +321,9 @@
 
       <!-- How this is calculated -->
       <div class="calc-detail">
-        <button class="calc-toggle-btn" onclick="toggleCalcDetail()">How this is calculated ▾</button>
-        <div class="calc-expanded" id="calc-expanded">
-          <p id="calc-federal-line"></p>
+        <div class="calc-detail-heading">How this is calculated</div>
+        <div class="calc-expanded open" id="calc-expanded">
+          <div id="calc-math-block" class="calc-math-block"></div>
           <p id="calc-state-line"></p>
           <p id="calc-rent-line"></p>
           <p>This estimate also leaves out local taxes, state payroll taxes, and what you put into retirement or health insurance before tax, so your paycheck will be different. If you also work as a 1099 contractor, you owe more payroll tax than this shows.</p>
@@ -327,7 +339,7 @@
   <!-- Sources block -->
   <div class="sources-block">
     <strong>Where these numbers come from</strong>
-    <p>Pay is what you typed. Federal tax and Social Security and Medicare come from the IRS and the Social Security Administration. State tax comes from your state's own revenue department where I have checked it. Rent is from Zillow, 2024–2025 (most figures are from July 2024).</p>
+    <p>Pay is what you typed. Federal income tax uses the <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS tax brackets</a>. Social Security and Medicare rates come from the <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">Social Security Administration</a> and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax" target="_blank" rel="noopener">IRS</a>. State tax comes from your state's own revenue department where I have checked it. Rent is from Zillow, 2024–2025 (most figures are from July 2024).</p>
   </div>
 
   <!-- FAQ -->
@@ -339,7 +351,7 @@
     </div>
     <div class="faq-item">
       <div class="faq-q">How is nurse take home pay calculated?</div>
-      <div class="faq-a">I multiply your hourly rate by your shifts for the month, then take out taxes and rent. Federal income tax uses the 2026 IRS tax brackets for a single filer, with the $16,100 standard deduction. Social Security is 6.2% on pay up to $184,500, and Medicare is 1.45%. I add state income tax only where I've checked your state's rates with the state itself. Then I take out rent. Each step is shown under "How this is calculated."</div>
+      <div class="faq-a">I multiply your hourly rate by your hours per week and 4.33 weeks per month to get monthly gross pay, then take out taxes and rent. Federal income tax uses the <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS tax brackets</a> for a single filer, with the $16,100 standard deduction. <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">Social Security</a> is 6.2% on pay up to $184,500, and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax" target="_blank" rel="noopener">Medicare</a> is 1.45%. I add state income tax only where I've checked your state's rates with the state itself. Then I take out rent. The full math is shown under "How this is calculated."</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Is this a nurse paycheck calculator?</div>
@@ -851,8 +863,6 @@ const SS_RATE = 0.062, SS_CAP = 184500, MC_RATE = 0.0145;
 const MC_EXTRA_RATE = 0.009, MC_EXTRA_THRESH = 200000;
 // Weeks per month (Casey: 4.33)
 const WEEKS_PER_MONTH = 4.33;
-// Hours per shift type
-const SHIFT_HOURS = {2:24, 3:36, 4:48, 5:40};
 
 const STATE_NAMES = {
   AL:'Alabama',AR:'Arkansas',CT:'Connecticut',DC:'DC',DE:'Delaware',
@@ -918,8 +928,11 @@ for (const key of Object.keys(RENT_DATA)) {
 const stateSelect = document.getElementById('state-select');
 const citySelect = document.getElementById('city-select');
 const rateInput = document.getElementById('rate-input');
-const shiftsSelect = document.getElementById('shifts-select');
+const hoursWeekInput = document.getElementById('hours-week');
 const ownRentInput = document.getElementById('own-rent-input');
+
+// Rent toggle state: 'own' | 'data' | null
+let rentMode = null;
 
 stateSelect.addEventListener('change', function() {
   const state = this.value;
@@ -944,27 +957,76 @@ stateSelect.addEventListener('change', function() {
       });
     }
   }
+  if (rentMode === 'data') updateDataRentDisplay();
   maybeCalculate();
 });
 
-[rateInput, stateSelect, citySelect, shiftsSelect, ownRentInput].forEach(function(el) {
+[rateInput, stateSelect, citySelect, hoursWeekInput, ownRentInput].forEach(function(el) {
   el.addEventListener('input', maybeCalculate);
   el.addEventListener('change', maybeCalculate);
 });
 
 function toggleOwnRent() {
-  const field = document.getElementById('own-rent-field');
-  field.classList.toggle('open');
-  document.getElementById('own-rent-toggle').textContent =
-    field.classList.contains('open') ? 'Use rent from our data instead.' : 'Already know your rent? Type it here.';
+  const ownField = document.getElementById('own-rent-field');
+  const dataDisplay = document.getElementById('data-rent-display');
+  const ownBtn = document.getElementById('own-rent-toggle');
+  const dataBtn = document.getElementById('data-rent-toggle');
+  if (rentMode === 'own') {
+    // toggle off
+    rentMode = null;
+    ownField.classList.remove('open');
+    ownBtn.classList.remove('active');
+  } else {
+    rentMode = 'own';
+    ownField.classList.add('open');
+    ownBtn.classList.add('active');
+    dataDisplay.style.display = 'none';
+    dataBtn.classList.remove('active');
+  }
   maybeCalculate();
 }
 
-function toggleCalcDetail() {
-  const el = document.getElementById('calc-expanded');
-  el.classList.toggle('open');
-  document.querySelector('.calc-toggle-btn').textContent =
-    el.classList.contains('open') ? 'Hide details ▴' : 'How this is calculated ▾';
+function useDataRent() {
+  const ownField = document.getElementById('own-rent-field');
+  const dataDisplay = document.getElementById('data-rent-display');
+  const ownBtn = document.getElementById('own-rent-toggle');
+  const dataBtn = document.getElementById('data-rent-toggle');
+  if (rentMode === 'data') {
+    rentMode = null;
+    dataDisplay.style.display = 'none';
+    dataBtn.classList.remove('active');
+  } else {
+    rentMode = 'data';
+    dataDisplay.style.display = '';
+    dataBtn.classList.add('active');
+    ownField.classList.remove('open');
+    ownBtn.classList.remove('active');
+    // populate the display now if we have a city
+    updateDataRentDisplay();
+  }
+  maybeCalculate();
+}
+
+function updateDataRentDisplay() {
+  const state = stateSelect.value;
+  const city = citySelect.value;
+  const dataDisplay = document.getElementById('data-rent-display');
+  const valEl = document.getElementById('data-rent-value');
+  const srcEl = document.getElementById('data-rent-source');
+  if (!city || !state) {
+    valEl.textContent = 'Select a city to see rent data';
+    srcEl.textContent = '';
+    return;
+  }
+  const key = city + '|' + state;
+  const entry = RENT_DATA[key];
+  if (entry) {
+    valEl.textContent = '$' + entry.r.toLocaleString() + '/mo';
+    srcEl.textContent = 'Zillow average 2BR for ' + city + ' (' + rentMonthLabel(entry.d) + ')' + stalenessNote(entry.d);
+  } else {
+    valEl.textContent = 'No rent data for ' + city;
+    srcEl.textContent = 'Try typing your own rent instead';
+  }
 }
 
 function maybeCalculate() {
@@ -974,20 +1036,37 @@ function maybeCalculate() {
     document.getElementById('results').classList.remove('visible');
     return;
   }
-  const shiftsPerWeek = parseInt(shiftsSelect.value) || 3;
+  const hoursPerWeek = parseFloat(hoursWeekInput.value) || 36;
   const city = citySelect.value || '';
   const rentKey = city + '|' + state;
   const rentEntry = RENT_DATA[rentKey] || null;
 
-  const ownRentField = document.getElementById('own-rent-field');
-  const ownRentVal = ownRentField.classList.contains('open') ? parseFloat(ownRentInput.value) : NaN;
-  const rent = !isNaN(ownRentVal) && ownRentVal > 0 ? ownRentVal
-    : (rentEntry ? rentEntry.r : null);
-  const rentDateStr = (!isNaN(ownRentVal) && ownRentVal > 0) ? null
-    : (rentEntry ? rentEntry.d : null);
-  const isOwnRent = !isNaN(ownRentVal) && ownRentVal > 0;
+  // Update data rent display if that mode is active
+  if (rentMode === 'data') {
+    updateDataRentDisplay();
+  }
 
-  renderResults(hourly, shiftsPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry);
+  let rent = null, rentDateStr = null, isOwnRent = false;
+  if (rentMode === 'own') {
+    const ownRentVal = parseFloat(ownRentInput.value);
+    if (!isNaN(ownRentVal) && ownRentVal > 0) {
+      rent = ownRentVal;
+      isOwnRent = true;
+    }
+  } else if (rentMode === 'data') {
+    if (rentEntry) {
+      rent = rentEntry.r;
+      rentDateStr = rentEntry.d;
+    }
+  } else {
+    // no rent mode — auto-use data rent if city selected (original behaviour)
+    if (rentEntry) {
+      rent = rentEntry.r;
+      rentDateStr = rentEntry.d;
+    }
+  }
+
+  renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry);
 }
 
 function rentMonthLabel(d) {
@@ -1009,8 +1088,7 @@ function stalenessNote(d) {
   return '';
 }
 
-function renderResults(hourly, shiftsPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry) {
-  const hoursPerWeek = SHIFT_HOURS[shiftsPerWeek] || 36;
+function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry) {
   const annualGross = hourly * hoursPerWeek * 52;
   const monthlyGross = hourly * hoursPerWeek * WEEKS_PER_MONTH;
 
@@ -1050,38 +1128,56 @@ function renderResults(hourly, shiftsPerWeek, state, city, rent, rentDateStr, is
   }
 
   // Assumption line
-  const totalHours = Math.round(hoursPerWeek * WEEKS_PER_MONTH);
-  const shiftLabels = {
-    2:'2 twelve-hour shifts', 3:'3 twelve-hour shifts',
-    4:'4 twelve-hour shifts', 5:'5 eight-hour shifts (40 hr/wk)'
-  };
+  const totalHoursMonth = Math.round(hoursPerWeek * WEEKS_PER_MONTH);
   document.getElementById('assumption-line').textContent =
-    'I assume ' + (shiftLabels[shiftsPerWeek] || shiftsPerWeek + ' shifts') +
-    ' a week for an average month of 4.33 weeks, which is about ' + totalHours +
-    ' hours. Change the shifts above to match your schedule.';
+    hoursPerWeek + ' hrs/week \u00d7 4.33 weeks = about ' + totalHoursMonth +
+    ' hours a month. Change hours above to match your schedule.';
 
   // Eyebrow
   const eyebrow = city ? city + ', ' + state : state;
-  const shiftShort = {2:'2\xd712-hr',3:'3\xd712-hr',4:'4\xd712-hr',5:'5\xd78-hr'}[shiftsPerWeek] || '';
   document.getElementById('results-eyebrow').textContent =
-    'Estimated monthly figures for ' + eyebrow + ' at $' + parseFloat(hourly).toFixed(2) + '/hr, ' + shiftShort + ' shifts/week';
+    'Estimated monthly figures for ' + eyebrow + ' at $' + parseFloat(hourly).toFixed(2) + '/hr, ' + hoursPerWeek + ' hrs/week';
 
-  // How this is calculated
-  const fedLine = 'Federal income tax uses the 2026 IRS tax brackets for a single filer, with the $16,100 standard deduction. Social Security is 6.2% on pay up to $184,500, and Medicare is 1.45% on all pay.';
-  document.getElementById('calc-federal-line').textContent = fedLine;
+  // How this is calculated \u2014 math equations
+  const mathBlock = document.getElementById('calc-math-block');
+  const fmtN = function(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const fmtNR = function(n) { return '$' + Math.round(n).toLocaleString(); };
 
-  let stateLine = '';
+  const lines = [];
+  // Gross
+  lines.push({label:'Gross pay', eq: '$' + parseFloat(hourly).toFixed(2) + '/hr \u00d7 ' + hoursPerWeek + ' hrs/week \u00d7 4.33 weeks = <strong>' + fmtNR(monthlyGross) + '/mo</strong>'});
+  // Federal
+  lines.push({label:'Federal income tax', eq: '<a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS brackets</a>, single filer, $16,100 standard deduction \u2192 <strong>' + fmtNR(monthlyFed) + '/mo</strong>'});
+  // SS
+  const ssMonthly = Math.min(annualGross, SS_CAP) * SS_RATE / 12;
+  lines.push({label:'Social Security', eq: '<a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">SSA 2026</a>: 6.2% on wages up to $184,500 \u2192 <strong>' + fmtNR(ssMonthly) + '/mo</strong>'});
+  // Medicare
+  const mcMonthly = (annualGross * MC_RATE + (annualGross > MC_EXTRA_THRESH ? (annualGross - MC_EXTRA_THRESH) * MC_EXTRA_RATE : 0)) / 12;
+  lines.push({label:'Medicare', eq: '<a href="https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax" target="_blank" rel="noopener">IRS Medicare 2026</a>: 1.45% on all wages' + (annualGross > MC_EXTRA_THRESH ? ' + 0.9% over $200k' : '') + ' \u2192 <strong>' + fmtNR(mcMonthly) + '/mo</strong>'});
+  // State
   if (!verified) {
-    stateLine = "I haven\'t verified " + (STATE_NAMES[state] || state) + "\'s tax rates yet, so state income tax is not included here.";
+    lines.push({label:'State income tax', eq: "Haven't verified " + (STATE_NAMES[state] || state) + "'s rates yet \u2014 not included here"});
   } else {
     const info = STATE_TAX[state];
     if (info.type === 'none') {
-      stateLine = state + ' has no state income tax on wages.';
+      lines.push({label:'State income tax', eq: state + ' has no state income tax'});
     } else if (info.type === 'flat') {
-      stateLine = 'State income tax: ' + state + ' has a flat rate of ' + info.rate + '% (from the state\'s own revenue department).';
+      lines.push({label:'State income tax', eq: info.rate + '% flat rate (' + state + ') \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
     } else {
-      stateLine = 'State income tax: California uses graduated brackets (1%\u201313.3%) from the California Franchise Tax Board.';
+      lines.push({label:'State income tax', eq: 'CA graduated brackets (1%\u201313.3%), <a href="https://www.ftb.ca.gov/file/personal/tax-calculator-tables-rates/" target="_blank" rel="noopener">CA FTB 2026</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
     }
+  }
+  // After tax
+  lines.push({label:'After-tax take-home', eq: fmtNR(monthlyGross) + ' \u2212 ' + fmtNR(monthlyFed + ssMonthly + mcMonthly + (verified ? monthlyState : 0)) + ' = <strong>' + fmtNR(afterTax) + '/mo</strong>'});
+
+  mathBlock.innerHTML = lines.map(function(l) {
+    return '<div class="calc-math-eq"><span class="eq-label">' + l.label + ':</span> ' + l.eq + '</div>';
+  }).join('');
+
+  // State note in calc-state-line (keep for unverified)
+  let stateLine = '';
+  if (!verified) {
+    stateLine = "State income tax is not included \u2014 I haven't verified " + (STATE_NAMES[state] || state) + "'s rates with the state's own tax authority yet.";
   }
   document.getElementById('calc-state-line').textContent = stateLine;
 
@@ -1091,7 +1187,7 @@ function renderResults(hourly, shiftsPerWeek, state, city, rent, rentDateStr, is
   } else if (rent && rentEntry) {
     rentLine = 'Rent used: $' + Math.round(rent).toLocaleString() + '/mo (Zillow average 2BR for ' + city + ', ' + rentMonthLabel(rentDateStr) + ').' + stalenessNote(rentDateStr);
   } else {
-    rentLine = 'No rent figure available. Select a city or type your own rent above to see the third number.';
+    rentLine = 'No rent figure available. Select a city or use the rent buttons above to see the third number.';
   }
   document.getElementById('calc-rent-line').textContent = rentLine;
 
