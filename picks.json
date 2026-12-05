@@ -1,65 +1,65 @@
 {
-  "generated_at": "2026-11-29T10:10:49",
+  "generated_at": "2026-12-05T13:28:37",
   "picks": [
     {
       "ticked": true,
-      "hospital": "UCSF",
-      "title": "Nurse Anesthetist SR PD",
+      "hospital": "Sutter",
+      "title": "Nurse Practitioner-ICU Per Diem, Mission Bernal Campus",
       "city": "San Francisco",
-      "pay": "Not listed",
-      "pay_posted": false,
-      "blurb": "Nurse Anesthetist SR PD - UCSF, San Francisco. Pay not listed. Per diem.",
-      "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/5267"
+      "pay": "$98.38 to $142.64/hr",
+      "pay_posted": true,
+      "blurb": "Nurse Practitioner-ICU Per Diem, Mission Bernal Campus - Sutter, San Francisco. Listed pay: $98.38 to $142.64/hr. Per diem.",
+      "url": "https://jobs.sutterhealth.org/us/en/job/R-134795/Nurse-Practitioner-ICU-Per-Diem-Mission-Bernal-Campus"
     },
     {
       "ticked": true,
       "hospital": "Sutter",
-      "title": "Ambulatory Services RN II, Preop/PACU Per Diem",
-      "city": "Los Altos",
+      "title": "Staff Nurse II, Perinatal",
+      "city": "Santa Cruz",
+      "pay": "$126.50 to $126.50/hr",
+      "pay_posted": true,
+      "blurb": "Staff Nurse II, Perinatal - Sutter, Santa Cruz. Listed pay: $126.50 to $126.50/hr. Per diem.",
+      "url": "https://jobs.sutterhealth.org/us/en/job/R-146830/Staff-Nurse-II-Perinatal"
+    },
+    {
+      "ticked": true,
+      "hospital": "Sutter",
+      "title": "Ambulatory Services Nurse II, Admissions Per Diem",
+      "city": "Mountain View",
       "pay": "$86.27 to $120.77/hr",
       "pay_posted": true,
-      "blurb": "Ambulatory Services RN II, Preop/PACU Per Diem - Sutter, Los Altos. Listed pay: $86.27 to $120.77/hr. Per diem.",
-      "url": "https://jobs.sutterhealth.org/us/en/job/R-144405/Ambulatory-Services-RN-II-Preop-PACU-Per-Diem"
+      "blurb": "Ambulatory Services Nurse II, Admissions Per Diem - Sutter, Mountain View. Listed pay: $86.27 to $120.77/hr. Per diem.",
+      "url": "https://jobs.sutterhealth.org/us/en/job/R-142450/Ambulatory-Services-Nurse-II-Admissions-Per-Diem"
     },
     {
       "ticked": true,
-      "hospital": "Sutter",
-      "title": "Staff Nurse II, Surgery",
-      "city": "San Francisco",
-      "pay": "$87.46 to $118.34/hr",
-      "pay_posted": true,
-      "blurb": "Staff Nurse II, Surgery - Sutter, San Francisco. Listed pay: $87.46 to $118.34/hr. Per diem.",
-      "url": "https://jobs.sutterhealth.org/us/en/job/R-143940/Staff-Nurse-II-Surgery"
+      "hospital": "Kaiser",
+      "title": "Staff Nurse II",
+      "city": "Oakland",
+      "pay": "Not listed",
+      "pay_posted": false,
+      "blurb": "Staff Nurse II - Kaiser, Oakland. Pay not listed. Per diem.",
+      "url": "https://www.kaiserpermanentejobs.org/job/oakland/staff-nurse-ii/641/103126064224"
     },
     {
       "ticked": true,
-      "hospital": "Sutter",
-      "title": "Staff Nurse II, MSICU",
-      "city": "San Francisco",
-      "pay": "$87.46 to $118.34/hr",
-      "pay_posted": true,
-      "blurb": "Staff Nurse II, MSICU - Sutter, San Francisco. Listed pay: $87.46 to $118.34/hr. Per diem.",
-      "url": "https://jobs.sutterhealth.org/us/en/job/R-140183/Staff-Nurse-II-MSICU"
+      "hospital": "Kaiser",
+      "title": "HH Nurse II SH",
+      "city": "Novato",
+      "pay": "Not listed",
+      "pay_posted": false,
+      "blurb": "HH Nurse II SH - Kaiser, Novato. Pay not listed. Per diem.",
+      "url": "https://www.kaiserpermanentejobs.org/job/novato/hh-nurse-ii-sh/641/102266582544"
     },
     {
       "ticked": true,
-      "hospital": "UCSF",
-      "title": "Per Diem Nurse - Weill Infusion",
+      "hospital": "Kaiser",
+      "title": "Staff Nurse II - CVOR Circulator",
       "city": "San Francisco",
       "pay": "Not listed",
       "pay_posted": false,
-      "blurb": "Per Diem Nurse - Weill Infusion - UCSF, San Francisco. Pay not listed. Per diem.",
-      "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/3562"
-    },
-    {
-      "ticked": true,
-      "hospital": "UCSF",
-      "title": "Per-Diem Registered Nurse - Vascular Access",
-      "city": "San Francisco",
-      "pay": "Not listed",
-      "pay_posted": false,
-      "blurb": "Per-Diem Registered Nurse - Vascular Access - UCSF, San Francisco. Pay not listed. Per diem.",
-      "url": "https://careers.ucsf.edu/careers/JobDetail/San-Francisco-CA-United-States/3519"
+      "blurb": "Staff Nurse II - CVOR Circulator - Kaiser, San Francisco. Pay not listed. Per diem.",
+      "url": "https://www.kaiserpermanentejobs.org/job/san-francisco/staff-nurse-ii-cvor-circulator/641/102529318944"
     }
   ]
 }
