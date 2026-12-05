@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nurse Take Home Pay Calculator (After Taxes and Rent)</title>
+  <meta name="description" content="Estimate nurse take home pay after taxes and rent. Type your hourly rate and location to see three monthly figures. A calculated estimate, not reported pay." />
+  <link rel="canonical" href="https://nursepay.co/nurse-take-home-pay-calculator.html" />
+  <meta property="og:title" content="Nurse Take Home Pay Calculator (After Taxes and Rent)" />
+  <meta property="og:description" content="Estimate nurse take home pay after taxes and rent. Type your hourly rate and location to see three monthly figures. A calculated estimate, not reported pay." />
+  <meta property="og:url" content="https://nursepay.co/nurse-take-home-pay-calculator.html" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #3461FF; --blue-dark: #2347E0; --blue-light: #EEF2FF;
+      --text: #1a1a1a; --text-mid: #444; --text-muted: #777;
+      --border: #e5e5e5; --bg: #ffffff; --bg-soft: #f9f9f9;
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); font-size: 15px; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 60px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 100; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; color: var(--blue); }
+    .logo svg { width: 28px; height: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+    .nav-links a { font-size: 14px; color: var(--text-mid); font-weight: 500; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links .btn-nav { background: var(--blue); color: #fff; padding: 6px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+    .has-dropdown { position: relative; }
+    .has-dropdown > a::after { content: ' ▾'; font-size: 11px; }
+    .dropdown { display: none; position: absolute; top: calc(100% + 4px); left: 0; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0; min-width: 180px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); z-index: 200; list-style: none; }
+    .dropdown li a { display: block; padding: 0.45rem 1rem; font-size: 13px; white-space: nowrap; color: var(--text-mid); }
+    .dropdown li a:hover { color: var(--blue); background: var(--blue-light); }
+    .has-dropdown:hover .dropdown { display: block; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.2s; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 1rem 2rem; gap: 0.75rem; z-index: 99; }
+      .nav-links.open { display: flex; }
+      .nav-links .has-dropdown .dropdown { display: block; position: static; border: none; box-shadow: none; padding: 0 0 0 1rem; }
+      .hamburger { display: flex; }
+    }
+
+    /* Page layout */
+    .page-wrap { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+    h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 0.6rem; line-height: 1.25; }
+    .intro { color: var(--text-mid); font-size: 14px; margin-bottom: 2rem; max-width: 580px; line-height: 1.65; }
+    .intro a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Calculator card */
+    .calc-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem; }
+    .inputs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    @media (max-width: 540px) { .inputs-grid { grid-template-columns: 1fr; } }
+    .input-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .input-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .input-group input, .input-group select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 7px; font-size: 14px; font-family: inherit; color: var(--text); background: #fff; outline: none; width: 100%; }
+    .input-group input:focus, .input-group select:focus { border-color: var(--blue); }
+    .input-group .prefix-wrap { position: relative; }
+    .input-group .prefix-wrap::before { content: '$'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; pointer-events: none; }
+    .input-group .prefix-wrap input { padding-left: 22px; }
+    .own-rent-row { margin-top: 0.25rem; }
+    .own-rent-toggle { font-size: 12px; color: var(--blue); cursor: pointer; background: none; border: none; font-family: inherit; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
+    .own-rent-field { display: none; margin-top: 0.6rem; }
+    .own-rent-field.open { display: block; }
+    .shifts-row { margin-top: 0.75rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .shifts-row label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+    .shifts-row select { padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; font-family: inherit; color: var(--text); background: #fff; outline: none; }
+    .shifts-row select:focus { border-color: var(--blue); }
+
+    /* Results */
+    .results { display: none; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .results.visible { display: block; }
+    .results-eyebrow { font-size: 11px; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .results-row { display: flex; gap: 0; margin-bottom: 1rem; flex-wrap: nowrap; }
+    @media (max-width: 480px) { .results-row { flex-direction: column; gap: 0.75rem; } }
+    .result-stat { flex: 1; }
+    .result-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; }
+    .result-num { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.4px; line-height: 1; }
+    .result-num-1 { color: #DC2626; }
+    .result-num-2 { color: #D97706; }
+    .result-num-3 { color: #16A34A; }
+    .result-sub { font-size: 11px; color: var(--text-muted); margin-top: 0.2rem; }
+    .result-tag { font-size: 10px; font-weight: 600; color: var(--text-muted); background: #f0f0f0; border-radius: 4px; padding: 1px 6px; display: inline-block; margin-top: 0.3rem; }
+    .no-state-tax-note { margin-top: 0.75rem; padding: 0.6rem 0.9rem; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 7px; font-size: 12px; color: #92400E; }
+    .assumption-line { font-size: 12px; color: var(--text-muted); margin-top: 0.75rem; line-height: 1.5; }
+
+    /* How this is calculated */
+    .calc-detail { margin-top: 1rem; }
+    .calc-toggle-btn { font-size: 12px; color: var(--blue); background: none; border: none; cursor: pointer; font-family: inherit; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
+    .calc-expanded { display: none; margin-top: 0.75rem; padding: 1rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; color: var(--text-mid); line-height: 1.65; }
+    .calc-expanded.open { display: block; }
+    .calc-expanded p { margin-bottom: 0.5rem; }
+    .calc-expanded p:last-child { margin-bottom: 0; }
+
+    /* Cards */
+    .cards-row { display: flex; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .card { flex: 1; min-width: 200px; border: 1.5px solid var(--border); border-radius: 10px; padding: 1rem; background: #fff; }
+    .card-icon { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .card-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .card-main { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+    .card-sub { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+    .card-sub a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+    .bell-wrap { margin-top: 0.5rem; }
+    .bell-label { font-size: 11px; color: var(--text-mid); margin-bottom: 0.4rem; line-height: 1.5; }
+    .bell-label strong { color: var(--text); }
+    .bell-svg { width: 100%; overflow: visible; }
+    .card-reports { font-size: 10px; color: var(--text-muted); margin-top: 0.5rem; }
+
+    /* Sources block */
+    .sources-block { margin-top: 2rem; padding: 1.25rem 1.5rem; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; font-size: 12px; color: var(--text-mid); line-height: 1.65; }
+    .sources-block strong { display: block; margin-bottom: 0.5rem; font-size: 13px; color: var(--text); }
+    .sources-block p { margin-bottom: 0.4rem; }
+    .sources-block p:last-child { margin-bottom: 0; }
+
+    /* FAQ */
+    .faq { margin-top: 2.5rem; }
+    .faq h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem; }
+    .faq-item { border-top: 1px solid var(--border); padding: 1rem 0; }
+    .faq-q { font-weight: 600; font-size: 14px; margin-bottom: 0.4rem; }
+    .faq-a { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
+    .faq-a a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Browse link */
+    .browse-link-row { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-mid); }
+    .browse-link-row a { color: var(--blue); font-weight: 600; }
+
+    /* Footer note */
+    .footer-note { margin-top: 2.5rem; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 1rem; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 2rem; }
+    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+    .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); }
+    .footer-links a:hover { color: var(--blue); }
+    .footer-copy { font-size: 12px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">
+    <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#3461FF"/><path d="M14 7v14M7 14h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+    NursePay
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="browse.html" class="btn-nav">Browse Pay</a></li>
+    <li><a href="submit.html" class="btn-nav-outline">Share Your Pay</a></li>
+    <li class="has-dropdown">
+      <a href="california.html">California Nurse Pay</a>
+      <ul class="dropdown">
+        <li><a href="california.html">Compare Hospitals</a></li>
+        <li><a href="contracts.html">Wage Tables</a></li>
+        <li><a href="california-nurse-salary.html">Salary by City</a></li>
+        <li><a href="nurse-pay-vs-rent-bay-area.html">Pay vs. Rent</a></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <a href="per-diem.html">Per Diem Jobs</a>
+      <ul class="dropdown">
+        <li><a href="per-diem.html">Hospitals (SF Bay Area)</a></li>
+        <li><a href="per-diem-agencies.html">Agencies (Nationwide)</a></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <a href="stories.html">From Real Nurses</a>
+      <ul class="dropdown">
+        <li><a href="specialty-interviews.html">Specialty Interviews</a></li>
+        <li><a href="side-hustles.html">Side Hustles</a></li>
+        <li><a href="career-changes.html">Career Changes</a></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <a href="about.html">About Me</a>
+      <ul class="dropdown">
+        <li><a href="about.html">About</a></li>
+        <li><a href="funding.html">How is it funded?</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </li>
+  </ul>
+  <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-wrap">
+  <h1>Nurse take home pay calculator</h1>
+  <p class="intro">Type your hourly rate and where you work, and I'll show a rough monthly take home pay after taxes and rent. It's made for RNs, whether you work staff or per diem, and the California numbers are the most complete. Everything on this page is calculated by NursePay. It's an estimate, not what nurses reported.</p>
+
+  <div class="calc-card">
+    <div class="inputs-grid">
+      <div class="input-group">
+        <label for="rate-input">Your hourly rate</label>
+        <div class="prefix-wrap"><input type="number" id="rate-input" placeholder="e.g. 55" min="1" max="999" step="0.01" inputmode="decimal" /></div>
+      </div>
+      <div class="input-group">
+        <label for="state-select">State</label>
+        <select id="state-select">
+          <option value="">Select state</option>
+          <option value="AK">Alaska</option>
+          <option value="AL">Alabama</option>
+          <option value="AR">Arkansas</option>
+          <option value="AZ">Arizona</option>
+          <option value="CA">California</option>
+          <option value="CO">Colorado</option>
+          <option value="CT">Connecticut</option>
+          <option value="DC">DC</option>
+          <option value="DE">Delaware</option>
+          <option value="FL">Florida</option>
+          <option value="GA">Georgia</option>
+          <option value="HI">Hawaii</option>
+          <option value="IA">Iowa</option>
+          <option value="ID">Idaho</option>
+          <option value="IL">Illinois</option>
+          <option value="IN">Indiana</option>
+          <option value="KS">Kansas</option>
+          <option value="KY">Kentucky</option>
+          <option value="LA">Louisiana</option>
+          <option value="MA">Massachusetts</option>
+          <option value="MD">Maryland</option>
+          <option value="ME">Maine</option>
+          <option value="MI">Michigan</option>
+          <option value="MN">Minnesota</option>
+          <option value="MO">Missouri</option>
+          <option value="MS">Mississippi</option>
+          <option value="MT">Montana</option>
+          <option value="NC">North Carolina</option>
+          <option value="ND">North Dakota</option>
+          <option value="NE">Nebraska</option>
+          <option value="NH">New Hampshire</option>
+          <option value="NJ">New Jersey</option>
+          <option value="NM">New Mexico</option>
+          <option value="NV">Nevada</option>
+          <option value="NY">New York</option>
+          <option value="OH">Ohio</option>
+          <option value="OK">Oklahoma</option>
+          <option value="OR">Oregon</option>
+          <option value="PA">Pennsylvania</option>
+          <option value="RI">Rhode Island</option>
+          <option value="SC">South Carolina</option>
+          <option value="SD">South Dakota</option>
+          <option value="TN">Tennessee</option>
+          <option value="TX">Texas</option>
+          <option value="UT">Utah</option>
+          <option value="VA">Virginia</option>
+          <option value="VT">Vermont</option>
+          <option value="WA">Washington</option>
+          <option value="WI">Wisconsin</option>
+          <option value="WV">West Virginia</option>
+          <option value="WY">Wyoming</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="city-select">City</label>
+        <select id="city-select" disabled>
+          <option value="">Select state first</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Shifts per week</label>
+        <div class="shifts-row" style="margin-top:0;">
+          <select id="shifts-select">
+            <option value="2">2 × 12-hr</option>
+            <option value="3" selected>3 × 12-hr</option>
+            <option value="4">4 × 12-hr</option>
+            <option value="5">5 × 8-hr (40 hr/wk)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="own-rent-row">
+      <button class="own-rent-toggle" id="own-rent-toggle" onclick="toggleOwnRent()">Already know your rent? Type it here.</button>
+      <div class="own-rent-field" id="own-rent-field">
+        <div class="input-group">
+          <label for="own-rent-input">Your monthly rent</label>
+          <div class="prefix-wrap"><input type="number" id="own-rent-input" placeholder="e.g. 1800" min="0" max="99999" step="1" inputmode="numeric" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="results" id="results">
+      <div class="results-eyebrow" id="results-eyebrow"></div>
+      <div class="results-row">
+        <div class="result-stat">
+          <div class="result-label">Before taxes</div>
+          <div class="result-num result-num-1" id="res-gross">—</div>
+          <div class="result-sub">each month</div>
+          <div class="result-tag">Calculated by NursePay</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-label">After taxes</div>
+          <div class="result-num result-num-2" id="res-aftertax">—</div>
+          <div class="result-sub">each month</div>
+          <div class="result-tag">Calculated by NursePay</div>
+        </div>
+        <div class="result-stat" id="res-afterrent-stat">
+          <div class="result-label">After taxes &amp; rent</div>
+          <div class="result-num result-num-3" id="res-afterrent">—</div>
+          <div class="result-sub">each month</div>
+          <div class="result-tag">Calculated by NursePay</div>
+        </div>
+      </div>
+
+      <div id="no-state-tax-note" class="no-state-tax-note" style="display:none;"></div>
+
+      <div class="assumption-line" id="assumption-line"></div>
+
+      <!-- How this is calculated -->
+      <div class="calc-detail">
+        <button class="calc-toggle-btn" onclick="toggleCalcDetail()">How this is calculated ▾</button>
+        <div class="calc-expanded" id="calc-expanded">
+          <p id="calc-federal-line"></p>
+          <p id="calc-state-line"></p>
+          <p id="calc-rent-line"></p>
+          <p>This estimate also leaves out local taxes, state payroll taxes, and what you put into retirement or health insurance before tax, so your paycheck will be different. If you also work as a 1099 contractor, you owe more payroll tax than this shows.</p>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="cards-row" id="cards-row"></div>
+
+    </div><!-- /results -->
+  </div><!-- /calc-card -->
+
+  <!-- Sources block -->
+  <div class="sources-block">
+    <strong>Where these numbers come from</strong>
+    <p>Pay is what you typed. Federal tax and Social Security and Medicare come from the IRS and the Social Security Administration. State tax comes from your state's own revenue department where I have checked it. Rent is from Zillow, 2024–2025 (most figures are from July 2024).</p>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq">
+    <h2>Questions nurses ask</h2>
+    <div class="faq-item">
+      <div class="faq-q">How much do nurses take home after taxes?</div>
+      <div class="faq-a">It depends on your hourly rate or salary, how many shifts you work and your state. Type your rate above to see a monthly number for your own pay. To see what nurses near you say they earn, <a href="browse.html">check what nurses reported</a>.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How is nurse take home pay calculated?</div>
+      <div class="faq-a">I multiply your hourly rate by your shifts for the month, then take out taxes and rent. Federal income tax uses the 2026 IRS tax brackets for a single filer, with the $16,100 standard deduction. Social Security is 6.2% on pay up to $184,500, and Medicare is 1.45%. I add state income tax only where I've checked your state's rates with the state itself. Then I take out rent. Each step is shown under "How this is calculated."</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is this a nurse paycheck calculator?</div>
+      <div class="faq-a">Not quite. It's an estimate, not your paycheck. Your real check depends on your withholding, benefits, shift differentials and overtime, and I don't know those. Use it to compare jobs and plan your month.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why does rent change the answer?</div>
+      <div class="faq-a">Two nurses with the same pay can have very different money left over depending on where they live. That's why the third number takes out rent. If you know your own rent, type it in.</div>
+    </div>
+  </div>
+
+  <div class="browse-link-row">
+    <a href="browse.html">See what nurses reported →</a>
+  </div>
+
+  <div class="footer-note">Estimates only, not tax advice.</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="logo" style="font-size:16px;">
+      <svg viewBox="0 0 28 28" fill="none" style="width:22px;height:22px;"><rect width="28" height="28" rx="7" fill="#3461FF"/><path d="M14 7v14M7 14h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+      NursePay
+    </a>
+    <div class="footer-links">
+      <a href="submit.html">Add Your Pay</a>
+      <a href="browse.html">Browse Pay</a>
+      <a href="california.html">California Pay</a>
+      <a href="stories.html">From Real Nurses</a>
+      <a href="contracts.html">Contracts</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="disclosure.html">Disclosure</a>
+    </div>
+    <p class="footer-copy">© 2026 NursePay. Built by a nurse, for nurses.</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+
+const RENT_DATA = {
+  "Anchorage|AK":{r:1950,d:"2025-09"},
+  "Fairbanks|AK":{r:1680,d:"2026-02"},
+  "Birmingham|AL":{r:1150,d:"2024-07"},
+  "Enterprise|AL":{r:1387,d:"2024-07"},
+  "Gadsden|AL":{r:875,d:"2024-07"},
+  "Huntsville|AL":{r:1500,d:"2024-07"},
+  "Montgomery|AL":{r:1195,d:"2024-07"},
+  "Rainsville|AL":{r:899,d:"2024-07"},
+  "Clinton|AR":{r:850,d:"2024-07"},
+  "Conway|AR":{r:1350,d:"2024-07"},
+  "Fayetteville|AR":{r:1695,d:"2024-07"},
+  "Forrest city|AR":{r:750,d:"2024-07"},
+  "Fort Smith|AR":{r:930,d:"2024-07"},
+  "Little Rock|AR":{r:1195,d:"2024-07"},
+  "North Little Rock|AR":{r:995,d:"2024-07"},
+  "Lake Havasu City|AZ":{r:1925,d:"2024-07"},
+  "Mesa|AZ":{r:2100,d:"2024-07"},
+  "Phoenix|AZ":{r:1955,d:"2024-07"},
+  "Scottsdale|AZ":{r:3000,d:"2024-07"},
+  "Tucson|AZ":{r:1595,d:"2024-07"},
+  "Anaheim|CA":{r:2458,d:"2024-07"},
+  "Arcadia|CA":{r:3112,d:"2025-09"},
+  "Bakersfield|CA":{r:1850,d:"2024-07"},
+  "Berkeley|CA":{r:2700,d:"2024-07"},
+  "Burbank|CA":{r:2625,d:"2024-07"},
+  "Burlingame|CA":{r:3300,d:"2025-12"},
+  "Clovis|CA":{r:2295,d:"2024-07"},
+  "Concord|CA":{r:2300,d:"2024-07"},
+  "Corona|CA":{r:3026,d:"2024-07"},
+  "Daly City|CA":{r:2500,d:"2024-07"},
+  "Duarte|CA":{r:2819,d:"2024-07"},
+  "Fresno|CA":{r:1650,d:"2024-07"},
+  "Glendale|CA":{r:2700,d:"2024-07"},
+  "Grass Valley|CA":{r:2195,d:"2024-07"},
+  "Greenbrae|CA":{r:2800,d:"2024-07"},
+  "Irvine|CA":{r:4300,d:"2024-07"},
+  "La Jolla|CA":{r:3000,d:"2024-07"},
+  "Lake Forest|CA":{r:3950,d:"2025-03"},
+  "Loma Linda|CA":{r:2356,d:"2024-07"},
+  "Long Beach|CA":{r:2195,d:"2024-07"},
+  "Los Angeles|CA":{r:2750,d:"2024-07"},
+  "Lynwood|CA":{r:2250,d:"2024-07"},
+  "Manteca|CA":{r:2700,d:"2024-07"},
+  "Martinez|CA":{r:2353,d:"2024-07"},
+  "Modesto|CA":{r:1799,d:"2024-07"},
+  "Montclair|CA":{r:2395,d:"2024-07"},
+  "Oakland|CA":{r:2250,d:"2024-07"},
+  "Oceanside|CA":{r:3199,d:"2024-07"},
+  "Orange|CA":{r:3400,d:"2024-07"},
+  "Palm Springs|CA":{r:3444,d:"2024-07"},
+  "Palo Alto|CA":{r:3195,d:"2024-07"},
+  "Pasadena|CA":{r:2800,d:"2024-07"},
+  "Pleasanton|CA":{r:3098,d:"2024-07"},
+  "Rancho Mirage|CA":{r:5500,d:"2024-07"},
+  "Red Bluff|CA":{r:1295,d:"2024-07"},
+  "Roseville|CA":{r:2693,d:"2024-07"},
+  "Sacramento|CA":{r:1975,d:"2024-07"},
+  "Salinas|CA":{r:2300,d:"2024-07"},
+  "San Bernardino|CA":{r:1770,d:"2024-07"},
+  "San Diego|CA":{r:3000,d:"2024-07"},
+  "San Francisco|CA":{r:3222,d:"2024-07"},
+  "San Jose|CA":{r:2871,d:"2024-07"},
+  "San Leandro|CA":{r:2395,d:"2024-07"},
+  "San Luis Obispo|CA":{r:2745,d:"2024-07"},
+  "San Pablo|CA":{r:2750,d:"2024-07"},
+  "Santa Barbara|CA":{r:4850,d:"2024-07"},
+  "Santa Clara|CA":{r:2995,d:"2024-07"},
+  "Santa Monica|CA":{r:3595,d:"2024-07"},
+  "Santa Rosa|CA":{r:2500,d:"2024-07"},
+  "Stanford|CA":{r:3195,d:"2024-07"},
+  "Ventura|CA":{r:2750,d:"2024-07"},
+  "Visalia|CA":{r:1995,d:"2024-07"},
+  "Alamosa|CO":{r:1100,d:"2024-07"},
+  "Aurora|CO":{r:2248,d:"2024-07"},
+  "Colorado Springs|CO":{r:1800,d:"2024-07"},
+  "Denver|CO":{r:2075,d:"2024-07"},
+  "Grand Junction|CO":{r:1650,d:"2025-06"},
+  "Littleton|CO":{r:2086,d:"2024-07"},
+  "Longmont|CO":{r:1950,d:"2024-07"},
+  "Wheat Ridge|CO":{r:1950,d:"2024-07"},
+  "Bridgeport|CT":{r:1900,d:"2024-07"},
+  "Hartford|CT":{r:1387,d:"2024-07"},
+  "Middlebury|CT":{r:3800,d:"2024-07"},
+  "Norwich|CT":{r:1450,d:"2024-07"},
+  "Pomfret|CT":{r:2100,d:"2024-07"},
+  "Ridgefield|CT":{r:2600,d:"2024-07"},
+  "Torrington|CT":{r:1450,d:"2024-07"},
+  "West Haven|CT":{r:1750,d:"2024-07"},
+  "Washington DC|DC":{r:2485,d:"2024-07"},
+  "Dover|DE":{r:1600,d:"2024-07"},
+  "Lewes|DE":{r:2200,d:"2024-11"},
+  "Wilmington|DE":{r:1611,d:"2024-07"},
+  "Boca Raton|FL":{r:3370,d:"2024-07"},
+  "Bradenton|FL":{r:2625,d:"2024-07"},
+  "Clearwater|FL":{r:2400,d:"2024-07"},
+  "Fort Lauderdale|FL":{r:2995,d:"2024-07"},
+  "Fort Myers|FL":{r:2100,d:"2025-09"},
+  "Fort Pierce|FL":{r:2295,d:"2024-07"},
+  "Fort Walton Beach|FL":{r:1760,d:"2024-07"},
+  "Ft. Lauderdale|FL":{r:2995,d:"2024-07"},
+  "Gainesville|FL":{r:1600,d:"2024-07"},
+  "Hollywood|FL":{r:2900,d:"2024-07"},
+  "Jacksonville|FL":{r:1678,d:"2024-07"},
+  "Lakeland|FL":{r:1854,d:"2024-07"},
+  "Melbourne|FL":{r:2085,d:"2024-07"},
+  "Miami|FL":{r:3250,d:"2024-07"},
+  "New Port Richey|FL":{r:1930,d:"2024-07"},
+  "Ocala|FL":{r:1750,d:"2024-07"},
+  "Orange Park|FL":{r:1879,d:"2024-07"},
+  "Orlando|FL":{r:2100,d:"2024-07"},
+  "Pensacola|FL":{r:1750,d:"2024-07"},
+  "Port Saint Lucie|FL":{r:2595,d:"2025-09"},
+  "Saint Petersburg|FL":{r:2100,d:"2024-10"},
+  "Sarasota|FL":{r:2975,d:"2024-07"},
+  "Tampa|FL":{r:2150,d:"2024-07"},
+  "West Palm Beach|FL":{r:2795,d:"2024-07"},
+  "West palm Beach|FL":{r:2795,d:"2024-07"},
+  "Weston|FL":{r:3700,d:"2024-07"},
+  "Atlanta|GA":{r:2100,d:"2024-07"},
+  "Augusta|GA":{r:1250,d:"2024-07"},
+  "Canton|GA":{r:2295,d:"2026-06"},
+  "Chatsworth|GA":{r:1200,d:"2026-09"},
+  "Columbus|GA":{r:1077,d:"2024-07"},
+  "Douglasville|GA":{r:1979,d:"2024-07"},
+  "Jasper|GA":{r:2200,d:"2024-07"},
+  "Lagrange|GA":{r:1100,d:"2025-09"},
+  "Macon|GA":{r:1195,d:"2024-07"},
+  "Savannah|GA":{r:2100,d:"2024-07"},
+  "Aiea|HI":{r:2600,d:"2024-07"},
+  "Honolulu|HI":{r:2650,d:"2024-10"},
+  "Davenport|IA":{r:995,d:"2024-07"},
+  "Des Moines|IA":{r:1100,d:"2024-07"},
+  "Newton|IA":{r:710,d:"2024-07"},
+  "Oskaloosa|IA":{r:975,d:"2024-07"},
+  "West Burlington|IA":{r:800,d:"2024-07"},
+  "Boise|ID":{r:1713,d:"2024-07"},
+  "Burley|ID":{r:1550,d:"2024-07"},
+  "Grangeville|ID":{r:595,d:"2026-06"},
+  "Rigby|ID":{r:1650,d:"2025-03"},
+  "Alton|IL":{r:875,d:"2024-07"},
+  "Arlington Heights|IL":{r:2100,d:"2026-04"},
+  "Berwyn|IL":{r:1400,d:"2024-07"},
+  "Chicago|IL":{r:1995,d:"2024-07"},
+  "Chicago Heights|IL":{r:1399,d:"2024-07"},
+  "Elmhurst IL|IL":{r:3825,d:"2025-02"},
+  "Evanston|IL":{r:2230,d:"2024-07"},
+  "Galena|IL":{r:4200,d:"2024-07"},
+  "Gurnee|IL":{r:1947,d:"2024-07"},
+  "La Grange|IL":{r:2050,d:"2024-10"},
+  "Naperville|IL":{r:2400,d:"2024-07"},
+  "New Lenox|IL":{r:1992,d:"2024-07"},
+  "Normal|IL":{r:765,d:"2024-07"},
+  "Oak Lawn|IL":{r:2000,d:"2024-10"},
+  "Palos Heights|IL":{r:2600,d:"2025-03"},
+  "Peoria|IL":{r:973,d:"2024-07"},
+  "Springfield|IL":{r:1100,d:"2025-05"},
+  "Waukegan|IL":{r:1400,d:"2024-07"},
+  "Wheaton|IL":{r:2301,d:"2024-07"},
+  "Avon|IN":{r:1920,d:"2024-07"},
+  "Bloomington|IN":{r:1741,d:"2024-07"},
+  "Danville|IN":{r:1426,d:"2024-07"},
+  "Elkhart|IN":{r:875,d:"2024-07"},
+  "Evansville|IN":{r:900,d:"2024-07"},
+  "Fort Wayne|IN":{r:1200,d:"2024-07"},
+  "Goshen|IN":{r:925,d:"2024-07"},
+  "Indianaplois|IN":{r:1375,d:"2024-07"},
+  "Indianapolis|IN":{r:1375,d:"2024-07"},
+  "Lafayette|IN":{r:1150,d:"2024-07"},
+  "Mishawaka|IN":{r:1000,d:"2024-07"},
+  "Seymour|IN":{r:800,d:"2024-07"},
+  "South Bend|IN":{r:1265,d:"2024-07"},
+  "Kansas City|KS":{r:1200,d:"2024-07"},
+  "Overland Park|KS":{r:1838,d:"2024-07"},
+  "Topeka|KS":{r:898,d:"2024-07"},
+  "Bowling Green|KY":{r:1150,d:"2024-07"},
+  "Edgewood|KY":{r:2000,d:"2024-07"},
+  "Florence|KY":{r:1900,d:"2024-07"},
+  "Louisville|KY":{r:1300,d:"2024-07"},
+  "Baton Rouge|LA":{r:1300,d:"2024-07"},
+  "Lafayette|LA":{r:1445,d:"2024-07"},
+  "Monroe|LA":{r:800,d:"2024-07"},
+  "New Orleans|LA":{r:1750,d:"2024-07"},
+  "Shreveport|LA":{r:935,d:"2024-07"},
+  "Slidell|LA":{r:1750,d:"2026-10"},
+  "Barnstable|MA":{r:2687,d:"2024-07"},
+  "Beverly|MA":{r:2000,d:"2025-03"},
+  "Boston|MA":{r:3350,d:"2024-07"},
+  "Brockton|MA":{r:1963,d:"2024-07"},
+  "Burlington|MA":{r:3153,d:"2024-07"},
+  "Cambridge|MA":{r:3600,d:"2025-06"},
+  "Framingham|MA":{r:2475,d:"2024-07"},
+  "Gardner|MA":{r:1650,d:"2025-09"},
+  "Hampden|MA":{r:1800,d:"2024-07"},
+  "Lowell|MA":{r:2167,d:"2024-07"},
+  "Newton|MA":{r:3230,d:"2024-07"},
+  "Shirley|MA":{r:1950,d:"2025-03"},
+  "Southbridge|MA":{r:1900,d:"2024-07"},
+  "Worcester|MA":{r:2001,d:"2024-07"},
+  "Baltimore|MD":{r:1535,d:"2024-07"},
+  "Clinton|MD":{r:2475,d:"2024-07"},
+  "Glen Burnie|MD":{r:1680,d:"2024-07"},
+  "Largo|MD":{r:1725,d:"2026-08"},
+  "Silver Spring|MD":{r:1700,d:"2025-03"},
+  "Washington DC|MD":{r:2485,d:"2025-02"},
+  "Lewiston|ME":{r:1583,d:"2024-07"},
+  "Ann Arbor|MI":{r:2257,d:"2025-10"},
+  "Chelsea|MI":{r:2500,d:"2025-03"},
+  "Detroit|MI":{r:1200,d:"2024-07"},
+  "Garden City|MI":{r:1600,d:"2024-11"},
+  "Grand Rapids|MI":{r:1800,d:"2024-07"},
+  "Kalamazoo|MI":{r:1200,d:"2024-07"},
+  "Lansing|MI":{r:1045,d:"2024-07"},
+  "Lapeer|MI":{r:1275,d:"2024-07"},
+  "Traverse City|MI":{r:2195,d:"2024-07"},
+  "Warren|MI":{r:1350,d:"2024-07"},
+  "Duluth|MN":{r:1506,d:"2024-07"},
+  "Grand Rapids|MN":{r:900,d:"2024-07"},
+  "Minneapolis|MN":{r:1493,d:"2024-07"},
+  "Saint Cloud|MN":{r:950,d:"2024-07"},
+  "St. Paul|MN":{r:1303,d:"2024-07"},
+  "Columbia|MO":{r:1350,d:"2024-07"},
+  "Kansas City|MO":{r:1323,d:"2024-07"},
+  "Ofallon|MO":{r:2244,d:"2024-07"},
+  "Rolla|MO":{r:1000,d:"2025-10"},
+  "Saint Louis|MO":{r:1285,d:"2026-10"},
+  "Springfield|MO":{r:1264,d:"2024-07"},
+  "St. Louis|MO":{r:1250,d:"2024-07"},
+  "Corinth|MS":{r:650,d:"2024-07"},
+  "Gulfport|MS":{r:1463,d:"2024-07"},
+  "Butte|MT":{r:1200,d:"2024-07"},
+  "Great Falls|MT":{r:1350,d:"2024-07"},
+  "Caldwell|NC":{r:2200,d:"2024-07"},
+  "Chapel Hill|NC":{r:1811,d:"2024-07"},
+  "Charlotte|NC":{r:1920,d:"2024-07"},
+  "Concord|NC":{r:2300,d:"2024-07"},
+  "Durham|NC":{r:1900,d:"2024-07"},
+  "Hendersonville|NC":{r:2000,d:"2024-07"},
+  "Lumberton|NC":{r:975,d:"2024-07"},
+  "Raeford|NC":{r:1750,d:"2025-05"},
+  "Raleigh|NC":{r:1835,d:"2024-07"},
+  "Sparta|NC":{r:900,d:"2024-07"},
+  "Wilmington|NC":{r:1850,d:"2024-07"},
+  "Winston Salem|NC":{r:1400,d:"2024-07"},
+  "Fargo|ND":{r:1025,d:"2024-07"},
+  "Lincoln|NE":{r:1234,d:"2024-07"},
+  "Omaha|NE":{r:1260,d:"2024-07"},
+  "Concord|NH":{r:1850,d:"2024-07"},
+  "Manchester|NH":{r:1745,d:"2024-07"},
+  "Nashua|NH":{r:1985,d:"2024-07"},
+  "Rye|NH":{r:2195,d:"2024-12"},
+  "Atlantic City|NJ":{r:1795,d:"2024-07"},
+  "Bordentown|NJ":{r:2000,d:"2024-09"},
+  "Brick|NJ":{r:2900,d:"2025-05"},
+  "Bridgewater|NJ":{r:2500,d:"2024-07"},
+  "Budd Lake|NJ":{r:2410,d:"2024-07"},
+  "Camden|NJ":{r:1500,d:"2024-07"},
+  "East Orange|NJ":{r:2000,d:"2024-07"},
+  "Hackensack|NJ":{r:2488,d:"2024-07"},
+  "Hopewell|NJ":{r:3500,d:"2024-07"},
+  "Livingston|NJ":{r:3668,d:"2024-07"},
+  "Long Branch|NJ":{r:3650,d:"2024-07"},
+  "Mullica hill|NJ":{r:2100,d:"2024-07"},
+  "Neptune|NJ":{r:3092,d:"2024-07"},
+  "Newark|NJ":{r:2100,d:"2024-07"},
+  "Phillipsburg|NJ":{r:1700,d:"2025-03"},
+  "Plainsboro Township|NJ":{r:2225,d:"2024-07"},
+  "Princeton|NJ":{r:3600,d:"2024-07"},
+  "Toms River|NJ":{r:3000,d:"2024-07"},
+  "Union|NJ":{r:2500,d:"2024-07"},
+  "Albuquerque|NM":{r:1460,d:"2024-07"},
+  "Clovis|NM":{r:1100,d:"2024-07"},
+  "Elko|NV":{r:1600,d:"2024-07"},
+  "Las Vegas|NV":{r:2000,d:"2024-07"},
+  "Reno|NV":{r:1757,d:"2024-07"},
+  "Albany|NY":{r:1795,d:"2024-07"},
+  "Bronx|NY":{r:3490,d:"2024-07"},
+  "Brooklyn|NY":{r:3490,d:"2024-07"},
+  "Buffalo|NY":{r:1325,d:"2024-07"},
+  "Carmel|NY":{r:2500,d:"2024-12"},
+  "Cooperstown|NY":{r:2900,d:"2024-07"},
+  "Ithaca|NY":{r:2038,d:"2024-07"},
+  "Kingston|NY":{r:1945,d:"2024-07"},
+  "Malone|NY":{r:1485,d:"2024-07"},
+  "New City|NY":{r:2500,d:"2024-07"},
+  "New York|NY":{r:3490,d:"2025-03"},
+  "New York City|NY":{r:3490,d:"2024-07"},
+  "Potsdam|NY":{r:1050,d:"2024-07"},
+  "Poughkeepsie|NY":{r:2000,d:"2024-07"},
+  "Rochester|NY":{r:1333,d:"2024-07"},
+  "Valley Stream|NY":{r:3000,d:"2026-07"},
+  "White plains|NY":{r:2850,d:"2024-07"},
+  "Akron|OH":{r:999,d:"2024-07"},
+  "Beavercreek|OH":{r:1995,d:"2024-07"},
+  "Chardon|OH":{r:1295,d:"2024-07"},
+  "Cincinnati|OH":{r:1300,d:"2024-07"},
+  "Cleveland|OH":{r:1168,d:"2024-07"},
+  "Columbus|OH":{r:1481,d:"2024-07"},
+  "Dayton|OH":{r:950,d:"2024-07"},
+  "East Liverpool|OH":{r:880,d:"2024-07"},
+  "Lima|OH":{r:816,d:"2024-07"},
+  "Springfield|OH":{r:1000,d:"2025-09"},
+  "Ada|OK":{r:1100,d:"2024-07"},
+  "Muskogee|OK":{r:850,d:"2024-07"},
+  "Norman|OK":{r:1395,d:"2024-07"},
+  "Oklahoma City|OK":{r:1325,d:"2024-07"},
+  "Tulsa|OK":{r:1350,d:"2024-07"},
+  "Albany|OR":{r:1795,d:"2024-07"},
+  "Coos Bay|OR":{r:2300,d:"2024-07"},
+  "Corvallis|OR":{r:1736,d:"2024-07"},
+  "Medford|OR":{r:1600,d:"2024-07"},
+  "Portland|OR":{r:1650,d:"2024-07"},
+  "Salem|OR":{r:1488,d:"2024-07"},
+  "Springfield|OR":{r:1500,d:"2024-07"},
+  "Willamette Valley|OR":{r:1650,d:"2024-07"},
+  "Allentown|PA":{r:1509,d:"2024-07"},
+  "Bethlehem|PA":{r:1911,d:"2024-07"},
+  "Bryn Mawr|PA":{r:2007,d:"2024-07"},
+  "Coatesville|PA":{r:1676,d:"2026-01"},
+  "Danville|PA":{r:1295,d:"2024-07"},
+  "Ephrata|PA":{r:1150,d:"2024-07"},
+  "Erie|PA":{r:1000,d:"2024-07"},
+  "Harrisburg|PA":{r:1325,d:"2024-07"},
+  "Hershey|PA":{r:2200,d:"2024-07"},
+  "King of Prussia|PA":{r:2217,d:"2024-07"},
+  "Lancaster|PA":{r:1600,d:"2026-08"},
+  "Lewistown|PA":{r:750,d:"2024-07"},
+  "Philadelphia|PA":{r:1650,d:"2024-07"},
+  "Pittsburgh|PA":{r:1400,d:"2024-07"},
+  "Plymouth Meeting|PA":{r:1886,d:"2024-07"},
+  "Reading|PA":{r:1200,d:"2024-07"},
+  "Washington|PA":{r:960,d:"2024-07"},
+  "Wilkes-Barre|PA":{r:1200,d:"2024-07"},
+  "Wyncote|PA":{r:2200,d:"2024-07"},
+  "Wynnewood|PA":{r:2145,d:"2024-07"},
+  "York|PA":{r:1295,d:"2026-10"},
+  "Providence|RI":{r:2200,d:"2024-07"},
+  "Charleston|SC":{r:2702,d:"2024-07"},
+  "Columbia|SC":{r:1495,d:"2024-07"},
+  "Conway|SC":{r:1900,d:"2024-07"},
+  "Easley|SC":{r:2000,d:"2025-07"},
+  "Ridgeville|SC":{r:2900,d:"2024-07"},
+  "Seneca|SC":{r:1675,d:"2024-07"},
+  "Sioux Falls|SD":{r:1055,d:"2024-07"},
+  "Watertown|SD":{r:895,d:"2024-07"},
+  "Chattanooga|TN":{r:1671,d:"2024-07"},
+  "Clarksville|TN":{r:1450,d:"2026-07"},
+  "Elizabethton|TN":{r:495,d:"2024-07"},
+  "Greeneville|TN":{r:1200,d:"2025-07"},
+  "Johnson City|TN":{r:1500,d:"2025-07"},
+  "Knoxville|TN":{r:1867,d:"2024-07"},
+  "Memphis|TN":{r:1300,d:"2024-07"},
+  "Murfreesboro|TN":{r:2000,d:"2024-07"},
+  "Nashville|TN":{r:2200,d:"2024-10"},
+  "Sweetwater|TN":{r:950,d:"2025-09"},
+  "Abilene|TX":{r:1695,d:"2025-09"},
+  "Austin|TX":{r:2100,d:"2024-07"},
+  "College Station|TX":{r:1950,d:"2025-09"},
+  "Conroe|TX":{r:1850,d:"2024-07"},
+  "Corpus Christi|TX":{r:1484,d:"2024-07"},
+  "Dallas|TX":{r:1977,d:"2024-07"},
+  "Dallas-Fort Worth|TX":{r:1977,d:"2024-07"},
+  "Denton|TX":{r:1700,d:"2024-07"},
+  "El Paso|TX":{r:1600,d:"2024-07"},
+  "Fort Worth|TX":{r:2015,d:"2024-07"},
+  "Hillsboro|TX":{r:1200,d:"2025-06"},
+  "Houston|TX":{r:1835,d:"2024-07"},
+  "Jacksboro|TX":{r:1800,d:"2026-11"},
+  "Livingston|TX":{r:1500,d:"2024-07"},
+  "Longview|TX":{r:1350,d:"2024-07"},
+  "Lubbock|TX":{r:1400,d:"2024-07"},
+  "Lufkin|TX":{r:1000,d:"2024-07"},
+  "McKinney|TX":{r:2500,d:"2024-07"},
+  "Plano|TX":{r:2495,d:"2024-07"},
+  "Richardson|TX":{r:2400,d:"2024-07"},
+  "Round Rock|TX":{r:2200,d:"2024-07"},
+  "San Angelo|TX":{r:1375,d:"2026-06"},
+  "San Antonio|TX":{r:1695,d:"2024-07"},
+  "Sunnyvale|TX":{r:3100,d:"2024-07"},
+  "Tyler|TX":{r:1495,d:"2024-07"},
+  "Vidor|TX":{r:1500,d:"2024-07"},
+  "Waco|TX":{r:1495,d:"2025-09"},
+  "Bountiful|UT":{r:1650,d:"2024-07"},
+  "Cedar City|UT":{r:1095,d:"2024-07"},
+  "Clearfield|UT":{r:1895,d:"2024-07"},
+  "Layton|UT":{r:1731,d:"2024-07"},
+  "Lehi|UT":{r:2200,d:"2024-07"},
+  "Logan|UT":{r:1550,d:"2024-07"},
+  "Midvale|UT":{r:1795,d:"2024-07"},
+  "Millcreek|UT":{r:1800,d:"2024-07"},
+  "Murray|UT":{r:1584,d:"2024-07"},
+  "Ogden|UT":{r:1400,d:"2024-07"},
+  "Orem|UT":{r:1499,d:"2024-07"},
+  "Price|UT":{r:1145,d:"2024-07"},
+  "Provo|UT":{r:1395,d:"2024-07"},
+  "Riverton|UT":{r:2298,d:"2024-07"},
+  "Salt Lake City|UT":{r:1549,d:"2024-07"},
+  "Sandy|UT":{r:2100,d:"2024-07"},
+  "Saratoga Springs|UT":{r:2200,d:"2024-07"},
+  "St. George|UT":{r:1850,d:"2024-07"},
+  "West Valley City|UT":{r:1757,d:"2024-07"},
+  "Charlottesville|VA":{r:2054,d:"2024-07"},
+  "Fairfax|VA":{r:2450,d:"2024-07"},
+  "Fredericksburg|VA":{r:2200,d:"2026-08"},
+  "Hamptom|VA":{r:1695,d:"2024-07"},
+  "Herndon|VA":{r:2900,d:"2024-07"},
+  "Lansdowne|VA":{r:1400,d:"2024-07"},
+  "Manassas|VA":{r:2400,d:"2025-12"},
+  "Norfolk|VA":{r:1659,d:"2025-09"},
+  "Petersburg|VA":{r:1122,d:"2024-07"},
+  "Richmond|VA":{r:1600,d:"2024-07"},
+  "Roanoke|VA":{r:1234,d:"2024-07"},
+  "Virginia Beach|VA":{r:2000,d:"2024-07"},
+  "Williamsburg|VA":{r:2100,d:"2024-07"},
+  "Winchester|VA":{r:1700,d:"2024-07"},
+  "Woodbridge|VA":{r:2550,d:"2025-07"},
+  "Saint Johnsbury|VT":{r:1100,d:"2025-09"},
+  "Lakewood|WA":{r:1460,d:"2024-07"},
+  "Seattle|WA":{r:1995,d:"2024-07"},
+  "Spokane|WA":{r:1551,d:"2025-09"},
+  "Tacoma|WA":{r:1606,d:"2024-07"},
+  "Vancouver|WA":{r:1795,d:"2024-07"},
+  "Brookfield|WI":{r:2500,d:"2024-07"},
+  "Eau Claire|WI":{r:1200,d:"2024-07"},
+  "La Crosse|WI":{r:1100,d:"2024-07"},
+  "Pewaukee|WI":{r:2225,d:"2024-07"},
+  "Shawano|WI":{r:845,d:"2025-09"},
+  "Wauwatosa|WI":{r:1495,d:"2024-07"},
+  "Keyser|WV":{r:685,d:"2024-07"},
+  "Casper|WY":{r:1195,d:"2024-07"},
+  "Cheyenne|WY":{r:1450,d:"2026-04"},
+  "Cody|WY":{r:1750,d:"2024-07"},
+  "Evanston|WY":{r:1180,d:"2024-07"},
+  "Laramie|WY":{r:1149,d:"2026-06"}
+};
+
+// ── State tax (VERIFIED sources only per Casey's official-sources rule) ──────
+// No-tax and flat-rate states: Tax Foundation / state revenue departments, 2026
+// California: graduated brackets, California Franchise Tax Board
+// Georgia: conflict (5.19% vs 5.09%) — treat as unverified until resolved
+// All other states: state tax NOT shown; note displayed to nurse instead
+const STATE_TAX = {
+  AK:{type:'none'}, FL:{type:'none'}, NV:{type:'none'}, NH:{type:'none'},
+  SD:{type:'none'}, TN:{type:'none'}, TX:{type:'none'}, WA:{type:'none'}, WY:{type:'none'},
+  AZ:{type:'flat',rate:2.50}, CO:{type:'flat',rate:4.40}, ID:{type:'flat',rate:5.30},
+  IL:{type:'flat',rate:4.95}, IN:{type:'flat',rate:2.95}, IA:{type:'flat',rate:3.80},
+  KY:{type:'flat',rate:3.50}, LA:{type:'flat',rate:3.00}, MI:{type:'flat',rate:4.25},
+  MS:{type:'flat',rate:4.00}, NC:{type:'flat',rate:3.99}, OH:{type:'flat',rate:2.75},
+  PA:{type:'flat',rate:3.07}, UT:{type:'flat',rate:4.50},
+  CA:{type:'grad',brackets:[
+    [0,0.01],[11079,0.02],[26264,0.04],[41452,0.06],[57542,0.08],
+    [72724,0.093],[371479,0.103],[445771,0.113],[742953,0.123],[1000000,0.133]
+  ]}
+};
+
+// 2026 Federal tax (IRS single filer)
+const FED_STD_DED = 16100;
+const FED_BRACKETS = [
+  [0,0.10],[12400,0.12],[50400,0.22],[105700,0.24],
+  [201775,0.32],[256225,0.35],[640600,0.37]
+];
+// FICA 2026 (SSA)
+const SS_RATE = 0.062, SS_CAP = 184500, MC_RATE = 0.0145;
+const MC_EXTRA_RATE = 0.009, MC_EXTRA_THRESH = 200000;
+// Weeks per month (Casey: 4.33)
+const WEEKS_PER_MONTH = 4.33;
+// Hours per shift type
+const SHIFT_HOURS = {2:24, 3:36, 4:48, 5:40};
+
+const STATE_NAMES = {
+  AL:'Alabama',AR:'Arkansas',CT:'Connecticut',DC:'DC',DE:'Delaware',
+  GA:'Georgia',HI:'Hawaii',KS:'Kansas',MA:'Massachusetts',MD:'Maryland',
+  ME:'Maine',MN:'Minnesota',MO:'Missouri',MT:'Montana',NE:'Nebraska',
+  NJ:'New Jersey',NM:'New Mexico',ND:'North Dakota',NY:'New York',
+  OK:'Oklahoma',OR:'Oregon',RI:'Rhode Island',SC:'South Carolina',
+  VA:'Virginia',VT:'Vermont',WI:'Wisconsin',WV:'West Virginia'
+};
+
+// ── Tax calculation ──────────────────────────────────────────────────────────
+function calcFederalTax(annualGross) {
+  const taxable = Math.max(0, annualGross - FED_STD_DED);
+  let tax = 0;
+  for (let i = 0; i < FED_BRACKETS.length; i++) {
+    const lo = FED_BRACKETS[i][0];
+    const rate = FED_BRACKETS[i][1];
+    const hi = i + 1 < FED_BRACKETS.length ? FED_BRACKETS[i+1][0] : Infinity;
+    if (taxable <= lo) break;
+    tax += (Math.min(taxable, hi) - lo) * rate;
+  }
+  return tax;
+}
+
+function calcFICA(annualGross) {
+  const ss = Math.min(annualGross, SS_CAP) * SS_RATE;
+  const mc = annualGross * MC_RATE + (annualGross > MC_EXTRA_THRESH ? (annualGross - MC_EXTRA_THRESH) * MC_EXTRA_RATE : 0);
+  return ss + mc;
+}
+
+function calcStateTax(state, annualGross) {
+  const info = STATE_TAX[state];
+  if (!info) return null; // unverified
+  if (info.type === 'none') return 0;
+  if (info.type === 'flat') return annualGross * info.rate / 100;
+  if (info.type === 'grad') {
+    let tax = 0;
+    for (let i = 0; i < info.brackets.length; i++) {
+      const lo = info.brackets[i][0];
+      const rate = info.brackets[i][1];
+      const hi = i + 1 < info.brackets.length ? info.brackets[i+1][0] : Infinity;
+      if (annualGross <= lo) break;
+      tax += (Math.min(annualGross, hi) - lo) * rate;
+    }
+    return tax;
+  }
+  return null;
+}
+
+function fmt(n) {
+  return '$' + Math.round(Math.abs(n)).toLocaleString();
+}
+
+// ── City dropdown ──────────────────────────────────────────────────────────
+const CITIES_BY_STATE = {};
+for (const key of Object.keys(RENT_DATA)) {
+  const parts = key.split('|');
+  const city = parts[0], state = parts[1];
+  if (!CITIES_BY_STATE[state]) CITIES_BY_STATE[state] = [];
+  CITIES_BY_STATE[state].push(city);
+}
+
+const stateSelect = document.getElementById('state-select');
+const citySelect = document.getElementById('city-select');
+const rateInput = document.getElementById('rate-input');
+const shiftsSelect = document.getElementById('shifts-select');
+const ownRentInput = document.getElementById('own-rent-input');
+
+stateSelect.addEventListener('change', function() {
+  const state = this.value;
+  citySelect.innerHTML = '';
+  if (!state) {
+    citySelect.disabled = true;
+    citySelect.innerHTML = '<option value="">Select state first</option>';
+  } else {
+    const cities = (CITIES_BY_STATE[state] || []).slice().sort();
+    if (cities.length === 0) {
+      citySelect.disabled = true;
+      citySelect.innerHTML = '<option value="">No cities in data yet</option>';
+    } else {
+      citySelect.disabled = false;
+      const opt0 = document.createElement('option');
+      opt0.value = ''; opt0.textContent = 'Select city (optional)';
+      citySelect.appendChild(opt0);
+      cities.forEach(function(c) {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c;
+        citySelect.appendChild(opt);
+      });
+    }
+  }
+  maybeCalculate();
+});
+
+[rateInput, stateSelect, citySelect, shiftsSelect, ownRentInput].forEach(function(el) {
+  el.addEventListener('input', maybeCalculate);
+  el.addEventListener('change', maybeCalculate);
+});
+
+function toggleOwnRent() {
+  const field = document.getElementById('own-rent-field');
+  field.classList.toggle('open');
+  document.getElementById('own-rent-toggle').textContent =
+    field.classList.contains('open') ? 'Use rent from our data instead.' : 'Already know your rent? Type it here.';
+  maybeCalculate();
+}
+
+function toggleCalcDetail() {
+  const el = document.getElementById('calc-expanded');
+  el.classList.toggle('open');
+  document.querySelector('.calc-toggle-btn').textContent =
+    el.classList.contains('open') ? 'Hide details ▴' : 'How this is calculated ▾';
+}
+
+function maybeCalculate() {
+  const hourly = parseFloat(rateInput.value);
+  const state = stateSelect.value;
+  if (!hourly || hourly <= 0 || !state) {
+    document.getElementById('results').classList.remove('visible');
+    return;
+  }
+  const shiftsPerWeek = parseInt(shiftsSelect.value) || 3;
+  const city = citySelect.value || '';
+  const rentKey = city + '|' + state;
+  const rentEntry = RENT_DATA[rentKey] || null;
+
+  const ownRentField = document.getElementById('own-rent-field');
+  const ownRentVal = ownRentField.classList.contains('open') ? parseFloat(ownRentInput.value) : NaN;
+  const rent = !isNaN(ownRentVal) && ownRentVal > 0 ? ownRentVal
+    : (rentEntry ? rentEntry.r : null);
+  const rentDateStr = (!isNaN(ownRentVal) && ownRentVal > 0) ? null
+    : (rentEntry ? rentEntry.d : null);
+  const isOwnRent = !isNaN(ownRentVal) && ownRentVal > 0;
+
+  renderResults(hourly, shiftsPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry);
+}
+
+function rentMonthLabel(d) {
+  if (!d) return 'Jul 2024';
+  const parts = d.split('-');
+  if (parts.length < 2) return d;
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return (months[parseInt(parts[1])-1] || parts[1]) + ' ' + parts[0];
+}
+
+function stalenessNote(d) {
+  if (!d) return '';
+  const parts = d.split('-');
+  if (parts.length < 2) return '';
+  const then = new Date(parseInt(parts[0]), parseInt(parts[1])-1, 1);
+  const months = (new Date(2026,11,4) - then) / (1000*60*60*24*30.44);
+  if (months >= 24) return ' This figure is over two years old — worth checking current listings.';
+  if (months >= 12) return ' Worth a quick check on current listings.';
+  return '';
+}
+
+function renderResults(hourly, shiftsPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry) {
+  const hoursPerWeek = SHIFT_HOURS[shiftsPerWeek] || 36;
+  const annualGross = hourly * hoursPerWeek * 52;
+  const monthlyGross = hourly * hoursPerWeek * WEEKS_PER_MONTH;
+
+  const fedTax = calcFederalTax(annualGross);
+  const fica = calcFICA(annualGross);
+  const stateTax = calcStateTax(state, annualGross);
+  const verified = stateTax !== null;
+
+  const monthlyFed = fedTax / 12;
+  const monthlyFICA = fica / 12;
+  const monthlyState = verified ? stateTax / 12 : 0;
+  const totalMonthlyTax = monthlyFed + monthlyFICA + monthlyState;
+  const afterTax = monthlyGross - totalMonthlyTax;
+
+  const resultsEl = document.getElementById('results');
+  resultsEl.classList.add('visible');
+
+  document.getElementById('res-gross').textContent = fmt(monthlyGross);
+  document.getElementById('res-aftertax').textContent = fmt(afterTax);
+
+  const afterRentStat = document.getElementById('res-afterrent-stat');
+  if (rent) {
+    document.getElementById('res-afterrent').textContent = fmt(afterTax - rent);
+    afterRentStat.style.display = '';
+  } else {
+    afterRentStat.style.display = 'none';
+  }
+
+  // Unverified state note
+  const noteEl = document.getElementById('no-state-tax-note');
+  if (!verified) {
+    const stateName = STATE_NAMES[state] || state;
+    noteEl.textContent = "I haven't checked " + stateName + "\u2019s tax rates yet, so state income tax is not included here. Your take-home will be lower than this shows.";
+    noteEl.style.display = '';
+  } else {
+    noteEl.style.display = 'none';
+  }
+
+  // Assumption line
+  const totalHours = Math.round(hoursPerWeek * WEEKS_PER_MONTH);
+  const shiftLabels = {
+    2:'2 twelve-hour shifts', 3:'3 twelve-hour shifts',
+    4:'4 twelve-hour shifts', 5:'5 eight-hour shifts (40 hr/wk)'
+  };
+  document.getElementById('assumption-line').textContent =
+    'I assume ' + (shiftLabels[shiftsPerWeek] || shiftsPerWeek + ' shifts') +
+    ' a week for an average month of 4.33 weeks, which is about ' + totalHours +
+    ' hours. Change the shifts above to match your schedule.';
+
+  // Eyebrow
+  const eyebrow = city ? city + ', ' + state : state;
+  const shiftShort = {2:'2\xd712-hr',3:'3\xd712-hr',4:'4\xd712-hr',5:'5\xd78-hr'}[shiftsPerWeek] || '';
+  document.getElementById('results-eyebrow').textContent =
+    'Estimated monthly figures for ' + eyebrow + ' at $' + parseFloat(hourly).toFixed(2) + '/hr, ' + shiftShort + ' shifts/week';
+
+  // How this is calculated
+  const fedLine = 'Federal income tax uses the 2026 IRS tax brackets for a single filer, with the $16,100 standard deduction. Social Security is 6.2% on pay up to $184,500, and Medicare is 1.45% on all pay.';
+  document.getElementById('calc-federal-line').textContent = fedLine;
+
+  let stateLine = '';
+  if (!verified) {
+    stateLine = "I haven\'t verified " + (STATE_NAMES[state] || state) + "\'s tax rates yet, so state income tax is not included here.";
+  } else {
+    const info = STATE_TAX[state];
+    if (info.type === 'none') {
+      stateLine = state + ' has no state income tax on wages.';
+    } else if (info.type === 'flat') {
+      stateLine = 'State income tax: ' + state + ' has a flat rate of ' + info.rate + '% (from the state\'s own revenue department).';
+    } else {
+      stateLine = 'State income tax: California uses graduated brackets (1%\u201313.3%) from the California Franchise Tax Board.';
+    }
+  }
+  document.getElementById('calc-state-line').textContent = stateLine;
+
+  let rentLine = '';
+  if (rent && isOwnRent) {
+    rentLine = 'Rent used: $' + Math.round(rent).toLocaleString() + '/mo (your own figure).';
+  } else if (rent && rentEntry) {
+    rentLine = 'Rent used: $' + Math.round(rent).toLocaleString() + '/mo (Zillow average 2BR for ' + city + ', ' + rentMonthLabel(rentDateStr) + ').' + stalenessNote(rentDateStr);
+  } else {
+    rentLine = 'No rent figure available. Select a city or type your own rent above to see the third number.';
+  }
+  document.getElementById('calc-rent-line').textContent = rentLine;
+
+  // Cards
+  const cardsRow = document.getElementById('cards-row');
+  cardsRow.innerHTML = '';
+
+  // Cost of living bell curve (only if city + rent)
+  if (city && rent && rentEntry) {
+    const ratios = [];
+    for (const key of Object.keys(RENT_DATA)) {
+      const r = RENT_DATA[key].r;
+      if (afterTax > 0) {
+        const ratio = (r / afterTax) * 100;
+        if (ratio > 0 && ratio < 300) ratios.push(ratio);
+      }
+    }
+    if (ratios.length > 0) {
+      const thisRatio = (rent / afterTax) * 100;
+      const mean = ratios.reduce(function(a,b){return a+b;},0) / ratios.length;
+      const variance = ratios.reduce(function(a,b){return a + Math.pow(b-mean,2);},0) / ratios.length;
+      const std = Math.sqrt(variance) || 1;
+      const minR = Math.min(...ratios), maxR = Math.max(...ratios);
+      const W = 240, H = 60, steps = 100;
+      function normalY(x) { return Math.exp(-0.5 * Math.pow((x-mean)/std, 2)); }
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const x = minR + (i/steps)*(maxR-minR);
+        pts.push(((i/steps)*W).toFixed(1) + ',' + (H - normalY(x)*(H-4)).toFixed(1));
+      }
+      const pathD = 'M0,' + H + ' L' + pts.join(' L') + ' L' + W + ',' + H + ' Z';
+      const markerX = Math.max(2, Math.min(((thisRatio-minR)/(maxR-minR))*W, W-2));
+      const markerY = H - normalY(thisRatio)*(H-4);
+      const leftPts = [];
+      for (let i = 0; i <= steps; i++) {
+        const x = minR + (i/steps)*(maxR-minR);
+        if (x > thisRatio) break;
+        leftPts.push(((i/steps)*W).toFixed(1) + ',' + (H - normalY(x)*(H-4)).toFixed(1));
+      }
+      const leftPath = leftPts.length > 1
+        ? 'M0,' + H + ' L' + leftPts.join(' L') + ' L' + markerX.toFixed(1) + ',' + markerY.toFixed(1) + ' L' + markerX.toFixed(1) + ',' + H + ' Z'
+        : '';
+      const pctHere = Math.round(thisRatio);
+      const meanPct = Math.round(mean);
+      let comparison = '';
+      if (pctHere < meanPct) comparison = 'better than the average of <strong>' + meanPct + '%</strong>';
+      else if (pctHere > meanPct) comparison = 'above the average of <strong>' + meanPct + '%</strong>';
+      else comparison = 'right at the average of <strong>' + meanPct + '%</strong>';
+      const svg = '<svg class="bell-svg" viewBox="0 0 ' + W + ' ' + (H+18) + '" height="' + (H+18) + '">' +
+        '<path d="' + pathD + '" fill="#e0e0e0" fill-opacity="0.7"/>' +
+        (leftPath ? '<path d="' + leftPath + '" fill="#DC262625"/>' : '') +
+        '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#bbb" stroke-width="1.5"/>' +
+        '<line x1="' + markerX.toFixed(1) + '" y1="' + markerY.toFixed(1) + '" x2="' + markerX.toFixed(1) + '" y2="' + H + '" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3,2"/>' +
+        '<circle cx="' + markerX.toFixed(1) + '" cy="' + markerY.toFixed(1) + '" r="3.5" fill="#DC2626"/>' +
+        '<text x="2" y="' + (H+13) + '" font-size="9" fill="#aaa">Best ' + Math.round(minR) + '%</text>' +
+        '<text x="' + markerX.toFixed(1) + '" y="' + (H+13) + '" font-size="9" fill="#DC2626" text-anchor="middle">' + pctHere + '%</text>' +
+        '<text x="' + (W-2) + '" y="' + (H+13) + '" font-size="9" fill="#aaa" text-anchor="end">Worst ' + Math.round(maxR) + '%</text>' +
+        '</svg>';
+      const card1 = document.createElement('div');
+      card1.className = 'card';
+      card1.innerHTML = '<div class="card-label">Cost of living in ' + city + '</div>' +
+        '<div class="bell-wrap"><div class="bell-label">Rent takes up <strong>' + pctHere + '%</strong> of take-home here — ' + comparison + ' across all locations in our data.</div>' + svg + '</div>' +
+        '<div class="card-reports">Based on ' + ratios.length + ' locations with rent data.</div>';
+      cardsRow.appendChild(card1);
+    }
+  }
+
+  // CA per diem card (California only, rent present)
+  if (state === 'CA') {
+    const PD_RATE = 101.58;
+    const pdGross = PD_RATE * 4 * 12; // 4 shifts × 12 hr
+    const card2 = document.createElement('div');
+    card2.className = 'card';
+    card2.style.borderColor = '#C5D0FF';
+    card2.innerHTML = '<div class="card-label" style="color:var(--blue);">Add CA per diem</div>' +
+      '<div class="card-main" style="color:var(--blue);">+' + fmt(pdGross) + '/mo gross</div>' +
+      '<div class="card-sub">Picking up 4 extra 12-hour shifts a month at $' + PD_RATE.toFixed(2) + '/hr — an example from the Sutter Alta Bates per diem table (July 2026). This is one example, not a guarantee. <a href="per-diem.html" style="color:var(--blue);text-decoration:underline;">See available shifts \u2192</a></div>';
+    cardsRow.appendChild(card2);
+  }
+}
+</script>
+</body>
+</html>
