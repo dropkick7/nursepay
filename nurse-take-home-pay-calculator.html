@@ -834,9 +834,12 @@ const RENT_DATA = {
 };
 
 // ── State tax (VERIFIED sources only per Casey's official-sources rule) ──────
-// No-tax and flat-rate states: Tax Foundation / state revenue departments, 2026
-// California: graduated brackets, California Franchise Tax Board
-// Georgia: conflict (5.19% vs 5.09%) — treat as unverified until resolved
+// No-tax states: official state sources, 2026
+// Flat-rate states: verified against state revenue departments, 2026
+// CA: FTB Schedule X single, $5,900 std deduction (ftb.ca.gov 2026)
+// GA: flat 4.99% with $15,000 std deduction (Georgia DOR, dor.georgia.gov) — VERIFIED
+// OH: 0% on first $26,050, 2.75% above (Ohio Tax Dept 2025 annual report) — VERIFIED
+// UT: 4.45% flat (SB 60 effective May 6 2026) — VERIFIED
 // All other states: state tax NOT shown; note displayed to nurse instead
 const STATE_TAX = {
   AK:{type:'none'}, FL:{type:'none'}, NV:{type:'none'}, NH:{type:'none'},
@@ -844,11 +847,18 @@ const STATE_TAX = {
   AZ:{type:'flat',rate:2.50}, CO:{type:'flat',rate:4.40}, ID:{type:'flat',rate:5.30},
   IL:{type:'flat',rate:4.95}, IN:{type:'flat',rate:2.95}, IA:{type:'flat',rate:3.80},
   KY:{type:'flat',rate:3.50}, LA:{type:'flat',rate:3.00}, MI:{type:'flat',rate:4.25},
-  MS:{type:'flat',rate:4.00}, NC:{type:'flat',rate:3.99}, OH:{type:'flat',rate:2.75},
-  PA:{type:'flat',rate:3.07}, UT:{type:'flat',rate:4.50},
-  CA:{type:'grad',brackets:[
-    [0,0.01],[11079,0.02],[26264,0.04],[41452,0.06],[57542,0.08],
-    [72724,0.093],[371479,0.103],[445771,0.113],[742953,0.123],[1000000,0.133]
+  MS:{type:'flat',rate:4.00}, NC:{type:'flat',rate:3.99},
+  // OH 2026: 0% on first $26,050 of taxable income, 2.75% above (Ohio Tax Dept 2025 annual report)
+  OH:{type:'grad',brackets:[[0,0],[26050,0.0275]]},
+  PA:{type:'flat',rate:3.07},
+  // UT 2026: 4.45% (SB 60, effective May 6 2026; Utah Code 59-10-104)
+  UT:{type:'flat',rate:4.45},
+  // GA 2026: flat 4.99% (Georgia DOR); $15,000 standard deduction applied first
+  GA:{type:'grad',brackets:[[0,0],[15000,0.0499]]},
+  // CA 2026: graduated, FTB Schedule X single (ftb.ca.gov); $5,900 standard deduction applied first
+  CA:{type:'grad',stdded:5900,brackets:[
+    [0,0.01],[11456,0.02],[27157,0.04],[42861,0.06],[59498,0.08],
+    [75197,0.093],[384109,0.103],[460927,0.113],[768213,0.123]
   ]}
 };
 
@@ -866,7 +876,7 @@ const WEEKS_PER_MONTH = 4.33;
 
 const STATE_NAMES = {
   AL:'Alabama',AR:'Arkansas',CT:'Connecticut',DC:'DC',DE:'Delaware',
-  GA:'Georgia',HI:'Hawaii',KS:'Kansas',MA:'Massachusetts',MD:'Maryland',
+  HI:'Hawaii',KS:'Kansas',MA:'Massachusetts',MD:'Maryland',
   ME:'Maine',MN:'Minnesota',MO:'Missouri',MT:'Montana',NE:'Nebraska',
   NJ:'New Jersey',NM:'New Mexico',ND:'North Dakota',NY:'New York',
   OK:'Oklahoma',OR:'Oregon',RI:'Rhode Island',SC:'South Carolina',
@@ -899,13 +909,15 @@ function calcStateTax(state, annualGross) {
   if (info.type === 'none') return 0;
   if (info.type === 'flat') return annualGross * info.rate / 100;
   if (info.type === 'grad') {
+    // Apply state standard deduction if present (CA uses $5,900; OH and GA use bracket[0] threshold)
+    const taxable = Math.max(0, annualGross - (info.stdded || 0));
     let tax = 0;
     for (let i = 0; i < info.brackets.length; i++) {
       const lo = info.brackets[i][0];
       const rate = info.brackets[i][1];
       const hi = i + 1 < info.brackets.length ? info.brackets[i+1][0] : Infinity;
-      if (annualGross <= lo) break;
-      tax += (Math.min(annualGross, hi) - lo) * rate;
+      if (taxable <= lo) break;
+      tax += (Math.min(taxable, hi) - lo) * rate;
     }
     return tax;
   }
@@ -1175,16 +1187,22 @@ function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isO
       lines.push({label:'State income tax', eq: state + ' has no state income tax'});
     } else if (info.type === 'flat') {
       lines.push({label:'State income tax', eq: info.rate + '% flat rate (' + state + ') \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
-    } else {
-      // Find CA top bracket used
+    } else if (state === 'CA') {
       const caInfo = STATE_TAX['CA'];
-      const caBracketNames = ['1%','2%','4%','6%','8%','9.3%','10.3%','11.3%','12.3%','13.3%'];
+      const caBracketNames = ['1%','2%','4%','6%','8%','9.3%','10.3%','11.3%','12.3%'];
+      const caTaxable = Math.max(0, annualGross - 5900);
       let caTopBracket = '1%';
       for (let i = 0; i < caInfo.brackets.length; i++) {
-        if (annualGross > caInfo.brackets[i][0]) caTopBracket = caBracketNames[i];
+        if (caTaxable > caInfo.brackets[i][0]) caTopBracket = caBracketNames[i];
         else break;
       }
-      lines.push({label:'State income tax', eq: 'CA graduated brackets, top bracket ' + caTopBracket + '. <a href="https://www.ftb.ca.gov/tax-rates" target="_blank" rel="noopener">CA FTB 2026</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
+      lines.push({label:'State income tax', eq: 'CA graduated brackets (after $5,900 std deduction), top bracket ' + caTopBracket + '. <a href="https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html" target="_blank" rel="noopener">CA FTB 2026</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
+    } else if (state === 'OH') {
+      lines.push({label:'State income tax', eq: 'OH 2026: 0% on first $26,050, 2.75% above. <a href="https://dam.assets.ohio.gov/image/upload/v1768508046/tax.ohio.gov/communications/publications/annual_reports/2025annualreport.pdf" target="_blank" rel="noopener">Ohio Tax Dept</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
+    } else if (state === 'GA') {
+      lines.push({label:'State income tax', eq: 'GA 2026: 4.99% flat (after $15,000 std deduction). <a href="https://dor.georgia.gov/taxes/important-tax-updates" target="_blank" rel="noopener">Georgia DOR</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
+    } else {
+      lines.push({label:'State income tax', eq: info.rate + '% flat rate (' + state + ') \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
     }
   }
   // After tax
