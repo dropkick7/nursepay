@@ -51,7 +51,12 @@
     .mobile-menu a.m-btn { text-align: center; border-radius: 8px; padding: 0.7rem 1rem; margin: 0.4rem 0; border-bottom: none; font-weight: 600; }
     .mobile-menu a.m-btn-fill { background: var(--teal); color: #fff; }
     .mobile-menu a.m-btn-outline { border: 1.5px solid var(--teal); color: var(--teal); }
-    .mobile-menu .m-label { display: block; padding: 0.9rem 0 0.2rem; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    .mobile-menu a.m-plain { display: block; padding: 0.7rem 0; font-size: 15px; font-weight: 500; color: var(--text); border-bottom: none; }
+    .m-plain-divider { border: none; border-top: 1px solid var(--border); margin: 0.4rem 0 0.75rem; }
+    .m-group { background: #F3F6FB; border-radius: 10px; padding: 0.1rem 0; margin-bottom: 0.6rem; overflow: hidden; }
+    .mobile-menu .m-label { display: block; padding: 0.6rem 0.9rem 0.3rem; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #3461FF; }
+    .m-group a { display: block; padding: 0.65rem 0.9rem; font-size: 14px; font-weight: 400; color: var(--text-mid); min-height: 44px; line-height: 1.4; display: flex; align-items: center; }
+    .m-group a:hover { color: #3461FF; }
     @media (max-width: 1060px) { .nav-links { display: none; } .hamburger { display: flex; } }
 
     .breadcrumb { max-width: 960px; margin: 0 auto; padding: 1rem 2rem 0; font-size: 13px; color: var(--text-muted); }
@@ -157,7 +162,44 @@
   <!-- Share Your Pay: full-width blue button at top -->
   <a href="submit.html" class="m-btn m-btn-fill">Share Your Pay</a>
 
-<div class="breadcrumb"><a href="contracts.html">&larr; All wage tables</a></div>
+  <!-- Plain top-level links — no tint box -->
+  <a href="browse.html" class="m-plain">Nurse Pay Reports</a>
+  <a href="contracts.html" class="m-plain">Hospital Pay</a>
+  <hr class="m-plain-divider">
+
+  <!-- Per Diem Jobs group -->
+  <div class="m-group">
+    <span class="m-label">Per Diem Jobs</span>
+    <a href="per-diem.html">Hospitals (SF Bay Area)</a>
+    <a href="per-diem-agencies.html">Agencies (Nationwide)</a>
+  </div>
+
+  <!-- From Real Nurses group -->
+  <div class="m-group">
+    <span class="m-label">From Real Nurses</span>
+    <a href="stories.html">All Stories</a>
+    <a href="specialty-interviews.html">Specialty Interviews</a>
+    <a href="side-hustles.html">Side Hustles</a>
+    <a href="career-changes.html">Career Changes</a>
+  </div>
+
+  <!-- Pay Tools group -->
+  <div class="m-group">
+    <span class="m-label">Pay Tools</span>
+    <a href="nurse-take-home-pay-calculator.html">Take-Home Estimator</a>
+    <a href="california-nurse-salary.html">Salary by City</a>
+    <a href="nurse-pay-vs-rent-bay-area.html">Pay vs. Rent</a>
+  </div>
+
+  <!-- About group -->
+  <div class="m-group">
+    <span class="m-label">About</span>
+    <a href="about.html">About</a>
+    <a href="funding.html">How is it funded?</a>
+    <a href="how-i-check-pay.html">How I Check Pay</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
 
 <section class="hero">
   <h1>Sutter Alta Bates RN pay scale 2026</h1>
@@ -311,6 +353,7 @@
       <a href="browse.html">Browse Pay</a>
       <a href="stories.html">From Real Nurses</a>
       <a href="about.html">About</a>
+      <a href="how-i-check-pay.html" onclick="gtag('event','how_i_check_pay_click',{link_location:'footer'})">How I check pay</a>
       <a href="contact.html">Contact</a>
       <a href="terms.html">Terms of Service</a>
       <a href="privacy.html">Privacy Policy</a>
