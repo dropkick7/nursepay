@@ -123,15 +123,13 @@
     NursePay
   </a>
   <ul class="nav-links">
-    <li><a href="submit.html" class="btn-nav">Share Your Pay</a></li>
-    <li><a href="browse.html" class="btn-nav-outline">Browse Pay</a></li>
+    <li><a href="browse.html">Nurse Pay Reports</a></li>
+    <li><a href="contracts.html">Hospital Pay</a></li>
     <li class="has-dropdown">
-      <a href="california.html">California Nurse Pay</a>
+      <a href="per-diem.html">Per Diem Jobs</a>
       <ul class="dropdown">
-        <li><a href="california.html">Compare Hospitals</a></li>
-        <li><a href="contracts.html">Wage Tables</a></li>
-        <li><a href="california-nurse-salary.html">Salary by City</a></li>
-        <li><a href="nurse-pay-vs-rent-bay-area.html" style="color:var(--teal);font-weight:600;">Pay vs. Rent</a></li>
+        <li><a href="per-diem.html">Hospitals (SF Bay Area)</a></li>
+        <li><a href="per-diem-agencies.html">Agencies (Nationwide)</a></li>
       </ul>
     </li>
     <li class="has-dropdown">
@@ -155,25 +153,14 @@
       </ul>
     </li>
   </ul>
-  <button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')" aria-label="Menu">
+  <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
-<div class="mobile-menu">
-  <span class="m-label">California Nurse Pay</span>
-  <a href="california.html">Compare Hospitals</a>
-  <a href="california-nurse-salary.html">Salary by City</a>
-  <a href="contracts.html">Wage Tables</a>
-  <a href="nurse-pay-vs-rent-bay-area.html" style="color:var(--teal);font-weight:600;">Pay vs. Rent</a>
-  <span class="m-label">Per Diem Jobs</span>
-  <a href="per-diem.html">Bay Area Shifts</a>
-  <a href="per-diem-agencies.html">Agency Directory</a>
-  <span class="m-label">From Real Nurses</span>
-  <a href="stories.html">Nurse Stories</a>
-  <a href="per-diem-agency-experience.html">Agency Experience</a>
+<!-- MOBILE MENU — same items and order, Share Your Pay stays visible -->
+<div class="mobile-menu" id="mobile-menu">
+  <!-- Share Your Pay: full-width blue button at top -->
   <a href="submit.html" class="m-btn m-btn-fill">Share Your Pay</a>
-  <a href="browse.html" class="m-btn m-btn-outline">Browse Pay</a>
-</div>
 
 <!-- HERO -->
 <div class="hero">
@@ -411,5 +398,18 @@ function fmt(n) {
 })();
 </script>
 
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('hamburger-btn');
+    if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+</script>
 </body>
 </html>

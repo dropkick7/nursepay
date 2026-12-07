@@ -38,7 +38,35 @@
     @media (max-width: 700px) {
       .nav-links { display: none; }
     }
-    /* HAMBURGER MOBILE NAV */
+    /* COMPARE CARD */
+  #compare-section { display: none; max-width: 720px; margin: 0 auto; padding: 2rem 2rem 0.5rem; }
+  #compare-section.visible { display: block; }
+  .compare-card { background: #f8f9ff; border: 1.5px solid #c5d0ff; border-radius: 12px; padding: 1.75rem 1.75rem 1.5rem; }
+  .compare-card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text); }
+  .compare-card .compare-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .compare-fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+  .compare-fields label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 3px; }
+  .compare-fields input, .compare-fields select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; color: var(--text); background: #fff; }
+  .compare-fields input:focus, .compare-fields select:focus { outline: none; border-color: var(--blue); }
+  .btn-compare { background: var(--blue); color: #fff; border: none; padding: 10px 24px; border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .btn-compare:hover { background: var(--blue-dark); }
+  .compare-result { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #dde2ff; display: none; }
+  .compare-result.visible { display: block; }
+  .compare-result-heading { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+  .compare-main-line { font-size: 1rem; color: var(--text); line-height: 1.6; margin-bottom: 0.5rem; }
+  .compare-fallback-line { font-size: 13px; color: var(--text-muted); margin-bottom: 0.5rem; font-style: italic; }
+  .compare-source-line { font-size: 12px; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .compare-small-group { font-size: 12px; color: var(--text-muted); }
+  .compare-no-data { font-size: 1rem; color: var(--text); }
+  .compare-browse-link { display: inline-block; margin-top: 0.9rem; font-size: 13px; color: var(--blue); font-weight: 500; }
+  .compare-browse-link:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    .compare-fields { grid-template-columns: 1fr; }
+    #compare-section { padding-left: 1rem; padding-right: 1rem; }
+    .compare-card { padding: 1.25rem 1.1rem 1.1rem; }
+  }
+
+  /* HAMBURGER MOBILE NAV */
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
     .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.2s; }
     .mobile-menu { display: none; position: absolute; top: 60px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 0.75rem 1.5rem 1rem; z-index: 99; flex-direction: column; gap: 0; }
@@ -96,15 +124,13 @@
     NursePay
   </a>
   <ul class="nav-links">
-    <li><a href="browse.html" class="btn-nav">Browse Pay</a></li>
-    <li><a href="submit.html" class="btn-nav-outline">Share Your Pay</a></li>
+    <li><a href="browse.html">Nurse Pay Reports</a></li>
+    <li><a href="contracts.html">Hospital Pay</a></li>
     <li class="has-dropdown">
-      <a href="california.html">California Nurse Pay</a>
+      <a href="per-diem.html">Per Diem Jobs</a>
       <ul class="dropdown">
-        <li><a href="california.html">Compare Hospitals</a></li>
-        <li><a href="contracts.html">Wage Tables</a></li>
-        <li><a href="california-nurse-salary.html">Salary by City</a></li>
-        <li><a href="nurse-pay-vs-rent-bay-area.html">Pay vs. Rent</a></li>
+        <li><a href="per-diem.html">Hospitals (SF Bay Area)</a></li>
+        <li><a href="per-diem-agencies.html">Agencies (Nationwide)</a></li>
       </ul>
     </li>
     <li class="has-dropdown">
@@ -131,27 +157,14 @@
       </ul>
     </li>
   </ul>
-  <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<!-- MOBILE MENU — same items and order, Share Your Pay stays visible -->
 <div class="mobile-menu" id="mobile-menu">
-  <a href="browse.html" class="m-btn m-btn-fill">Browse Pay</a>
-  <a href="submit.html" class="m-btn m-btn-outline">Share Your Pay</a>
-  <span class="m-label">California Nurse Pay</span>
-  <a href="california.html">Compare Hospitals</a>
-  <a href="contracts.html">Wage Tables</a>
-  <span class="m-label">Per Diem Jobs</span>
-  <a href="per-diem.html">Hospitals (SF Bay Area)</a>
-  <a href="per-diem-agencies.html">Agencies (Nationwide)</a>
-  <span class="m-label">From Real Nurses</span>
-  <a href="stories.html">All stories</a>
-  <a href="specialty-interviews.html">Specialty Interviews</a>
-  <a href="side-hustles.html">Side Hustles</a>
-  <a href="career-changes.html">Career Changes</a>
-  <span class="m-label">About Me</span>
-  <a href="about.html">About</a>
-  <a href="funding.html">Earnings</a>
-  <a href="contact.html">Contact</a>
-</div>
+  <!-- Share Your Pay: full-width blue button at top -->
+  <a href="submit.html" class="m-btn m-btn-fill">Share Your Pay</a>
 
 <div class="page-header">
   <h1>Share Your Pay</h1>
@@ -169,11 +182,36 @@
   <script src="https://server.fillout.com/embed/v1/"></script>
 </div>
 
-
-
-
-
-
+<!-- COMPARE YOUR PAY -->
+<section id="compare-section" aria-live="polite">
+  <div class="compare-card">
+    <h2>See where your pay lands.</h2>
+    <p class="compare-sub">Enter your details below to see how your hourly rate compares with other anonymous reports from real nurses.</p>
+    <div class="compare-fields">
+      <div>
+        <label for="cmp-city">City</label>
+        <input type="text" id="cmp-city" placeholder="e.g. Oakland" autocomplete="off" />
+      </div>
+      <div>
+        <label for="cmp-state">State</label>
+        <input type="text" id="cmp-state" placeholder="e.g. CA" maxlength="2" autocomplete="off" />
+      </div>
+      <div>
+        <label for="cmp-specialty">Specialty</label>
+        <input type="text" id="cmp-specialty" placeholder="e.g. ICU" autocomplete="off" />
+      </div>
+      <div style="grid-column:1/-1; max-width:200px;">
+        <label for="cmp-rate">Your hourly rate ($)</label>
+        <input type="number" id="cmp-rate" placeholder="e.g. 68" min="1" max="300" step="0.01" />
+      </div>
+    </div>
+    <button class="btn-compare" id="btn-compare" onclick="runComparison()">See how I compare</button>
+    <div class="compare-result" id="compare-result">
+      <div id="compare-result-inner"></div>
+      <a href="https://nursepay.co/browse.html" class="compare-browse-link">See all reports</a>
+    </div>
+  </div>
+</section>
 
 
 <!-- PER DIEM CTA -->
@@ -203,6 +241,222 @@
   <p class="footer-copy">© 2026 NursePay. Built by a nurse, for nurses.</p>
 </footer>
 
+
+<script>
+/* ---- COMPARE YOUR PAY ---- */
+(function(){
+  var NURSES_URL = 'nurses.json';
+  var nurseData = null;   // deduped rows loaded on demand
+  var compareRevealed = false;
+
+  // ---- Dedup: keep row with latest date, tiebreak latest rent_date ----
+  function dedup(rows){
+    var seen = {};
+    for(var i=0;i<rows.length;i++){
+      var r = rows[i];
+      var id = r.id;
+      if(!id) continue;
+      if(!seen[id]){seen[id]=r;continue;}
+      var prev = seen[id];
+      if((r.date||'')>(prev.date||'')){seen[id]=r;}
+      else if((r.date||'')===(prev.date||'') && (r.rent_date||'')>(prev.rent_date||'')){seen[id]=r;}
+    }
+    return Object.values(seen);
+  }
+
+  // ---- Normalize strings for loose matching ----
+  function norm(s){ return (s||'').toLowerCase().trim(); }
+
+  // ---- Compute percentile: share of group with lower rate + half of ties ----
+  function percentile(myRate, group){
+    var lower=0, same=0, n=group.length;
+    for(var i=0;i<n;i++){
+      var r=parseFloat(group[i].hourly_rate)||0;
+      if(r<myRate) lower++;
+      else if(r===myRate) same++;
+    }
+    var p = Math.round(((lower + same*0.5)/n)*100);
+    if(p<1) p=1;
+    if(p>99) p=99;
+    return p;
+  }
+
+  // ---- Find group at the right fallback level ----
+  function findGroup(rows, city, state, specialty, myRate){
+    var c=norm(city), s=norm(state), sp=norm(specialty);
+    // Level 1: city + specialty
+    var g1 = rows.filter(function(r){return norm(r.city)===c && norm(r.state)===s && norm(r.specialty)===sp;});
+    if(g1.length>=10) return {level:1,group:g1};
+    // Level 2: city only
+    var g2 = rows.filter(function(r){return norm(r.city)===c && norm(r.state)===s;});
+    if(g2.length>=10) return {level:2,group:g2,fallbackFrom:1,specialty:specialty,city:city};
+    // Level 3: state + specialty
+    var g3 = rows.filter(function(r){return norm(r.state)===s && norm(r.specialty)===sp;});
+    if(g3.length>=10){
+      var fromLevel = (g2.length>0||g1.length>0) ? (g2.length>0?2:1) : 1;
+      return {level:3,group:g3,fallbackFrom:fromLevel,specialty:specialty,state:state,city:city};
+    }
+    // Level 4: state only
+    var g4 = rows.filter(function(r){return norm(r.state)===s;});
+    if(g4.length>=10) return {level:4,group:g4,fallbackFrom:'any',state:state,city:city,specialty:specialty};
+    return null;
+  }
+
+  // ---- Build result HTML ----
+  function buildResult(city, state, specialty, myRate, rows){
+    var result = findGroup(rows, city, state, specialty, myRate);
+    if(!result){
+      return '<p class="compare-no-data">Thank you, your report helps the next nurse.</p>';
+    }
+    var group = result.group;
+    // Exclude exact matches by value that might be this nurse's own row
+    // (we can't identify them exactly, so we compare against all N rows as spec says)
+    var N = group.length;
+    var P = percentile(parseFloat(myRate), group);
+
+    // Build group label
+    var groupLabel;
+    if(result.level===1) groupLabel = specialty+' nurses in '+city;
+    else if(result.level===2) groupLabel = 'nurses in '+city;
+    else if(result.level===3) groupLabel = specialty+' nurses in '+state;
+    else groupLabel = 'nurses in '+state;
+
+    var html = '<p class="compare-result-heading">Thank you. Here is where your pay lands.</p>';
+    html += '<p class="compare-main-line">Your hourly rate is higher than about '+P+' percent of the '+N+' anonymous reports from real nurses for '+groupLabel+'.</p>';
+
+    // Fallback line
+    if(result.level===2 && result.fallbackFrom===1){
+      html += '<p class="compare-fallback-line">There are not 10 reports yet for '+specialty+' nurses in '+city+', so this compares with all nurses in '+city+'.</p>';
+    } else if(result.level===3){
+      if(result.fallbackFrom===1 || result.fallbackFrom===2){
+        html += '<p class="compare-fallback-line">There are not 10 reports yet for '+city+', so this compares with '+specialty+' nurses in '+state+'.</p>';
+      }
+    } else if(result.level===4){
+      html += '<p class="compare-fallback-line">There are not 10 reports yet for your city and specialty, so this compares with nurses in '+state+'.</p>';
+    }
+
+    html += '<p class="compare-source-line">Based on '+N+' anonymous reports from real nurses. This shows where your rate sits, nothing more.</p>';
+    if(N>=10 && N<=29){
+      html += '<p class="compare-small-group">This is a small group, so treat it as a rough picture.</p>';
+    }
+    return html;
+  }
+
+  // ---- Reveal the compare section ----
+  function revealCompare(){
+    if(compareRevealed) return;
+    compareRevealed = true;
+    var sec = document.getElementById('compare-section');
+    if(sec){ sec.classList.add('visible'); sec.scrollIntoView({behavior:'smooth',block:'start'}); }
+    // Load nurses.json now (async, ready when user hits Compare)
+    if(!nurseData){
+      fetch(NURSES_URL)
+        .then(function(r){return r.json();})
+        .then(function(rows){ nurseData = dedup(rows); })
+        .catch(function(){});
+    }
+  }
+
+  // ---- Public: run comparison on button click ----
+  window.runComparison = function(){
+    var city = (document.getElementById('cmp-city').value||'').trim();
+    var state = (document.getElementById('cmp-state').value||'').toUpperCase().trim();
+    var specialty = (document.getElementById('cmp-specialty').value||'').trim();
+    var rate = parseFloat(document.getElementById('cmp-rate').value);
+    var inner = document.getElementById('compare-result-inner');
+    var resultDiv = document.getElementById('compare-result');
+    if(!city||!state||!specialty||!rate||rate<1){
+      if(inner) inner.innerHTML='<p style="color:#c00;font-size:13px;">Please fill in city, state, specialty, and your hourly rate.</p>';
+      if(resultDiv) resultDiv.classList.add('visible');
+      return;
+    }
+    if(!nurseData){
+      if(inner) inner.innerHTML='<p style="font-size:13px;color:var(--text-muted);">Loading data, please try again in a moment.</p>';
+      if(resultDiv) resultDiv.classList.add('visible');
+      fetch(NURSES_URL)
+        .then(function(r){return r.json();})
+        .then(function(rows){
+          nurseData = dedup(rows);
+          if(inner) inner.innerHTML = buildResult(city, state, specialty, rate, nurseData);
+          // GA event
+          var result = findGroup(nurseData, city, state, specialty, rate);
+          var level = result ? result.level : 0;
+          if(typeof gtag==='function') gtag('event','compare_shown',{level_used: level});
+        });
+      return;
+    }
+    var html = buildResult(city, state, specialty, rate, nurseData);
+    if(inner) inner.innerHTML = html;
+    if(resultDiv) resultDiv.classList.add('visible');
+    // GA event
+    var result = findGroup(nurseData, city, state, specialty, rate);
+    var level = result ? result.level : 0;
+    if(typeof gtag==='function') gtag('event','compare_shown',{level_used: level});
+  };
+
+  // ---- Fillout submit detection ----
+  // 1. Listen for postMessage from server.fillout.com
+  window.addEventListener('message', function(e){
+    try{
+      var origin = e.origin||'';
+      if(origin.indexOf('fillout.com')<0) return;
+      var d = e.data;
+      // Fillout may send various event names; watch for any that signal completion
+      if(d && (d.type==='form_completed'||d.type==='filloutFormCompleted'||d.type==='submit'||d.type==='completed'||d.action==='submitted'||(typeof d==='string'&&d.indexOf('complet')>-1))){
+        revealCompare();
+      }
+    }catch(err){}
+  });
+
+  // 2. MutationObserver: Fillout replaces the form div with a thank-you state.
+  //    The iframe height shrinks dramatically (thank-you screens are ~100-200px).
+  //    Watch the form container div for iframe src/height changes.
+  var formWrap = document.querySelector('[data-fillout-id]');
+  if(formWrap){
+    var heightTriggerFired = false;
+    var initialHeight = 0;
+    // Record initial height after a short delay (form loads async)
+    setTimeout(function(){
+      var iframe = formWrap.querySelector('iframe');
+      if(iframe) initialHeight = parseInt(iframe.style.height||iframe.getAttribute('height')||'500',10);
+    }, 3000);
+
+    var obs = new MutationObserver(function(mutations){
+      if(heightTriggerFired) return;
+      for(var i=0;i<mutations.length;i++){
+        var m = mutations[i];
+        // If the thank-you state was added (Fillout adds a div with thank-you text),
+        // or if the iframe height shrank to under 350 from a larger size
+        if(m.type==='childList'){
+          var added = m.addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n = added[j];
+            if(n.nodeType===1){
+              var txt = (n.innerText||n.textContent||'').toLowerCase();
+              if(txt.indexOf('thank')>-1||txt.indexOf('submitted')>-1||txt.indexOf('received')>-1){
+                heightTriggerFired = true;
+                revealCompare();
+                return;
+              }
+            }
+          }
+        }
+        if(m.type==='attributes' && m.attributeName==='style'){
+          var el = m.target;
+          var h = parseInt(el.style.height||'0',10);
+          if(initialHeight>400 && h>0 && h<350){
+            heightTriggerFired = true;
+            revealCompare();
+            return;
+          }
+        }
+      }
+    });
+    obs.observe(formWrap, {childList:true, subtree:true, attributes:true, attributeFilter:['style','height']});
+  }
+
+})();
+</script>
 
 <script>
   function toggleMenu() {

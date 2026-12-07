@@ -157,16 +157,14 @@
     <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#3461FF"/><path d="M14 7v14M7 14h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
     NursePay
   </a>
-  <ul class="nav-links" id="nav-links">
-    <li><a href="browse.html" class="btn-nav">Browse Pay</a></li>
-    <li><a href="submit.html" class="btn-nav-outline">Share Your Pay</a></li>
+  <ul class="nav-links">
+    <li><a href="browse.html">Nurse Pay Reports</a></li>
+    <li><a href="contracts.html">Hospital Pay</a></li>
     <li class="has-dropdown">
-      <a href="california.html">California Nurse Pay</a>
+      <a href="per-diem.html">Per Diem Jobs</a>
       <ul class="dropdown">
-        <li><a href="california.html">Compare Hospitals</a></li>
-        <li><a href="contracts.html">Wage Tables</a></li>
-        <li><a href="california-nurse-salary.html">Salary by City</a></li>
-        <li><a href="nurse-pay-vs-rent-bay-area.html">Pay vs. Rent</a></li>
+        <li><a href="per-diem.html">Hospitals (SF Bay Area)</a></li>
+        <li><a href="per-diem-agencies.html">Agencies (Nationwide)</a></li>
       </ul>
     </li>
     <li class="has-dropdown">
@@ -193,8 +191,26 @@
       </ul>
     </li>
   </ul>
-  <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <!-- Share Your Pay: full-width blue button at top -->
+  <a href="submit.html" class="m-btn m-btn-fill">Share Your Pay</a>
+
+  <!-- Plain top-level links — no tint box -->
+  <a href="browse.html" class="m-plain">Nurse Pay Reports</a>
+  <a href="contracts.html" class="m-plain">Hospital Pay</a>
+  <hr class="m-plain-divider">
+
+  <!-- Per Diem Jobs group -->
+  <div class="m-group">
+    <span class="m-label">Per Diem Jobs</span>
+    <a href="per-diem.html">Hospitals (SF Bay Area)</a>
+    <a href="per-diem-agencies.html">Agencies (Nationwide)</a>
+  </div>
 
 <div class="page-wrap">
   <h1>Nurse salary calculator</h1>
@@ -394,7 +410,7 @@
 
 <script>
 function toggleMenu() {
-  document.getElementById('nav-links').classList.toggle('open');
+  
 }
 
 const RENT_DATA = {
