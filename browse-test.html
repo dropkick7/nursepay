@@ -366,9 +366,12 @@
   <p style="margin-top:0.4rem; font-size:11px; color:#bbb;">▲ / ▼ next to a pay rate = above or below the state average in this dataset</p>
 
   <!-- SHARE NUDGE — after table (test placement) -->
-  <div style="margin-top:1.25rem; padding:1rem 1.25rem; background:var(--bg-soft); border-radius:9px; border:1px solid var(--border);">
-    <p style="margin:0 0 0.4rem; font-size:13px; color:var(--text); line-height:1.5;">These numbers are here because 1,000+ nurses shared theirs. Add yours for the next nurse looking. Two minutes, anonymous, no login.</p>
-    <a href="submit.html" style="font-size:13px; font-weight:600; color:var(--blue); text-decoration:none;" onclick="gtag('event','share_ask_click',{place:'browse'})">Share your pay →</a>
+  <div style="margin-top:1.25rem; padding:1rem 1.25rem; background:var(--bg-soft); border-radius:9px; border:1px solid var(--border); max-width:640px;">
+    <p style="margin:0 0 0.6rem; font-size:13.5px; color:var(--text); line-height:1.6;">These numbers are here because 1,000+ nurses shared theirs. I review every one by hand before it goes live — no names, no logins. Add yours for the next nurse looking. Two minutes, anonymous.</p>
+    <div style="display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap;">
+      <a href="submit.html" style="display:inline-block; background:#3461FF; color:#fff; padding:8px 18px; border-radius:7px; font-size:13.5px; font-weight:600;" onclick="gtag('event','share_ask_click',{place:'browse'})">Share your pay →</a>
+      <a href="how-i-check-pay.html" style="font-size:13px; color:#777; text-decoration:underline; text-underline-offset:2px;" onclick="gtag('event','how_i_check_pay_click',{link_location:'browse_table'})">How I check pay →</a>
+    </div>
   </div>
 
 </div>
