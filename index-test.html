@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://nursepay.co/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NursePay | Anonymous Nurse Income Reports & Real Pay Data</title>
+  <meta name="description" content="Real nurse pay, shared anonymously. See anonymous nurse income reports by city, hospital, specialty, and shift. No login. No fluff. Just real data from real nurses." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NursePay" />
+  <meta property="og:title" content="NursePay | Anonymous Nurse Income Reports & Real Pay Data" />
+  <meta property="og:description" content="Real nurse pay, shared anonymously. See anonymous nurse income reports by city, hospital, specialty, and shift. No login. No fluff." />
+  <meta property="og:url" content="https://nursepay.co/" />
+  <meta property="og:image" content="https://nursepay.co/og-image.png" />
+  <meta property="og:image:alt" content="NursePay: real nurse pay, shared anonymously" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #3461FF; --teal-dark: #2347E0; --teal-light: #EEF2FF;
+      --text: #1a1a1a; --text-mid: #444; --text-muted: #777;
+      --border: #e5e5e5; --bg: #ffffff; --bg-soft: #f9f9f9;
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); font-size: 15px; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── NAV ─── */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 60px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 100; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; color: var(--teal); letter-spacing: -0.3px; }
+    .logo svg { width: 28px; height: 28px; }
+
+    /* desktop nav list */
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+    .nav-links > li > a { font-size: 14px; color: var(--text-mid); font-weight: 500; transition: color 0.15s; white-space: nowrap; }
+    .nav-links > li > a:hover { color: var(--teal); }
+
+    /* Share Your Pay blue button */
+    .nav-links .btn-nav { background: var(--teal); color: #fff; padding: 6px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: background 0.15s; }
+    .nav-links .btn-nav:hover { background: var(--teal-dark); color: #fff; }
+
+    /* dropdowns — CSS only, hover + focus-within */
+    .has-dropdown { position: relative; padding: 19px 0; }
+    .has-dropdown > a::after { content: " \25BE"; font-size: 11px; }
+    .dropdown { display: none; position: absolute; top: 100%; left: -12px; min-width: 190px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 0; box-shadow: 0 6px 20px rgba(0,0,0,0.08); list-style: none; z-index: 101; }
+    .dropdown li a { display: block; padding: 8px 16px; font-size: 14px; color: var(--text-mid); font-weight: 500; white-space: nowrap; transition: color 0.15s; }
+    .dropdown li a:hover { color: var(--teal); }
+    .has-dropdown:hover .dropdown,
+    .has-dropdown:focus-within .dropdown { display: block; }
+
+    /* hamburger button */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.2s; }
+
+    /* mobile menu */
+    .mobile-menu { display: none; position: absolute; top: 60px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 0.75rem 1.25rem 1.25rem; z-index: 99; flex-direction: column; gap: 0; }
+    .mobile-menu.open { display: flex; }
+
+    /* Share Your Pay full-width button at top */
+    .mobile-menu a.m-btn { text-align: center; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; font-weight: 600; font-size: 15px; border: none; }
+    .mobile-menu a.m-btn-fill { background: var(--teal); color: #fff; display: block; }
+
+    /* plain top-level links (Nurse Pay Reports, Hospital Pay) — no tint */
+    .mobile-menu a.m-plain { display: block; padding: 0.7rem 0; font-size: 15px; font-weight: 500; color: var(--text); border-bottom: none; }
+    .m-plain-divider { border: none; border-top: 1px solid var(--border); margin: 0.4rem 0 0.75rem; }
+
+    /* grouped sections */
+    .m-group { background: #F3F6FB; border-radius: 10px; padding: 0.1rem 0; margin-bottom: 0.6rem; overflow: hidden; }
+    .mobile-menu .m-label { display: block; padding: 0.6rem 0.9rem 0.3rem; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+    .m-group a { display: block; padding: 0.65rem 0.9rem; font-size: 14px; font-weight: 400; color: var(--text-mid); min-height: 44px; line-height: 1.4; display: flex; align-items: center; }
+    .m-group a:hover { color: var(--teal); }
+
+    /* responsive: hide desktop nav at ≤1060px, show hamburger */
+    @media (max-width: 1060px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 700px) {
+      nav { padding: 0 1rem; }
+    }
+
+    /* ─── HERO ─── */
+    .hero { max-width: 1000px; margin: 0 auto; padding: 4.5rem 2rem 3.5rem; display: flex; align-items: center; justify-content: space-between; gap: 3rem; text-align: left; }
+    .hero-text { flex: 1; min-width: 0; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.5px; color: var(--text); margin-bottom: 1.25rem; }
+    .hero h1 span { color: var(--teal); }
+    .hero p { font-size: 1.1rem; color: var(--text-mid); max-width: 520px; margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-start; }
+    .btn-primary { background: var(--teal); color: #fff; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; transition: background 0.15s; }
+    .btn-primary:hover { background: var(--teal-dark); color: #fff; }
+    .btn-outline { border: 1.5px solid var(--teal); color: var(--teal); padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; transition: all 0.15s; }
+    .btn-outline:hover { background: var(--teal-light); }
+    .hero-img { flex: 0 0 300px; display: flex; align-items: center; justify-content: center; }
+    .hero-img img { width: 100%; max-width: 300px; height: auto; }
+
+    /* ─── TRUST BAR ─── */
+    .trust-bar { background: var(--teal-light); padding: 0.75rem 2rem; text-align: center; font-size: 13px; color: var(--teal-dark); font-weight: 500; letter-spacing: 0.02em; }
+    .trust-bar span { margin: 0 1.25rem; }
+
+    /* ─── GENERIC SECTION ─── */
+    .section { max-width: 960px; margin: 0 auto; padding: 3.5rem 2rem; }
+    .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 0.5rem; text-align: center; }
+    .section h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 0.5rem; text-align: center; }
+    .section .sub { color: var(--text-muted); font-size: 14px; margin-bottom: 2rem; text-align: center; }
+
+    /* ─── PAY TABLE ─── */
+    .table-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    thead th { background: var(--bg-soft); padding: 9px 14px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; cursor: pointer; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--teal-light); }
+    tbody td { padding: 10px 14px; vertical-align: middle; }
+    .pay { font-weight: 600; color: var(--teal); font-size: 14px; }
+    .table-footer { margin-top: 1.25rem; text-align: center; }
+
+    /* ─── SECTION 3: HOW IT WORKS + THANK YOU (combined) ─── */
+    .how-section { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .how-card { text-align: center; padding: 1.5rem; border-radius: 12px; transition: box-shadow 0.15s, background 0.15s; cursor: pointer; display: block; color: inherit; text-decoration: none; }
+    .how-card:hover { background: #fff; box-shadow: 0 4px 16px rgba(52,97,255,0.10); }
+    .how-icon { width: 48px; height: 48px; background: var(--teal-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 22px; }
+    .how-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 0.4rem; }
+    .how-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+    .how-card-link { font-size: 13px; color: var(--teal); font-weight: 600; margin-top: 0.5rem; display: block; }
+    .thank-you-block { max-width: 640px; margin: 2.5rem auto 0; text-align: center; border-top: 1px solid var(--border); padding-top: 2.5rem; }
+    .thank-you-block p { font-size: 15px; color: var(--text-mid); line-height: 1.65; margin-bottom: 0.6rem; }
+    .thank-you-block .count-line { font-size: 13px; font-weight: 600; color: var(--teal-dark); margin-bottom: 1rem; }
+    .thank-you-block .passion-note { font-size: 13.5px; color: var(--text-muted); line-height: 1.7; }
+    .thank-you-block .passion-note a { color: var(--teal); font-weight: 500; }
+    .thank-you-block .casey-sig { font-size: 12.5px; color: var(--text-muted); font-style: italic; margin-top: 0.4rem; }
+
+    /* ─── SPLIT BANDS ─── */
+    .split { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 4rem 2rem; background: #fff; }
+    .split-tint { background: var(--teal-light); border-color: #C5D0FF; }
+    .split-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 3rem; }
+    .split-rev { flex-direction: row-reverse; }
+    .split-text { flex: 1 1 0; min-width: 0; }
+    .split-map { flex: 0 1 470px; min-width: 0; }
+    .split-map svg { display: block; width: 100%; height: auto; max-width: 470px; margin: 0 auto; font-family: inherit; }
+    .map-cap { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 0.5rem; }
+    .split-img { flex: 1.1 1 0; min-width: 0; display: block; }
+    .split-img img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
+    .split-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 0.6rem; }
+    .split-text h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.3px; line-height: 1.25; margin-bottom: 0.75rem; }
+    .split-sub { font-size: 15px; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.5rem; }
+    .split-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+    .split-btn { display: inline-block; background: var(--teal); color: #fff; padding: 11px 24px; border-radius: 7px; font-size: 14px; font-weight: 600; }
+    .split-btn:hover { opacity: 0.92; }
+    .split-link { font-size: 14px; font-weight: 600; color: var(--teal); }
+
+    /* ─── NOT BAY ─── */
+    .not-bay { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; max-width: 900px; margin: 14px auto 0; padding: 12px 18px; background: #f5f7ff; border: 1px solid #dfe5ff; border-radius: 12px; font-size: 14px; color: #444; text-align: center; font-family: inherit; }
+    .not-bay strong { color: #111; }
+    .not-bay a { color: #3461FF; font-weight: 600; white-space: nowrap; }
+    .not-bay a:hover { text-decoration: underline; }
+
+    /* ─── PAY TOOLS STRIP ─── */
+    .tools-strip { max-width: 960px; margin: 0 auto; padding: 3rem 2rem; }
+    .tools-strip h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 1.5rem; text-align: center; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+    .tool-card { border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; background: #fff; transition: box-shadow 0.15s, border-color 0.15s; display: block; color: inherit; }
+    .tool-card:hover { border-color: var(--teal); box-shadow: 0 4px 16px rgba(52,97,255,0.09); }
+    .tool-card h3 { font-size: 14px; font-weight: 600; color: var(--teal); margin-bottom: 0.3rem; }
+    .tool-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ─── FROM REAL NURSES STRIP ─── */
+    .stories-strip { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 3.5rem 2rem; }
+    .stories-strip-inner { max-width: 960px; margin: 0 auto; }
+    .stories-strip h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 1.25rem; }
+    .story-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .story-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; }
+    .story-eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 0.5rem; }
+    .story-quote { font-size: 14px; color: var(--text-mid); line-height: 1.6; font-style: italic; margin-bottom: 0.75rem; }
+    .story-byline { font-size: 12px; color: var(--text-muted); }
+    .stories-footer { margin-top: 1.25rem; }
+    .stories-footer a { font-size: 14px; font-weight: 600; color: var(--teal); }
+
+    /* ─── FOUNDER ─── */
+    .founder-section { max-width: 680px; margin: 0 auto; padding: 3.5rem 2rem; text-align: center; }
+    .founder-avatar { width: 100px; height: 100px; border-radius: 50%; overflow: hidden; margin: 0 auto 1rem; border: 3px solid var(--teal-light); }
+    .founder-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+    .founder-section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+    .founder-section p { font-size: 14.5px; color: var(--text-mid); line-height: 1.7; margin-bottom: 0.75rem; }
+    .founder-sig { font-size: 13px; color: var(--text-muted); font-style: italic; }
+
+    /* ─── FOOTER ─── */
+    footer { border-top: 1px solid var(--border); padding: 2rem; }
+    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; align-items: center; text-align: center; }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; font-size: 13px; color: var(--text-muted); }
+    .footer-links a:hover { color: var(--teal); }
+    .footer-copy { font-size: 12px; color: var(--text-muted); }
+
+    /* ─── MOBILE TABLE COLUMN HIDE ─── */
+    @media (max-width: 700px) {
+      .preview-table th:nth-child(2),
+      .preview-table td:nth-child(2),
+      .preview-table th:nth-child(3),
+      .preview-table td:nth-child(3),
+      .preview-table th:nth-child(4),
+      .preview-table td:nth-child(4) { display: none; }
+      .preview-table { font-size: 13px; }
+      .preview-table td, .preview-table th { padding: 8px 10px; }
+    }
+
+    /* ─── MOBILE LAYOUT ─── */
+    @media (max-width: 800px) {
+      .hero { flex-direction: column; padding: 3rem 1.25rem 2.5rem; text-align: center; }
+      .hero-text h1, .hero-text p { text-align: center; }
+      .hero-btns { justify-content: center; }
+      .hero-img { flex: 0 0 auto; }
+      .section { padding: 2.5rem 1.25rem; }
+      .split { padding: 2.5rem 1.25rem; }
+      .split-inner, .split-rev { flex-direction: column; align-items: stretch; gap: 1.75rem; }
+      .split-text { text-align: center; }
+      .split-actions { justify-content: center; }
+      .tools-strip { padding: 2.5rem 1.25rem; }
+      .stories-strip { padding: 2.5rem 1.25rem; }
+    }
+  </style>
+  <!-- Google Analytics -->
+  <script>try{if(location.search.indexOf("internal=1")>-1)localStorage.setItem("np_internal","1");if(location.search.indexOf("internal=0")>-1)localStorage.removeItem("np_internal");if(localStorage.getItem("np_internal")){window["ga-disable-G-CR556L6MGE"]=true;}}catch(e){}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CR556L6MGE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CR556L6MGE');
+  </script>
+  <script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '1502213');
+  </script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAV — new structure per spec 2026-12-07
+     1. Nurse Pay Reports (plain link → browse.html)
+     2. Hospital Pay (plain link → contracts.html)
+     3. Per Diem Jobs (dropdown)
+     4. From Real Nurses (dropdown, unchanged)
+     5. Pay Tools (dropdown, new)
+     6. About (dropdown, unchanged)
+     7. [Share Your Pay] blue button → submit.html
+════════════════════════════════════════════════ -->
+<nav>
+  <a href="/" class="logo">
+    <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#3461FF"/><path d="M14 7v14M7 14h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+    NursePay
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="browse.html">Nurse Pay Reports</a></li>
+    <li><a href="contracts.html">Hospital Pay</a></li>
+    <li class="has-dropdown">
+      <a href="per-diem.html">Per Diem Jobs</a>
+      <ul class="dropdown">
+        <li><a href="per-diem.html">Hospitals (SF Bay Area)</a></li>
+        <li><a href="per-diem-agencies.html">Agencies (Nationwide)</a></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <a href="stories.html">From Real Nurses</a>
+      <ul class="dropdown">
+        <li><a href="stories.html">All Stories</a></li>
+        <li><a href="specialty-interviews.html">Specialty Interviews</a></li>
+        <li><a href="side-hustles.html">Side Hustles</a></li>
+        <li><a href="career-changes.html">Career Changes</a></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <a href="nurse-take-home-pay-calculator.html">Pay Tools</a>
+      <ul class="dropdown">
+        <li><a href="nurse-take-home-pay-calculator.html">Take-Home Estimator</a></li>
+        <li><a href="california-nurse-salary.html">Salary by City</a></li>
+        <li><a href="nurse-pay-vs-rent-bay-area.html">Pay vs. Rent</a></li>
+      </ul>
+    </li>
+    <li class="has-dropdown">
+      <a href="about.html">About</a>
+      <ul class="dropdown">
+        <li><a href="about.html">About</a></li>
+        <li><a href="how-i-check-pay.html" onclick="gtag('event','how_i_check_pay_click',{link_location:'nav_dropdown'})">How I check pay</a></li>
+        <li><a href="funding.html">How is it funded?</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </li>
+    <li><a href="submit.html" class="btn-nav">Share Your Pay</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU — same items and order, Share Your Pay stays visible -->
+<div class="mobile-menu" id="mobile-menu">
+  <!-- Share Your Pay: full-width blue button at top -->
+  <a href="submit.html" class="m-btn m-btn-fill">Share Your Pay</a>
+
+  <!-- Plain top-level links — no tint box -->
+  <a href="browse.html" class="m-plain">Nurse Pay Reports</a>
+  <a href="contracts.html" class="m-plain">Hospital Pay</a>
+  <hr class="m-plain-divider">
+
+  <!-- Per Diem Jobs group -->
+  <div class="m-group">
+    <span class="m-label">Per Diem Jobs</span>
+    <a href="per-diem.html">Hospitals (SF Bay Area)</a>
+    <a href="per-diem-agencies.html">Agencies (Nationwide)</a>
+  </div>
+
+  <!-- From Real Nurses group -->
+  <div class="m-group">
+    <span class="m-label">From Real Nurses</span>
+    <a href="stories.html">All Stories</a>
+    <a href="specialty-interviews.html">Specialty Interviews</a>
+    <a href="side-hustles.html">Side Hustles</a>
+    <a href="career-changes.html">Career Changes</a>
+  </div>
+
+  <!-- Pay Tools group -->
+  <div class="m-group">
+    <span class="m-label">Pay Tools</span>
+    <a href="nurse-take-home-pay-calculator.html">Take-Home Estimator</a>
+    <a href="california-nurse-salary.html">Salary by City</a>
+    <a href="nurse-pay-vs-rent-bay-area.html">Pay vs. Rent</a>
+  </div>
+
+  <!-- About group -->
+  <div class="m-group">
+    <span class="m-label">About</span>
+    <a href="about.html">About</a>
+    <a href="funding.html">How is it funded?</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1: HERO (unchanged)
+════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>No names. No logins.<br><span>Just real nurse pay,</span> shared anonymously.</h1>
+    <p>Built by nurses. For nurses. To help nurses.</p>
+    <p style="margin-top:-0.9rem;font-size:0.95em;">Anonymous nurse income reports by city, hospital, specialty and shift.</p>
+    <div class="hero-btns">
+      <a href="browse.html" class="btn-primary">Browse Pay</a>
+      <a href="submit.html" class="btn-outline">Share Your Pay</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="CTA_image.svg" alt="Illustration of a nurse with speech bubbles showing real pay quotes" />
+  </div>
+</section>
+
+<div class="trust-bar">
+  <span>✓ No login required</span>
+  <span>✓ 100% anonymous</span>
+  <span>✓ Real data from real nurses</span>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 2: SEE WHAT REAL NURSES ARE EARNING (unchanged)
+════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-label">Nurse-submitted pay</div>
+  <h2>See What Real Nurses Are Earning</h2>
+  <p class="sub">Anonymous submissions from nurses across the U.S. — no names, no accounts.</p>
+  <a href="browse.html" style="display:block; text-decoration:none; color:inherit;">
+    <div class="table-wrap">
+      <table class="preview-table">
+        <thead>
+          <tr>
+            <th>City<br><span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;">State</span></th>
+            <th>Specialty</th>
+            <th>License<br><span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;">Yrs exp</span></th>
+            <th>Position<br><span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;">Shift</span></th>
+            <th>Pay<br><span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;">$/hr</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-weight:500;">San Diego</span><br><span style="font-size:11px;color:var(--text-muted)">CA</span></td>
+            <td>Management</td>
+            <td><span>RN</span><br><span style="font-size:11px;color:var(--text-muted)">7 yrs</span></td>
+            <td><span>Per Diem</span><br><span style="font-size:11px;color:var(--text-muted)">Evenings</span></td>
+            <td class="pay">$113.33</td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:500;">Portland</span><br><span style="font-size:11px;color:var(--text-muted)">OR</span></td>
+            <td>Med-Surg</td>
+            <td><span>RN</span><br><span style="font-size:11px;color:var(--text-muted)">20 yrs</span></td>
+            <td><span>Staff</span><br><span style="font-size:11px;color:var(--text-muted)">Nights</span></td>
+            <td class="pay">$84.95</td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:500;">Las Vegas</span><br><span style="font-size:11px;color:var(--text-muted)">NV</span></td>
+            <td>Float Pool</td>
+            <td><span>RN</span><br><span style="font-size:11px;color:var(--text-muted)">10 yrs</span></td>
+            <td><span>Staff</span><br><span style="font-size:11px;color:var(--text-muted)">Nights</span></td>
+            <td class="pay">$61.00</td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:500;">Cheyenne</span><br><span style="font-size:11px;color:var(--text-muted)">WY</span></td>
+            <td>Cardiology</td>
+            <td><span>RN</span><br><span style="font-size:11px;color:var(--text-muted)">5 yrs</span></td>
+            <td><span>Staff</span><br><span style="font-size:11px;color:var(--text-muted)">Days</span></td>
+            <td class="pay">$49.00</td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:500;">Durham</span><br><span style="font-size:11px;color:var(--text-muted)">NC</span></td>
+            <td>Operating Room</td>
+            <td><span>RN</span><br><span style="font-size:11px;color:var(--text-muted)">6 yrs</span></td>
+            <td><span>Staff</span><br><span style="font-size:11px;color:var(--text-muted)">Days</span></td>
+            <td class="pay">$39.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </a>
+  <div class="table-footer">
+    <a href="browse.html" class="btn-primary" style="display:inline-block; margin-top:1.25rem;">Browse the Full Pay Table →</a>
+  </div>
+  <p style="margin-top:1rem; font-size:12.5px; color:var(--text-muted); line-height:1.5;">I review every submission by hand before it goes live. I'm a nurse, not a company. No names, no logins. <a href="how-i-check-pay.html" style="color:var(--text-muted); text-decoration:underline; text-underline-offset:2px;" onclick="gtag('event','how_i_check_pay_click',{link_location:'homepage_table'})">Here's how I check pay →</a></p>
+
+  <!-- SHARE NUDGE — under sample pay table (test placement) -->
+  <div style="margin-top:1rem; padding:0.9rem 1.1rem; background:var(--bg-soft); border-radius:9px; border:1px solid var(--border); display:inline-block; max-width:600px;">
+    <p style="margin:0 0 0.35rem; font-size:13px; color:var(--text); line-height:1.5;">These numbers are here because 1,000+ nurses shared theirs. Add yours for the next nurse looking. Two minutes, anonymous, no login.</p>
+    <a href="submit.html" style="font-size:13px; font-weight:600; color:var(--blue); text-decoration:none;" onclick="gtag('event','share_ask_click',{place:'home'})">Share your pay →</a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 3: HOW IT WORKS + THANK YOU (combined, new)
+     Replaces old 3-card "How it works" and old standalone Thank You section
+════════════════════════════════════════════════ -->
+<section class="how-section">
+  <div class="section">
+    <div class="section-label">How it works</div>
+    <h2>Real Nurse Pay, Shared Anonymously</h2>
+
+    <div class="how-grid">
+      <a href="browse.html" class="how-card">
+        <div class="how-icon">🔍</div>
+        <h3>Browse real pay</h3>
+        <p>See what nurses are making across specialties, states and job types.</p>
+        <span class="how-card-link">Browse the pay reports →</span>
+      </a>
+      <a href="submit.html" class="how-card">
+        <div class="how-icon">✏️</div>
+        <h3>Share yours in a minute</h3>
+        <p>No login, no account. Help each other grow.</p>
+        <span class="how-card-link">Share your pay →</span>
+      </a>
+      <a href="per-diem.html" class="how-card">
+        <div class="how-icon">💰</div>
+        <h3>Find the jobs that pay best</h3>
+        <p>Use real pay to spot the best paying per diem jobs and know what to ask for.</p>
+        <span class="how-card-link">See per diem jobs →</span>
+      </a>
+    </div>
+
+    <div class="thank-you-block">
+      <p>Pay isn't everything, but it's a big thing. Thank you to every nurse who has shared theirs. This resource wouldn't exist without you.</p>
+      <p class="count-line">1,000+ nurses have shared their pay.</p>
+      <p class="passion-note">NursePay is a passion project. I'm a nurse, it's free to use, and it isn't making money. If you're curious what it costs to run, <a href="funding.html">see where the money goes</a>.</p>
+      <p class="casey-sig">Casey, RN</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 4: HOSPITAL PAY + CONTRACTS (merged)
+     Combines old "California nurse pay by region" and "The actual contracts behind the pay"
+════════════════════════════════════════════════ -->
+<section class="split">
+  <div class="split-inner">
+    <div class="split-text">
+      <p class="split-label">Nurse-submitted pay · California</p>
+      <h2>Hospital Pay and the Contracts Behind It</h2>
+      <p class="split-sub">Anonymous <strong>nurse income reports from 128 nurses</strong> working in California.</p>
+      <p class="split-sub">Real pay tables from Kaiser, UCSF and Sutter Alta Bates. Compare them by shift, hours and step.</p>
+      <div class="split-actions">
+        <a href="california.html" class="split-btn">Compare California hospitals →</a>
+        <a href="contracts.html" class="split-link">See the contracts →</a>
+      </div>
+    </div>
+    <div class="split-map"><svg viewBox="0 0 420 500" role="img" aria-label="Map of California showing average hourly nurse pay by region, from anonymous nurse income reports" xmlns="http://www.w3.org/2000/svg"><path d="M231.515,435.706L233.848,435.868L237.971,437.995L241.05,438.846L241.219,439.886L243.609,442.381L242.922,444.194L241.002,443.192L237.204,442.983L236.298,441.54L236.233,438.45L233.306,437.842ZM231.805,457.473L233.119,457.279L236.442,462.101L242.427,467.405L240.956,467.271L239.362,468.226L236.828,466.441L234.858,463.472L232.705,458.541ZM213.021,435.406L214.181,435.096L214.353,436.806L212.747,436.538ZM197.591,409.468L198.756,410.164L200.339,409.561L200.354,410.814L197.898,411.009L196.587,410.147ZM192.019,445.987L194.059,445.674L196.994,447.105L198.176,448.387L196.285,449.035L193.355,448.188ZM177.918,407.302L180.521,407.577L182.405,408.482L184.571,408.257L187.332,410.029L190.081,410.172L191.077,408.534L193.976,409.34L192.404,411.151L188.359,411.648L185.911,412.964L179.828,412.007L179.666,409.461ZM164.782,411.033L167.962,410.689L169.26,409.808L171.141,410.134L173.016,409.332L173.026,411.336L175.632,411.865L175.788,413.868L169.864,416.151L167.542,414.615ZM156.683,409.293L158.995,408.581L159.861,407.411L160.73,408.871L162.611,409.953L159.575,410.208ZM20.272,20.062L40.383,20.96L41.56,20.748L51.553,21.106L58.837,20.815L62.462,21.249L77.394,21.535L82.202,21.431L94.534,21.712L100.374,22.018L120.367,22.611L135.171,22.894L160.757,22.944L172.706,22.818L172.706,22.86L173.026,83.37L173.166,84.789L173.334,116.347L173.287,132.745L173.156,133.288L173.256,152.35L173.148,157.439L173.476,168.405L177.016,171.595L192.747,185.222L208.464,199.029L217.199,206.476L231.008,218.635L248.576,233.94L257.344,241.459L275.432,257.334L320.708,296.824L355.225,326.801L365.673,335.997L387.78,355.242L388.017,361.371L390.449,363.602L391.63,366.412L395.084,368.827L399.446,378.539L399.316,380.973L401.2,381.143L405.924,385.014L407.987,385.672L409.719,387.814L410,389.845L406.585,392.792L406.493,393.593L404.104,394.63L402.773,396.39L399.538,397.813L398.46,399.054L398.644,401.928L394.91,407.018L395.974,407.788L396.408,410.061L395.557,410.366L395.546,412.501L396.728,415.103L397.214,418.169L396.086,418.743L395.796,423.364L396.498,425.245L395.254,426.327L391.545,432.334L388.805,432.879L390.099,434.935L388.955,437.725L391.244,439.301L391.317,445.241L390.467,448.098L392.687,450.809L393.081,450.072L395.045,450.997L396.034,450.391L398.393,450.577L400.947,456.111L401.011,459.415L398.541,462.211L398.939,463.862L395.342,465.177L391.789,464.852L391.134,466.19L330.321,474.705L293.104,479.938L292.516,475.858L291.101,473.314L289.896,472.519L287.872,473.552L287.337,470.809L287.382,467.837L286.15,466.165L287.382,463.571L285.834,456.891L283.754,451.651L282.364,449.439L276.266,441.569L272.543,439.136L271.022,437.051L268.792,435.571L267.485,435.694L264.606,431.808L260.757,429.451L258.706,428.881L255.738,426.579L252.014,422.999L248.493,421.458L248.251,423.428L245.227,424.461L242.601,423.938L241.127,422.927L238.946,422.725L238.331,421.152L239.604,419.704L239.709,417.905L237.575,413.108L235.927,410.471L233.426,408.436L228.367,408.495L225.194,408.889L222.909,410.434L220.857,408.884L216.8,408.284L211.416,405.905L209.682,405.847L206.187,403.684L203.657,397.831L202.211,397.432L199.735,395.251L199.16,395.383L196.25,392.703L193.218,391.692L192.346,390.866L187.742,390.742L185.449,391.763L182.851,390.74L179.69,391.179L174.354,388.707L171.048,388.723L168.889,388.106L162.565,388.416L155.666,389.343L155.522,388.049L153.654,385.295L151.357,384.042L149.634,384.207L148.775,382.87L150.647,376.906L149.074,374.401L150.225,369.438L147.798,367.182L149.092,362.387L149.243,356.548L146.682,354.208L144.688,353.911L144.259,354.786L140.421,352.479L138.863,350.471L140.307,345.013L140.031,342.927L138.478,340.711L134.649,340.108L130.844,335.833L128.323,331.604L124.933,330.537L122.55,327.765L121.872,324.382L119.63,322.401L118.656,320.849L116.694,319.371L115.891,315.235L115.201,313.768L112.397,312.528L110.336,308.168L106.869,304.206L102.268,301.476L100.751,299.578L99.677,296.227L99.843,294.479L98.365,290.246L98.704,286.416L97.175,285.725L98.621,282.663L101.113,284.284L102.389,283.051L103.402,280.523L104.599,274.662L101.761,268.411L100.117,266.594L98.733,266.115L97.463,267.263L92.316,267.095L88.471,264.193L85.493,259.886L83.563,259.099L83.311,257.802L81.002,255.255L80.499,252.66L81.3,247.298L79.716,243.556L79.484,241.383L77.838,240.765L77.039,239.373L76.957,236.703L77.671,235.592L78.015,232.389L77.307,226.788L79.258,225.662L81.465,225.373L82.271,226.39L83.162,230.076L81.915,230.427L83.343,234.916L83.045,236.035L86.752,237.065L90.419,240.467L91.528,240.278L93.417,242.936L95.078,242.839L94.276,241.158L92.632,240.338L91.314,236.689L90.428,232.13L87.576,229.827L87.336,227.905L84.328,226.764L85.626,223.704L84.718,220.851L82.656,220.853L80.791,217.98L81.881,218.378L83.138,217.319L83.171,215.652L85.776,215.785L87.178,214.186L85.863,211.201L82.338,209.298L80.532,210.512L78.608,210.722L78.841,212.687L78.115,214.589L80.129,216.758L78.46,217.765L77.872,219.587L80.434,221.975L79.46,222.539L77.974,221.299L78.874,224.278L76.797,224.901L75.593,223.29L72.077,220.669L70.279,221.128L67.186,218.261L65.868,216.019L63.57,214.586L61.384,214.197L58.605,215.5L60.663,210.258L61.126,208.269L59.584,204.392L60.563,203.584L58.453,200.609L56.939,200.985L56.878,198.19L54.68,193.709L52.014,191.507L50.129,190.66L47.212,187.904L42.404,180.416L40.541,179.147L39.51,177.404L35.427,173.516L32.338,168.572L34.343,165.385L34.267,163.631L32.554,158.315L30.573,153.114L29.783,148.704L30.332,144.592L32.27,139.15L31.674,136.959L31.768,134.249L30.026,130.347L29.65,125.825L27.564,124.248L26.845,121.926L22.376,116.207L21.452,115.922L21.519,114.129L20.521,112.295L17.641,110.847L11.371,104.29L12.01,101.684L11.598,98.743L10,95.586L11.361,91.548L13.4,87.076L19.388,76.239L20.991,72.331L22.103,67.399L20.584,65.794L20.609,61.74L21.138,61.677L22.74,57.599L24.698,47.47L24.244,42.183L22.49,36.762L21.602,32.711L20.423,32.832L18.299,30.489L19.722,27.449L20.552,22.878Z" fill="#F3F5FB" stroke="#C5D0FF" stroke-width="1.5" stroke-linejoin="round"/><circle cx="154.6" cy="362.5" r="19.0" fill="rgb(124,149,242)" fill-opacity="0.92" stroke="#fff" stroke-width="2"/><text x="154.6" y="367.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">$62</text><text x="130.6" y="360.5" text-anchor="end" font-size="11" font-weight="600" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke">Central Coast</text><text x="130.6" y="373.0" text-anchor="end" font-size="10" fill="#777" stroke="#fff" stroke-width="3" paint-order="stroke">5 reports</text><circle cx="128.2" cy="168.3" r="19.1" fill="rgb(142,165,245)" fill-opacity="0.92" stroke="#fff" stroke-width="2"/><text x="128.2" y="172.8" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">$58</text><text x="152.3" y="166.3" text-anchor="start" font-size="11" font-weight="600" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke">Sacramento &amp; foothills</text><text x="152.3" y="178.8" text-anchor="start" font-size="10" fill="#777" stroke="#fff" stroke-width="3" paint-order="stroke">7 reports</text><circle cx="301.5" cy="466.0" r="19.9" fill="rgb(79,110,233)" fill-opacity="0.92" stroke="#fff" stroke-width="2"/><text x="301.5" y="470.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">$72</text><text x="326.4" y="464.0" text-anchor="start" font-size="11" font-weight="600" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke">San Diego area</text><text x="326.4" y="476.5" text-anchor="start" font-size="10" fill="#777" stroke="#fff" stroke-width="3" paint-order="stroke">8 reports</text><circle cx="189.6" cy="284.7" r="21.9" fill="rgb(161,182,249)" fill-opacity="0.92" stroke="#fff" stroke-width="2"/><text x="189.6" y="289.2" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">$53</text><text x="216.6" y="282.7" text-anchor="start" font-size="11" font-weight="600" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke">Central Valley</text><text x="216.6" y="295.2" text-anchor="start" font-size="10" fill="#777" stroke="#fff" stroke-width="3" paint-order="stroke">11 reports</text><circle cx="293.5" cy="411.8" r="24.8" fill="rgb(191,208,255)" fill-opacity="0.92" stroke="#fff" stroke-width="2"/><text x="293.5" y="416.3" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">$47</text><text x="293.5" y="370.0" text-anchor="middle" font-size="11" font-weight="600" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke">Orange Co. &amp; Inland Empire</text><text x="293.5" y="382.5" text-anchor="middle" font-size="10" fill="#777" stroke="#fff" stroke-width="3" paint-order="stroke">16 reports</text><circle cx="229.3" cy="407.6" r="28.1" fill="rgb(129,154,243)" fill-opacity="0.92" stroke="#fff" stroke-width="2"/><text x="229.3" y="412.1" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">$61</text><text x="196.1" y="405.6" text-anchor="end" font-size="11" font-weight="600" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke">Los Angeles area</text><text x="196.1" y="418.1" text-anchor="end" font-size="10" fill="#777" stroke="#fff" stroke-width="3" paint-order="stroke">23 reports</text><circle cx="89.4" cy="228.5" r="40.0" fill="rgb(35,71,224)" fill-opacity="0.92" stroke="#fff" stroke-width="2"/><text x="89.4" y="233.0" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">$82</text><text x="89.4" y="282.5" text-anchor="middle" font-size="11" font-weight="600" fill="#444" stroke="#fff" stroke-width="3" paint-order="stroke">Bay Area</text><text x="89.4" y="295.0" text-anchor="middle" font-size="10" fill="#777" stroke="#fff" stroke-width="3" paint-order="stroke">58 reports</text></svg>
+      <p class="map-cap">Average hourly pay by region. Bubble size = number of reports.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 5: PER DIEM JOBS (unchanged)
+════════════════════════════════════════════════ -->
+<section class="split">
+  <div class="split-inner">
+    <div class="split-text">
+      <p class="split-label">Among the highest paying nursing jobs in California</p>
+      <h2>Want the highest-paying per diem jobs in the Bay Area?</h2>
+      <p class="split-sub">Browse real per diem jobs at UCSF, Sutter, and Kaiser with pay from union contracts. Updated weekly.</p>
+      <div class="split-actions">
+        <a href="per-diem.html" class="split-btn">See SF Bay Area Per Diem Jobs →</a>
+      </div>
+      <div class="not-bay" style="margin:18px 0 0;justify-content:flex-start;text-align:left;">
+        <strong>Not in the Bay Area?</strong>
+        <span>Per diem through an agency works almost anywhere.</span>
+        <a href="per-diem-agencies.html">See agencies nationwide &rarr;</a>
+        <a href="per-diem-agency-experience.html">Read my experience &rarr;</a>
+      </div>
+    </div>
+    <a href="per-diem.html" class="split-img"><img src="home-jobs.png" width="1608" height="784" loading="lazy" alt="Bay Area per diem nurse job listings with hourly pay ranges" /></a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 6: PAY TOOLS STRIP
+     Sentences approved by Editor 2026-12-07 2:30 PM
+════════════════════════════════════════════════ -->
+<section class="tools-strip">
+  <div class="section-label">Pay tools</div>
+  <h2>Tools for Every Nurse</h2>
+  <div class="tools-grid">
+    <a href="nurse-take-home-pay-calculator.html" class="tool-card">
+      <h3>Take-Home Estimator</h3>
+      <p>Enter your hourly rate to see your nurse salary after taxes and rent.</p>
+    </a>
+    <a href="california-nurse-salary.html" class="tool-card">
+      <h3>Salary by City</h3>
+      <p>See what nurses report earning in cities across California.</p>
+    </a>
+    <a href="nurse-pay-vs-rent-bay-area.html" class="tool-card">
+      <h3>Pay vs. Rent</h3>
+      <p>See how many hours a Bay Area nurse works to cover rent.</p>
+    </a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 7: FROM REAL NURSES STRIP
+     Pull quotes approved by Editor 2026-12-07 2:20 PM
+════════════════════════════════════════════════ -->
+<section class="stories-strip">
+  <div class="stories-strip-inner">
+    <div class="section-label">From Real Nurses</div>
+    <h2>Stories from nurses who've been there</h2>
+    <div class="story-cards">
+      <a href="story-mckenzie-postpartum-per-diem.html" class="story-card" style="text-decoration:none;color:inherit;display:block;">
+        <p class="story-eyebrow">Specialty Interview</p>
+        <p class="story-quote">"Lactation takes the most time, easily 30 to 40 minutes with one person, and it's not shown on the assignment board."</p>
+        <p class="story-byline">McKenzie, postpartum per diem nurse</p>
+      </a>
+      <a href="story-elizabeth-fertility.html" class="story-card" style="text-decoration:none;color:inherit;display:block;">
+        <p class="story-eyebrow">Specialty Interview</p>
+        <p class="story-quote">"I have a lot of patients at once, many, many more than a hospital assignment."</p>
+        <p class="story-byline">Elizabeth, fertility clinic nurse</p>
+      </a>
+    </div>
+    <div class="stories-footer">
+      <a href="stories.html">Read all stories from real nurses →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 8: WHY I BUILT NURSEPAY (unchanged for now — Casey decides in preview)
+════════════════════════════════════════════════ -->
+<section class="founder-section">
+  <div class="founder-avatar"><img src="casey.jpeg" alt="Casey, RN and Founder of NursePay" /></div>
+  <h2>Why I Built NursePay</h2>
+  <p>I started out as an L&D nurse in New York back in 2013. Now I'm in California (yay ratios!) working across women's health, clinic, postpartum, L&D, you name it. I built this between shifts because I couldn't find real nurse pay info when job hunting. Just vague threads and guesses.</p>
+  <p>So I made what I wish existed: a place where nurses can just share what they earn. No fluff. No logins. Hope it helps the next nurse who's looking.</p>
+  <p class="founder-sig">— Casey, RN &amp; Founder of NursePay</p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 9: FREE WEEKLY EMAIL SIGNUP (unchanged, last)
+════════════════════════════════════════════════ -->
+<section style="background: #EEF2FF; border-top: 1px solid #C5D0FF; border-bottom: 1px solid #C5D0FF; padding: 2.5rem 2rem; text-align: center;">
+  <div style="max-width: 560px; margin: 0 auto;">
+    <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #3461FF; margin-bottom: 0.4rem;">Free weekly email</p>
+    <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.2px;">Real nurse pay and Bay Area per diem shifts, in your inbox</h2>
+    <p style="font-size: 14px; color: #555; margin-bottom: 1.25rem; line-height: 1.6;">Once a week I send the best per diem jobs I find, plus new pay data and stories from real nurses. Free. No spam. Unsubscribe anytime.</p>
+    <div class="ml-embedded" data-form="SgYTwA"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER — updated labels per spec
+════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="logo" style="font-size:16px;">
+      <svg viewBox="0 0 28 28" fill="none" style="width:22px;height:22px;"><rect width="28" height="28" rx="7" fill="#3461FF"/><path d="M14 7v14M7 14h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+      NursePay
+    </a>
+    <div class="footer-links">
+      <a href="browse.html">Nurse Pay Reports</a>
+      <a href="submit.html">Share Your Pay</a>
+      <a href="contracts.html">Hospital Pay</a>
+      <a href="california.html">Compare Hospitals</a>
+      <a href="per-diem.html">Per Diem Jobs</a>
+      <a href="stories.html">From Real Nurses</a>
+      <a href="nurse-take-home-pay-calculator.html">Pay Tools</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="disclosure.html">Disclosure</a>
+    </div>
+    <p class="footer-copy">© 2026 NursePay. Built by a nurse, for nurses.</p>
+  </div>
+</footer>
+
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('hamburger-btn');
+    if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+</script>
+
+</body>
+</html>
