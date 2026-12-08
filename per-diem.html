@@ -330,10 +330,6 @@
 
 <!-- PAGE HEADER -->
 <div class="page-header">
-  <div class="signup-row">
-    <p class="signup-text">Get jobs delivered to your inbox. Once a week. Free. No spam.</p>
-    <div class="ml-embedded" data-form="SgYTwA"></div>
-  </div>
   <div class="not-bay">
     <strong>Not in the Bay Area?</strong>
     <span>Per diem through an agency works almost anywhere.</span>
@@ -355,6 +351,25 @@
 
   <div class="updated-badge" style="margin-bottom:12px;">Updated December 6, 2026</div>
   <div class="job-list" id="job-list"></div>
+
+  <!-- INLINE SIGNUP — after job list (test placement) -->
+  <div id="inline-signup-perdiem" style="border:1px solid var(--border); border-radius:10px; background:#fff; padding:1.25rem 1.5rem; margin:1.5rem 0 0.5rem; display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap;">
+    <p style="margin:0; font-size:14px; color:var(--text); font-weight:500; flex:1 1 220px;">Get new Bay Area per diem jobs in your inbox once a week. Free. No spam.</p>
+    <div class="ml-embedded" data-form="SgYTwA" style="flex:1 1 220px;" data-gtag-view="signup_view" data-gtag-page="per_diem"></div>
+  </div>
+  <script>
+  (function(){
+    var box = document.getElementById('inline-signup-perdiem');
+    if(!box) return;
+    var fired = false;
+    var obs = new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting && !fired){ fired=true; gtag('event','signup_view',{page:'per_diem'}); }
+    },{threshold:0.5});
+    obs.observe(box);
+    var form = box.querySelector('form');
+    if(form) form.addEventListener('submit',function(){ gtag('event','signup_submit',{page:'per_diem'}); });
+  })();
+  </script>
 
   <!-- FAQ -->
   <div class="faq-section" id="faq">

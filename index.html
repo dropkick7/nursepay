@@ -372,7 +372,7 @@
 ════════════════════════════════════════════════ -->
 <section class="section">
   <div class="section-label">Nurse-submitted pay</div>
-  <h2>See What Real Nurses Are Earning</h2>
+  <h2><a href="browse.html" style="color:inherit; text-decoration:none;">See What Real Nurses Are Earning</a></h2>
   <p class="sub">Anonymous submissions from nurses across the U.S. — no names, no accounts.</p>
   <a href="browse.html" style="display:block; text-decoration:none; color:inherit;">
     <div class="table-wrap">
@@ -415,21 +415,18 @@
             <td><span>Staff</span><br><span style="font-size:11px;color:var(--text-muted)">Days</span></td>
             <td class="pay">$49.00</td>
           </tr>
-          <tr>
-            <td><span style="font-weight:500;">Durham</span><br><span style="font-size:11px;color:var(--text-muted)">NC</span></td>
-            <td>Operating Room</td>
-            <td><span>RN</span><br><span style="font-size:11px;color:var(--text-muted)">6 yrs</span></td>
-            <td><span>Staff</span><br><span style="font-size:11px;color:var(--text-muted)">Days</span></td>
-            <td class="pay">$39.00</td>
-          </tr>
         </tbody>
       </table>
     </div>
   </a>
-  <div class="table-footer">
-    <a href="browse.html" class="btn-primary" style="display:inline-block; margin-top:1.25rem;">Browse the Full Pay Table →</a>
+  <p style="margin-top:0.9rem; text-align:center; font-size:13.5px;"><a href="browse.html" style="color:var(--teal); font-weight:600; text-decoration:none;">Browse the full pay table →</a></p>
+  <div style="margin-top:1rem; padding:1rem 1.25rem; background:#FFFBF0; border-radius:9px; border:1px solid #F0E6C8;">
+    <p style="margin:0 0 0.75rem; font-size:13.5px; color:var(--text); line-height:1.7;">💛 Thank you, nurses! These numbers are here because nurses like you shared theirs. I read every one by hand before it goes live. No names, no logins. Add yours for the next nurse looking? Two minutes, anonymous. — Casey, RN</p>
+    <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+      <a href="submit.html" class="btn-primary" style="font-size:13.5px; padding:8px 18px;" onclick="gtag('event','share_ask_click',{place:'home_table'})">Add your pay →</a>
+      <a href="how-i-check-pay.html" style="font-size:13px; color:var(--text-muted); text-decoration:underline; text-underline-offset:2px;" onclick="gtag('event','how_i_check_pay_click',{link_location:'homepage_table'})">How I review pay →</a>
+    </div>
   </div>
-  <p style="margin-top:1rem; font-size:12.5px; color:var(--text-muted); line-height:1.5;">I review every submission by hand before it goes live. I'm a nurse, not a company. No names, no logins. <a href="how-i-check-pay.html" style="color:var(--text-muted); text-decoration:underline; text-underline-offset:2px;" onclick="gtag('event','how_i_check_pay_click',{link_location:'homepage_table'})">Here's how I check pay →</a></p>
 </section>
 
 
@@ -471,6 +468,14 @@
     </div>
   </div>
 </section>
+
+<!-- SHARE NUDGE — after How It Works (test placement) -->
+<div style="border-top:1px solid var(--border); padding:2rem 2rem; text-align:center;">
+  <div style="max-width:580px; margin:0 auto;">
+    <p style="font-size:14px; color:var(--text); line-height:1.6; margin-bottom:0.5rem;">These numbers are here because 1,000+ nurses shared theirs. Add yours for the next nurse looking. Two minutes, anonymous, no login.</p>
+    <a href="submit.html" style="font-size:14px; font-weight:600; color:var(--teal); text-decoration:none;" onclick="gtag('event','share_ask_click',{place:'home_how_it_works'})">Share your pay →</a>
+  </div>
+</div>
 
 
 <!-- ═══════════════════════════════════════════════
