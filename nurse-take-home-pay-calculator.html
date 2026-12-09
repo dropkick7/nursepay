@@ -89,6 +89,7 @@
     .result-sub { font-size: 11px; color: var(--text-muted); margin-top: 0.2rem; }
     .result-tag { font-size: 10px; font-weight: 600; color: var(--text-muted); background: #f0f0f0; border-radius: 4px; padding: 1px 6px; display: inline-block; margin-top: 0.3rem; }
     .no-state-tax-note { margin-top: 0.75rem; padding: 0.6rem 0.9rem; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 7px; font-size: 12px; color: #92400E; }
+    .no-state-tax-note.verified { background: #F0F9FF; border-color: #BAE6FD; color: #0C4A6E; }
     .assumption-line { font-size: 12px; color: var(--text-muted); margin-top: 0.75rem; line-height: 1.5; }
 
     /* How this is calculated */
@@ -394,7 +395,7 @@
   <!-- Sources block -->
   <div class="sources-block">
     <strong>Where these numbers come from</strong>
-    <p>Pay is what you typed. Federal income tax uses the <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS tax brackets</a>. Social Security and Medicare rates come from the <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">Social Security Administration</a> and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax" target="_blank" rel="noopener">IRS</a>. State tax comes from your state's own revenue department where I have checked it. Rent is from Zillow, 2024–2025 (most figures are from July 2024).</p>
+    <p>Pay is what you typed. Federal income tax uses the <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS tax brackets</a>. Social Security and Medicare rates come from the <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">Social Security Administration</a> and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax" target="_blank" rel="noopener">IRS</a>. State tax comes from your state's own official sources, where I have checked it. Rent is from Zillow, 2024–2025 (most figures are from July 2024).</p>
   </div>
 
   <!-- FAQ -->
@@ -406,7 +407,7 @@
     </div>
     <div class="faq-item">
       <div class="faq-q">How is nurse take home pay calculated?</div>
-      <div class="faq-a">I multiply your hourly rate by your hours per week and 4.33 weeks per month to get monthly gross pay, then take out taxes and rent. Federal income tax uses the <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS tax brackets</a> for a single filer, with the $16,100 standard deduction. <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">Social Security</a> is 6.2% on pay up to $184,500, and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax" target="_blank" rel="noopener">Medicare</a> is 1.45%. I add state income tax only where I've checked your state's rates with the state itself. Then I take out rent. The full math is shown under "How this is calculated."</div>
+      <div class="faq-a">I multiply your hourly rate by your hours per week and 4.33 weeks per month to get monthly gross pay, then take out taxes and rent. Federal income tax uses the <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener">2026 IRS tax brackets</a> for a single filer, with the $16,100 standard deduction. <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">Social Security</a> is 6.2% on pay up to $184,500, and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax" target="_blank" rel="noopener">Medicare</a> is 1.45%. I add state income tax only where I've checked your state's rates with the state itself, and I don't take out state deductions, so it may run a little high. Then I take out rent. The full math is shown under "How this is calculated."</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Is this a nurse paycheck calculator?</div>
@@ -896,6 +897,8 @@ const RENT_DATA = {
 // GA: flat 4.99% with $15,000 std deduction (Georgia DOR, dor.georgia.gov) — VERIFIED
 // OH: 0% on first $26,050, 2.75% above (Ohio Tax Dept 2025 annual report) — VERIFIED
 // UT: 4.45% flat (SB 60 effective May 6 2026) — VERIFIED
+// VA: 2%/3%/5%/5.75% graduated, $8,750 std deduction (Virginia Code § 58.1-320; tax.virginia.gov 2026) — VERIFIED
+// MA: 5% flat (mass.gov official tax rates, 2026) — VERIFIED
 // All other states: state tax NOT shown; note displayed to nurse instead
 const STATE_TAX = {
   AK:{type:'none'}, FL:{type:'none'}, NV:{type:'none'}, NH:{type:'none'},
@@ -911,6 +914,10 @@ const STATE_TAX = {
   UT:{type:'flat',rate:4.45},
   // GA 2026: flat 4.99% (Georgia DOR); $15,000 standard deduction applied first
   GA:{type:'grad',brackets:[[0,0],[15000,0.0499]]},
+  // MA 2026: flat 5% on wages (mass.gov/info-details/massachusetts-tax-rates)
+  MA:{type:'flat',rate:5.00},
+  // VA 2026: graduated, $8,750 std deduction (Virginia Code § 58.1-320; tax.virginia.gov)
+  VA:{type:'grad',stdded:8750,brackets:[[0,0.02],[3000,0.03],[5000,0.05],[17000,0.0575]]},
   // CA 2026: graduated, FTB Schedule X single (ftb.ca.gov); $5,900 standard deduction applied first
   CA:{type:'grad',stdded:5900,brackets:[
     [0,0.01],[11456,0.02],[27157,0.04],[42861,0.06],[59498,0.08],
@@ -929,6 +936,21 @@ const SS_RATE = 0.062, SS_CAP = 184500, MC_RATE = 0.0145;
 const MC_EXTRA_RATE = 0.009, MC_EXTRA_THRESH = 200000;
 // Weeks per month (Casey: 4.33)
 const WEEKS_PER_MONTH = 4.33;
+
+// Agency name shown in the state tax note under results (handoff doc 12/9)
+const STATE_AGENCY = {
+  CA:'California FTB',
+  UT:'Utah state law',
+  GA:'Georgia Department of Revenue',
+  PA:'Pennsylvania Department of Revenue',
+  IL:'Illinois Department of Revenue',
+  NC:'North Carolina DOR',
+  OH:'Ohio Department of Taxation',
+  TX:'Texas Comptroller',
+  FL:'Florida Department of Revenue',
+  VA:'Virginia state law',
+  MA:'Massachusetts Department of Revenue'
+};
 
 const STATE_NAMES = {
   AL:'Alabama',AR:'Arkansas',CT:'Connecticut',DC:'DC',DE:'Delaware',
@@ -1023,6 +1045,10 @@ stateSelect.addEventListener('change', function() {
         opt.value = c; opt.textContent = c;
         citySelect.appendChild(opt);
       });
+      // "My city is not listed" always last
+      const optUnlisted = document.createElement('option');
+      optUnlisted.value = '__unlisted__'; optUnlisted.textContent = 'My city is not listed';
+      citySelect.appendChild(optUnlisted);
     }
   }
   if (rentMode === 'data') updateDataRentDisplay();
@@ -1086,6 +1112,17 @@ function updateDataRentDisplay() {
     srcEl.textContent = '';
     return;
   }
+  if (city === '__unlisted__') {
+    const avg = stateAvgRent(state);
+    if (avg && avg.n >= 3) {
+      valEl.textContent = '$' + avg.r.toLocaleString() + '/mo (state average)';
+      srcEl.textContent = 'Average of ' + avg.n + ' cities in our data, Zillow ' + rentMonthLabel(avg.d);
+    } else {
+      valEl.textContent = 'Not enough cities in our data';
+      srcEl.textContent = 'Type your own rent to see the third number';
+    }
+    return;
+  }
   const key = city + '|' + state;
   const entry = RENT_DATA[key];
   if (entry) {
@@ -1097,6 +1134,22 @@ function updateDataRentDisplay() {
   }
 }
 
+// Compute average rent and date label for all cities in a state
+function stateAvgRent(state) {
+  const entries = [];
+  for (const key of Object.keys(RENT_DATA)) {
+    const parts = key.split('|');
+    if (parts[1] === state) entries.push(RENT_DATA[key]);
+  }
+  if (entries.length === 0) return null;
+  const avg = Math.round(entries.reduce(function(s, e) { return s + e.r; }, 0) / entries.length);
+  // Use most common date, or first
+  const dateCounts = {};
+  entries.forEach(function(e) { dateCounts[e.d] = (dateCounts[e.d] || 0) + 1; });
+  const topDate = Object.keys(dateCounts).sort(function(a,b){return dateCounts[b]-dateCounts[a];})[0];
+  return { r: avg, d: topDate, n: entries.length };
+}
+
 function maybeCalculate() {
   const hourly = parseFloat(rateInput.value);
   const state = stateSelect.value;
@@ -1106,21 +1159,31 @@ function maybeCalculate() {
   }
   const hoursPerWeek = parseFloat(hoursWeekInput.value) || 36;
   const city = citySelect.value || '';
-  const rentKey = city + '|' + state;
-  const rentEntry = RENT_DATA[rentKey] || null;
+  const isUnlisted = (city === '__unlisted__');
+  const rentKey = (!isUnlisted && city) ? city + '|' + state : '';
+  const rentEntry = rentKey ? (RENT_DATA[rentKey] || null) : null;
 
   // Update data rent display if that mode is active
   if (rentMode === 'data') {
     updateDataRentDisplay();
   }
 
-  let rent = null, rentDateStr = null, isOwnRent = false;
+  let rent = null, rentDateStr = null, isOwnRent = false, unlistedAvgEntry = null;
   if (rentMode === 'own') {
     const ownRentVal = parseFloat(ownRentInput.value);
     if (!isNaN(ownRentVal) && ownRentVal > 0) {
       rent = ownRentVal;
       isOwnRent = true;
     }
+  } else if (isUnlisted) {
+    // "My city is not listed" — use state average if >= 3 cities
+    const avg = stateAvgRent(state);
+    if (avg && avg.n >= 3) {
+      rent = avg.r;
+      rentDateStr = avg.d;
+      unlistedAvgEntry = avg;
+    }
+    // if < 3 cities: rent stays null, renderResults will show the no-data message
   } else if (rentMode === 'data') {
     if (rentEntry) {
       rent = rentEntry.r;
@@ -1134,7 +1197,7 @@ function maybeCalculate() {
     }
   }
 
-  renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry);
+  renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry, unlistedAvgEntry);
 }
 
 function rentMonthLabel(d) {
@@ -1156,7 +1219,7 @@ function stalenessNote(d) {
   return '';
 }
 
-function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry) {
+function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isOwnRent, rentEntry, unlistedAvgEntry) {
   const annualGross = hourly * hoursPerWeek * 52;
   const monthlyGross = hourly * hoursPerWeek * WEEKS_PER_MONTH;
 
@@ -1185,14 +1248,24 @@ function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isO
     afterRentStat.style.display = 'none';
   }
 
-  // Unverified state note
+  // State tax note under results
   const noteEl = document.getElementById('no-state-tax-note');
+  const stateInfo = STATE_TAX[state];
   if (!verified) {
     const stateName = STATE_NAMES[state] || state;
-    noteEl.textContent = "I haven't checked " + stateName + "\u2019s tax rates yet, so state income tax is not included here. Your take-home will be lower than this shows.";
+    noteEl.textContent = "I haven\u2019t checked " + stateName + "\u2019s tax rates yet, so state income tax is not included here, and your take home will look higher than it really is.";
+    noteEl.classList.remove('verified');
     noteEl.style.display = '';
-  } else {
+  } else if (stateInfo && stateInfo.type === 'none') {
+    // No income tax state \u2014 no note needed
     noteEl.style.display = 'none';
+    noteEl.classList.remove('verified');
+  } else {
+    // Verified state with income tax \u2014 show agency name + deductions note
+    const agency = STATE_AGENCY[state] || 'your state';
+    noteEl.textContent = "State income tax uses your state\u2019s own 2026 rates from " + agency + ". State deductions are not included, so state tax may be a little high.";
+    noteEl.classList.add('verified');
+    noteEl.style.display = '';
   }
 
   // Assumption line
@@ -1202,7 +1275,8 @@ function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isO
     ' hours a month. Change hours above to match your schedule.';
 
   // Eyebrow
-  const eyebrow = city ? city + ', ' + state : state;
+  const isUnlisted = (city === '__unlisted__');
+  const eyebrow = (city && !isUnlisted) ? city + ', ' + state : state;
   document.getElementById('results-eyebrow').textContent =
     'Estimated monthly figures for ' + eyebrow + ' at $' + parseFloat(hourly).toFixed(2) + '/hr, ' + hoursPerWeek + ' hrs/week';
 
@@ -1257,6 +1331,8 @@ function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isO
       lines.push({label:'State income tax', eq: 'OH 2026: 0% on first $26,050, 2.75% above. <a href="https://dam.assets.ohio.gov/image/upload/v1768508046/tax.ohio.gov/communications/publications/annual_reports/2025annualreport.pdf" target="_blank" rel="noopener">Ohio Tax Dept</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
     } else if (state === 'GA') {
       lines.push({label:'State income tax', eq: 'GA 2026: 4.99% flat (after $15,000 std deduction). <a href="https://dor.georgia.gov/taxes/important-tax-updates" target="_blank" rel="noopener">Georgia DOR</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
+    } else if (state === 'VA') {
+      lines.push({label:'State income tax', eq: 'VA 2026: 2%\u20135.75% graduated (after $8,750 std deduction). <a href="https://www.tax.virginia.gov/individual-income-tax" target="_blank" rel="noopener">Virginia Tax</a> \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
     } else {
       lines.push({label:'State income tax', eq: info.rate + '% flat rate (' + state + ') \u2192 <strong>' + fmtNR(monthlyState) + '/mo</strong>'});
     }
@@ -1268,18 +1344,33 @@ function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isO
     return '<div class="calc-math-eq"><span class="eq-label">' + l.label + ':</span> ' + l.eq + '</div>';
   }).join('');
 
-  // State note in calc-state-line (keep for unverified)
+  // State note in calc-state-line
   let stateLine = '';
+  const stateNameFull = STATE_NAMES[state] || state;
   if (!verified) {
-    stateLine = "State income tax is not included \u2014 I haven't verified " + (STATE_NAMES[state] || state) + "'s rates with the state's own tax authority yet.";
+    stateLine = "State income tax is not included. I haven\u2019t checked " + stateNameFull + "\u2019s tax rates yet, so your take home will look higher than it really is.";
+  } else if (STATE_TAX[state] && STATE_TAX[state].type !== 'none') {
+    const agency = STATE_AGENCY[state] || 'your state';
+    stateLine = "State income tax uses " + stateNameFull + " rates from " + agency + ". I don\u2019t take out state deductions, so state tax may be a little high.";
   }
   document.getElementById('calc-state-line').textContent = stateLine;
 
   let rentLine = '';
   if (rent && isOwnRent) {
     rentLine = 'Rent used: $' + Math.round(rent).toLocaleString() + '/mo (your own figure).';
+  } else if (rent && unlistedAvgEntry) {
+    const stateName2 = STATE_NAMES[state] || state;
+    rentLine = "Your city isn’t in our reports, so this rent is the average of the " + unlistedAvgEntry.n + " " + stateName2 + " cities that are, from Zillow, " + rentMonthLabel(rentDateStr) + ". It’s a rough guide. If you know your rent, type it in above.";
   } else if (rent && rentEntry) {
     rentLine = 'Rent used: $' + Math.round(rent).toLocaleString() + '/mo (Zillow average 2BR for ' + city + ', ' + rentMonthLabel(rentDateStr) + ').' + stalenessNote(rentDateStr);
+  } else if (isUnlisted) {
+    const stateName2 = STATE_NAMES[state] || state;
+    const stateCities = (CITIES_BY_STATE[state] || []);
+    if (stateCities.length < 3) {
+      rentLine = "I don’t have enough " + stateName2 + " cities to estimate rent, so there is no rent figure here. Type your own rent above to see the third number.";
+    } else {
+      rentLine = 'No rent figure available. Type your own rent above to see the third number.';
+    }
   } else {
     rentLine = 'No rent figure available. Select a city or use the rent buttons above to see the third number.';
   }
@@ -1289,8 +1380,18 @@ function renderResults(hourly, hoursPerWeek, state, city, rent, rentDateStr, isO
   const cardsRow = document.getElementById('cards-row');
   cardsRow.innerHTML = '';
 
-  // Cost of living bell curve (only if city + rent)
-  if (city && rent && rentEntry) {
+  // "My city is not listed" — small line in place of CoL card
+  if (isUnlisted) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'card';
+    msgDiv.style.color = '#888';
+    msgDiv.style.fontSize = '13px';
+    msgDiv.textContent = 'Pick a listed city to see how rent compares across places.';
+    cardsRow.appendChild(msgDiv);
+  }
+
+  // Cost of living bell curve (only if named city + rent)
+  if (!isUnlisted && city && rent && rentEntry) {
     const ratios = [];
     for (const key of Object.keys(RENT_DATA)) {
       const r = RENT_DATA[key].r;
