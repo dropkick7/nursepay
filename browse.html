@@ -371,6 +371,25 @@
     </div>
   </div>
 
+  <!-- INLINE SIGNUP — after table, below share nudge (test placement) -->
+  <div id="inline-signup-browse" style="border:1px solid var(--border); border-radius:10px; background:#fff; padding:1.25rem 1.5rem; margin:1.25rem 0 0; display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap;">
+    <p style="margin:0; font-size:14px; color:var(--text); font-weight:500; flex:1 1 220px;">Get new pay data and per diem shifts in your inbox once a week. Free. No spam.</p>
+    <div class="ml-embedded" data-form="SgYTwA" style="flex:1 1 220px;"></div>
+  </div>
+  <script>
+  (function(){
+    var box = document.getElementById('inline-signup-browse');
+    if(!box) return;
+    var fired = false;
+    var obs = new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting && !fired){ fired=true; gtag('event','signup_view',{page:'browse'}); }
+    },{threshold:0.5});
+    obs.observe(box);
+    var form = box.querySelector('form');
+    if(form) form.addEventListener('submit',function(){ gtag('event','signup_submit',{page:'browse'}); });
+  })();
+  </script>
+
 </div>
 
 <script>
