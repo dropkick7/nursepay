@@ -1,65 +1,65 @@
 {
-  "generated_at": "2026-12-05T13:35:51",
+  "generated_at": "2026-12-12T19:27:48",
   "picks": [
     {
       "ticked": true,
-      "hospital": "Sutter",
-      "title": "Nurse Practitioner-ICU Per Diem, Mission Bernal Campus",
-      "city": "San Francisco",
-      "pay": "$98.38 to $142.64/hr",
+      "hospital": "Kaiser",
+      "title": "Nurse Practitioner II",
+      "city": "Richmond",
+      "pay": "$134.62 to $159.91/hr",
       "pay_posted": true,
-      "blurb": "Nurse Practitioner-ICU Per Diem, Mission Bernal Campus - Sutter, San Francisco. Listed pay: $98.38 to $142.64/hr. Per diem.",
-      "url": "https://jobs.sutterhealth.org/us/en/job/R-134795/Nurse-Practitioner-ICU-Per-Diem-Mission-Bernal-Campus"
-    },
-    {
-      "ticked": true,
-      "hospital": "Sutter",
-      "title": "Staff Nurse II, Perinatal",
-      "city": "Santa Cruz",
-      "pay": "$126.50 to $126.50/hr",
-      "pay_posted": true,
-      "blurb": "Staff Nurse II, Perinatal - Sutter, Santa Cruz. Listed pay: $126.50 to $126.50/hr. Per diem.",
-      "url": "https://jobs.sutterhealth.org/us/en/job/R-146830/Staff-Nurse-II-Perinatal"
-    },
-    {
-      "ticked": true,
-      "hospital": "Sutter",
-      "title": "Ambulatory Services Nurse II, Admissions Per Diem",
-      "city": "Mountain View",
-      "pay": "$86.27 to $120.77/hr",
-      "pay_posted": true,
-      "blurb": "Ambulatory Services Nurse II, Admissions Per Diem - Sutter, Mountain View. Listed pay: $86.27 to $120.77/hr. Per diem.",
-      "url": "https://jobs.sutterhealth.org/us/en/job/R-142450/Ambulatory-Services-Nurse-II-Admissions-Per-Diem"
+      "blurb": "Nurse Practitioner II - Kaiser, Richmond. Listed pay: $134.62 to $159.91/hr. Per diem.",
+      "url": "https://www.kaiserpermanentejobs.org/job/richmond/nurse-practitioner-ii/641/104059364752"
     },
     {
       "ticked": true,
       "hospital": "Kaiser",
-      "title": "Staff Nurse II",
+      "title": "Home Health Nurse II - On Call",
+      "city": "Redwood City",
+      "pay": "$117.79 to $139.92/hr",
+      "pay_posted": true,
+      "blurb": "Home Health Nurse II - On Call - Kaiser, Redwood City. Listed pay: $117.79 to $139.92/hr. Per diem.",
+      "url": "https://www.kaiserpermanentejobs.org/job/redwood-city/home-health-nurse-ii-on-call/641/102869875488"
+    },
+    {
+      "ticked": true,
+      "hospital": "Kaiser",
+      "title": "Staff Nurse II - PICU Transport",
       "city": "Oakland",
-      "pay": "Not listed",
-      "pay_posted": false,
-      "blurb": "Staff Nurse II - Kaiser, Oakland. Pay not listed. Per diem.",
-      "url": "https://www.kaiserpermanentejobs.org/job/oakland/staff-nurse-ii/641/103126064224"
+      "pay": "$112.18 to $133.26/hr",
+      "pay_posted": true,
+      "blurb": "Staff Nurse II - PICU Transport - Kaiser, Oakland. Listed pay: $112.18 to $133.26/hr. Per diem.",
+      "url": "https://www.kaiserpermanentejobs.org/job/oakland/staff-nurse-ii-picu-transport/641/100959061200"
     },
     {
       "ticked": true,
-      "hospital": "Kaiser",
-      "title": "HH Nurse II SH",
-      "city": "Novato",
-      "pay": "Not listed",
-      "pay_posted": false,
-      "blurb": "HH Nurse II SH - Kaiser, Novato. Pay not listed. Per diem.",
-      "url": "https://www.kaiserpermanentejobs.org/job/novato/hh-nurse-ii-sh/641/102266582544"
-    },
-    {
-      "ticked": true,
-      "hospital": "Kaiser",
-      "title": "Staff Nurse II - CVOR Circulator",
+      "hospital": "Sutter",
+      "title": "Staff Nurse II, OR",
       "city": "San Francisco",
-      "pay": "Not listed",
-      "pay_posted": false,
-      "blurb": "Staff Nurse II - CVOR Circulator - Kaiser, San Francisco. Pay not listed. Per diem.",
-      "url": "https://www.kaiserpermanentejobs.org/job/san-francisco/staff-nurse-ii-cvor-circulator/641/102529318944"
+      "pay": "$87.46 to $118.34/hr",
+      "pay_posted": true,
+      "blurb": "Staff Nurse II, OR - Sutter, San Francisco. Listed pay: $87.46 to $118.34/hr. Per diem.",
+      "url": "https://jobs.sutterhealth.org/us/en/job/R-146842/Staff-Nurse-II-OR"
+    },
+    {
+      "ticked": true,
+      "hospital": "Sutter",
+      "title": "Staff Nurse II, 9 East Oncology",
+      "city": "San Francisco",
+      "pay": "$84.50 to $114.34/hr",
+      "pay_posted": true,
+      "blurb": "Staff Nurse II, 9 East Oncology - Sutter, San Francisco. Listed pay: $84.50 to $114.34/hr. Per diem.",
+      "url": "https://jobs.sutterhealth.org/us/en/job/R-139429/Staff-Nurse-II-9-East-Oncology"
+    },
+    {
+      "ticked": true,
+      "hospital": "Sutter",
+      "title": "Staff Nurse II, Cardiology EKG",
+      "city": "Berkeley",
+      "pay": "$81.26 to $109.95/hr",
+      "pay_posted": true,
+      "blurb": "Staff Nurse II, Cardiology EKG - Sutter, Berkeley. Listed pay: $81.26 to $109.95/hr. Per diem.",
+      "url": "https://jobs.sutterhealth.org/us/en/job/R-142603/Staff-Nurse-II-Cardiology-EKG"
     }
   ]
 }
