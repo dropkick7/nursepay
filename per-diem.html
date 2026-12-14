@@ -80,10 +80,16 @@
     .main { max-width: 860px; margin: 0 auto; padding: 28px 2rem 80px; }
 
     /* FILTERS */
-    .filter-bar { display: flex; gap: 6px; margin-bottom: 20px; align-items: center; flex-wrap: wrap; }
+    .filter-bar { display: flex; gap: 6px; margin-bottom: 10px; align-items: center; flex-wrap: wrap; }
     .filter-bar select { flex: 1 1 0; min-width: 0; padding: 7px 6px; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; font-family: inherit; color: var(--text-mid); background: #fff; outline: none; cursor: pointer; }
     .filter-bar select:focus { border-color: var(--blue); }
     .count { font-size: 12px; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+    .search-bar { display: flex; align-items: center; gap: 7px; margin-bottom: 14px; }
+    .search-bar input { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-family: inherit; color: var(--text); background: #fff; outline: none; }
+    .search-bar input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(52,97,255,0.1); }
+    .search-bar input::placeholder { color: var(--text-muted); }
+    .search-clear { display: none; background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 16px; padding: 2px 4px; line-height: 1; }
+    .search-clear:hover { color: var(--text); }
     @media (max-width: 600px) {
       .filter-bar select { flex: 1 1 calc(50% - 4px); font-size: 11px; padding: 6px 4px; }
     }
@@ -341,8 +347,13 @@
 <!-- MAIN -->
 <div class="main">
 
+  <div class="search-bar">
+    <input type="search" id="f-search" placeholder="Search by title, hospital, or city…" oninput="onSearchInput()" autocomplete="off" aria-label="Search jobs"/>
+    <button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="Clear search">&times;</button>
+  </div>
   <div class="filter-bar">
     <select id="f-hospital" onchange="trackFilter('hospital', this.value); render()"><option value="">All hospitals</option></select>
+    <select id="f-specialty" onchange="trackFilter('specialty', this.value); render()"><option value="">All specialties</option></select>
     <select id="f-role" onchange="trackFilter('role', this.value); render()"><option value="">All roles</option></select>
     <select id="f-shift" onchange="trackFilter('shift', this.value); render()"><option value="">All shifts</option></select>
     <select id="f-city" onchange="trackFilter('city', this.value); render()"><option value="">All cities</option></select>
@@ -522,19 +533,64 @@ fetch('jobs.json')
     document.getElementById('job-list').innerHTML = '<div class="no-results">Unable to load jobs. Please try again later.</div>';
   });
 
+// Specialty detection: derive a human-readable specialty from the job title
+const SPECIALTY_RULES = [
+  { label: 'ICU / Critical Care',  patterns: [/\bicu\b/i, /\bcritical care\b/i, /\bmsicu\b/i, /\bpicu\b/i, /\bcvicu\b/i, /\bnicu\b/i, /\bintensive care\b/i, /\bmicu\b/i] },
+  { label: 'Emergency / Trauma',   patterns: [/\bemergency\b/i, /\bED\b/, /\btrauma\b/i, /\bER\b/] },
+  { label: 'OR / Perioperative',   patterns: [/\boperating room\b/i, /\bperioperative\b/i, /\b\bOR\b/, /\bcvor\b/i, /\bsurgery\b/i, /\bpacu\b/i, /\bsurgical\b/i] },
+  { label: 'Labor & Delivery',     patterns: [/\blabor\b/i, /\bdelivery\b/i, /\bl&d\b/i, /\bperinatal\b/i, /\bbirthing\b/i, /\bmidwife\b/i, /\bmidwifery\b/i] },
+  { label: 'Oncology / BMT',       patterns: [/\boncology\b/i, /\bbmt\b/i, /\bhematology\b/i, /\bchemotherapy\b/i] },
+  { label: 'Pediatrics',           patterns: [/\bpediatric\b/i, /\bpeds\b/i, /\bbch\b/i] },
+  { label: 'Cardiology',           patterns: [/\bcardiology\b/i, /\bcardiac\b/i, /\bekg\b/i, /\bcath lab\b/i, /\bcvOR\b/i] },
+  { label: 'Infusion / Vascular',  patterns: [/\binfusion\b/i, /\bvascular access\b/i, /\biv therapy\b/i] },
+  { label: 'Med / Surg',           patterns: [/\bmed.?surg\b/i, /\bmedical surgical\b/i, /\bmedical.surgical\b/i] },
+  { label: 'Psych / Behavioral',   patterns: [/\bpsychiat\b/i, /\bbehavioral\b/i, /\bmental health\b/i] },
+  { label: 'Home Health',          patterns: [/\bhome health\b/i, /\bhh nurse\b/i, /\bwound care\b/i] },
+  { label: 'Case Management',      patterns: [/\bcase manager\b/i, /\bcase management\b/i, /\bskilled nursing facility\b/i] },
+  { label: 'CRNA / Anesthesia',    patterns: [/\bcrna\b/i, /\banesthetist\b/i, /\banesthesia\b/i] },
+  { label: 'NP / APRN',           patterns: [/\bnurse practitioner\b/i, /\bnp\b/, /\baprn\b/i, /\bnurse midwife\b/i] },
+  { label: 'Supervisor / Admin',   patterns: [/\bsupervisor\b/i, /\badmin\b/i, /\bhouse supervisor\b/i, /\bnurse manager\b/i, /\bcentral patient placement\b/i] },
+  { label: 'Lactation',            patterns: [/\blactation\b/i] },
+];
+
+function detectSpecialty(title) {
+  for (const rule of SPECIALTY_RULES) {
+    if (rule.patterns.some(p => p.test(title))) return rule.label;
+  }
+  return 'Other';
+}
+
 function populateFilters() {
-  const hospitals = [...new Set(JOBS.map(j => j.hospital).filter(Boolean))].sort();
-  const roles     = [...new Set(JOBS.map(j => j.role).filter(Boolean))].sort();
-  const shifts    = [...new Set(JOBS.map(j => j.shift).filter(Boolean))].sort();
-  const cities    = [...new Set(JOBS.map(j => j.city).filter(Boolean))].sort();
-  const fh = document.getElementById('f-hospital');
-  const fr = document.getElementById('f-role');
-  const fs = document.getElementById('f-shift');
-  const fc = document.getElementById('f-city');
-  hospitals.forEach(h => { const o = document.createElement('option'); o.value = o.text = h; fh.appendChild(o); });
-  roles.forEach(r     => { const o = document.createElement('option'); o.value = o.text = r; fr.appendChild(o); });
-  shifts.forEach(s    => { const o = document.createElement('option'); o.value = o.text = s; fs.appendChild(o); });
-  cities.forEach(c    => { const o = document.createElement('option'); o.value = o.text = c; fc.appendChild(o); });
+  const hospitals   = [...new Set(JOBS.map(j => j.hospital).filter(Boolean))].sort();
+  const roles       = [...new Set(JOBS.map(j => j.role).filter(Boolean))].sort();
+  const shifts      = [...new Set(JOBS.map(j => j.shift).filter(Boolean))].sort();
+  const cities      = [...new Set(JOBS.map(j => j.city).filter(Boolean))].sort();
+  // Derive specialty for each job and collect unique values
+  JOBS.forEach(j => { j._specialty = detectSpecialty(j.title || ''); });
+  const specialties = [...new Set(JOBS.map(j => j._specialty))].sort();
+
+  const fh  = document.getElementById('f-hospital');
+  const fsp = document.getElementById('f-specialty');
+  const fr  = document.getElementById('f-role');
+  const fs  = document.getElementById('f-shift');
+  const fc  = document.getElementById('f-city');
+  hospitals.forEach(h  => { const o = document.createElement('option'); o.value = o.text = h;  fh.appendChild(o); });
+  specialties.forEach(s => { const o = document.createElement('option'); o.value = o.text = s;  fsp.appendChild(o); });
+  roles.forEach(r      => { const o = document.createElement('option'); o.value = o.text = r;  fr.appendChild(o); });
+  shifts.forEach(s     => { const o = document.createElement('option'); o.value = o.text = s;  fs.appendChild(o); });
+  cities.forEach(c     => { const o = document.createElement('option'); o.value = o.text = c;  fc.appendChild(o); });
+}
+
+function onSearchInput() {
+  const btn = document.getElementById('search-clear');
+  btn.style.display = document.getElementById('f-search').value ? 'block' : 'none';
+  render();
+}
+
+function clearSearch() {
+  document.getElementById('f-search').value = '';
+  document.getElementById('search-clear').style.display = 'none';
+  render();
 }
 
 function getC(j){ return CONTRACTS[j.hospital]; }
@@ -616,11 +672,24 @@ function trackFilter(filterType, value) {
   }
 }
   function render() {
-  const fh=document.getElementById('f-hospital').value;
-  const fr=document.getElementById('f-role').value;
-  const fs=document.getElementById('f-shift').value;
-  const fc=document.getElementById('f-city').value;
-  const jobs=JOBS.filter(j=>(!fh||j.hospital===fh)&&(!fr||j.role===fr)&&(!fs||j.shift===fs)&&(!fc||j.city===fc));
+  const fh  = document.getElementById('f-hospital').value;
+  const fsp = document.getElementById('f-specialty').value;
+  const fr  = document.getElementById('f-role').value;
+  const fs  = document.getElementById('f-shift').value;
+  const fc  = document.getElementById('f-city').value;
+  const sq  = (document.getElementById('f-search').value || '').toLowerCase().trim();
+  const jobs = JOBS.filter(j => {
+    if (fh  && j.hospital   !== fh)  return false;
+    if (fsp && j._specialty !== fsp) return false;
+    if (fr  && j.role       !== fr)  return false;
+    if (fs  && j.shift      !== fs)  return false;
+    if (fc  && j.city       !== fc)  return false;
+    if (sq) {
+      const haystack = ((j.title||'') + ' ' + (j.hospital||'') + ' ' + (j.city||'')).toLowerCase();
+      if (!haystack.includes(sq)) return false;
+    }
+    return true;
+  });
   document.getElementById('count').textContent = jobs.length + ' jobs';
   active = null;
   if (!jobs.length) {
