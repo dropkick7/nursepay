@@ -4,12 +4,12 @@
   <link rel="canonical" href="https://nursepay.co/story-megan-concierge-nursing.html">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Concierge Nursing: How an ED Nurse Built a Business Between Shifts | NursePay</title>
-  <meta name="description" content="Megan Bateman, an ED nurse in Ohio, is building Shield &amp; Shepherd Concierge Nursing while still picking up shifts. She shares what it took, what she charges, and what she'd tell a nurse with a business idea."/>
+  <title>Concierge Nursing: How an ED Nurse Built a Business | NursePay</title>
+  <meta name="description" content="Megan Bateman, an ED nurse in Ohio, is building Shield &amp; Shepherd Concierge Nursing while still picking up shifts. She shares what it took, how she priced her services, and what she'd tell a nurse with a business idea."/>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="NursePay" />
-  <meta property="og:title" content="Concierge Nursing: How an ED Nurse Built a Business Between Shifts | NursePay" />
-  <meta property="og:description" content="Megan Bateman, an ED nurse in Ohio, is building Shield &amp; Shepherd Concierge Nursing while still picking up shifts. She shares what it took, what she charges, and what she'd tell a nurse with a business idea." />
+  <meta property="og:title" content="Concierge Nursing: How an ED Nurse Built a Business | NursePay" />
+  <meta property="og:description" content="Megan Bateman, an ED nurse in Ohio, is building Shield &amp; Shepherd Concierge Nursing while still picking up shifts. She shares what it took, how she priced her services, and what she'd tell a nurse with a business idea." />
   <meta property="og:url" content="https://nursepay.co/story-megan-concierge-nursing.html" />
   <meta property="og:image" content="https://nursepay.co/images/stories/ind-homecare.jpg" />
   <meta property="og:image:alt" content="A nurse's hands holding a clipboard at a home visit" />
@@ -163,6 +163,28 @@
     .next { margin: 1.5rem 0 0; font-size: 15px; }
     .next a { color: var(--blue); font-weight: 600; }
     .disclosure { font-size: 13px; color: var(--text-muted); margin: 0.5rem 0 1rem; max-width: 66ch; }
+
+    /* Pull quotes */
+    .pullquote { border-left: 3px solid var(--blue); background: var(--blue-light); padding: 0.9rem 1.1rem 0.9rem 1.2rem; margin: 2rem 0; max-width: 640px; }
+    .pullquote .pq-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.4rem; }
+    .pullquote .pq-text { font-size: 1.05rem; font-weight: 500; color: var(--text); line-height: 1.55; }
+
+    /* Numbered question blocks */
+    .q-block { margin-bottom: 0; padding-top: 2rem; }
+    .q-block + .q-block { border-top: 1px solid var(--border); }
+    .q-num { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.3rem; }
+    .q-block h2 { font-size: 1rem; font-weight: 700; letter-spacing: -0.1px; line-height: 1.4; margin: 0 0 0.6rem; }
+    .q-block p { margin-bottom: 0.9rem; max-width: 640px; line-height: 1.7; font-size: 15px; }
+    .q-block p.sub-q { font-weight: 600; margin-bottom: 0.3rem; }
+
+    /* Numbers box */
+    .numbox { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem 0.9rem; margin: 0 0 1.1rem; max-width: 480px; }
+    .numbox .numbox-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .numbox .numbox-figures { display: flex; gap: 2rem; }
+    .numbox .fig { flex: 1; }
+    .numbox .fig-num { font-size: 1.9rem; font-weight: 700; letter-spacing: -1px; color: var(--text); line-height: 1; }
+    .numbox .fig-cap { font-size: 12px; color: var(--text-muted); margin-top: 0.3rem; line-height: 1.4; }
+    @media (max-width: 480px) { .numbox .numbox-figures { flex-direction: column; gap: 1rem; } }
   </style>
 </head>
 <body>
@@ -251,8 +273,8 @@
   <header class="head">
     <p class="back"><a href="side-hustles.html">&larr; Side hustles</a></p>
     <div class="eyebrow">Real Nurse Stories &middot; Side Hustles</div>
-    <h1>Megan Bateman, MSN, BSN, RN</h1>
-    <p class="intro-line">ED nurse and founder of <a href="https://www.shieldshepherdconcierge.com/" rel="noopener nofollow" style="color:var(--blue);text-decoration:underline;">Shield &amp; Shepherd Concierge Nursing</a>.</p>
+    <h1>Concierge Nursing: How an ED Nurse Built a Business Between Shifts</h1>
+    <p class="intro-line">Megan Bateman, MSN, BSN, RN, ED nurse and founder of <a href="https://www.shieldshepherdconcierge.com/" rel="noopener nofollow" style="color:var(--blue);text-decoration:underline;">Shield &amp; Shepherd Concierge Nursing</a>.</p>
   </header>
 
   <figure class="story-hero"><img src="images/stories/ind-homecare.jpg" alt="A nurse with a patient at a home visit" loading="eager"><figcaption>Stock photo</figcaption></figure>
@@ -271,49 +293,104 @@
 
   <p style="font-size:1.02rem;color:var(--text-mid);margin-bottom:2rem;">Megan still picks up ED shifts while building a company around the question every nurse has heard at discharge: "Who's going to be there with my mom?" I loved her answers, and I think you will too.</p>
 
+  <div class="pullquote">
+    <div class="pq-label">In her words</div>
+    <p class="pq-text">"If I filled every open day on my calendar with another shift, I wasn't giving that goal much of a chance."</p>
+  </div>
+
   <div class="qa">
 
-    <h2>Where are you putting most of your time these days? Are you still working ED shifts, and what businesses are you running?</h2>
-    <p>Right now, I still pick up some shifts but most of my energy outside of clinical work goes into building Shield &amp; Shepherd Concierge Nursing in Northeast Ohio. The idea is to make it easier for families to get a nurse involved when they need help at home, after surgery, or at an appointment. I also run NurseMeggyD, where I talk candidly about nursing careers, travel contracts, money, and what it looks like to build a life outside your shift schedule.</p>
-
-    <h2>What did you keep seeing in the ED that made you think about starting something new?</h2>
-    <p>It was the questions families asked just as someone was ready to go home. You could go over the discharge paperwork, and a daughter would still have a very practical concern. "I work tomorrow. Who's going to be there with my mom?" That's the kind of question that stayed with me. In the ED, I could see what a family was going to need once they got home, and my time with them ended right at that point. I wanted to build a way for a nurse to be there for that next part, too.</p>
-
-    <h2>When did you go from thinking about starting a business to actually doing it?</h2>
-    <p>Putting the name Shield &amp; Shepherd Concierge Nursing on the LLC paperwork made it real for me. Until then, I could say, "Someday I'd love to do this," and go pick up another shift. Once I had to put into words exactly what a family could call me for, I started making decisions. Post-op support, a nurse at an appointment, someone to help a family understand the plan. Those were needs I understood, and they gave me somewhere to begin.</p>
-
-    <h2>What was the first thing you had to figure out yourself? How did you do it, and what did it cost?</h2>
-    <p>Pricing was one of the earliest things I had to work through. As a travel nurse, I knew how to look at an offer and decide whether I'd accept it. Setting the rate myself was a whole different experience. I had to think through a visit from the first phone call to the last note. An hour in someone's home also takes drive time, preparation, documentation, and follow-up. Working through an example visit helped me see what the rate needed to cover. For startup costs, I'd keep the dollar amount private, but business registration, insurance, and the time spent setting everything up are the pieces I'd tell another nurse to plan for.</p>
-
-    <h2>What surprised you most about building a concierge nursing company?</h2>
-    <p>How much explaining I'd have to do around the word concierge. To me, the clearest example is an adult daughter who wants a nurse to go to her dad's appointment because she lives two hours away. She wants him to get his questions answered and, with his permission, to understand the plan herself. Describe it that way and people immediately understand where a nurse fits. That changed how I talk about the company.</p>
-
-    <h2>What does a real week look like, and how do you keep up?</h2>
-    <p>Clinical work gets the first spot on my calendar. Around that, a week can include working out the details of a visit, returning calls, writing a script for a brand partnership, and filming for NurseMeggyD. I try to group the things that take the same kind of attention. If I've set aside time to film, that's a good time to record a few pieces. After a long clinical day, sometimes the only business task that gets done is returning one important call. I've learned to count that as a productive day, too.</p>
-
-    <h2>Was there a moment you almost talked yourself out of it? What kept you going?</h2>
-    <p>The temptation for me was always, "I could just pick up another shift." As a nurse, you know what those 12 hours will pay. You can put 12 hours into a business and still have no idea when that work will turn into income. That's where I felt the doubt. My faith helped me sit with that uncertainty, and I kept coming back to what I wanted for my family. I wanted more say over my time. If I filled every open day on my calendar with another shift, I wasn't giving that goal much of a chance.</p>
-
-    <h2>Do the reported Ohio and Florida staff rates match what you saw? How did travel nursing compare?</h2>
-    <p>I'd describe those staff ranges as higher compared with what I saw.</p>
-    <div class="paybox">
-      <div class="label">Megan's own numbers &middot; Travel nursing</div>
-      <div class="big">~$3,200 gross / week</div>
-      <div class="note">One Ohio travel contract she considered: approximately <strong>$3,200 gross</strong> for three 12-hour shifts, including roughly <strong>$1,646 in meals and lodging stipends</strong>. In her words: "Before deciding whether it was a good deal, I wanted to know what it would cost me to work there and what I could actually save by the end of 13 weeks. That last number mattered most to me because I wanted travel nursing to help fund whatever came next."</div>
+    <div class="q-block">
+      <div class="q-num">Question 1</div>
+      <h2>Where are you putting most of your time these days? Are you still working ED shifts, and what businesses are you running?</h2>
+      <p>Right now, I still pick up some shifts but most of my energy outside of clinical work goes into building Shield &amp; Shepherd Concierge Nursing in Northeast Ohio. The idea is to make it easier for families to get a nurse involved when they need help at home, after surgery, or at an appointment. I also run NurseMeggyD, where I talk candidly about nursing careers, travel contracts, money, and what it looks like to build a life outside your shift schedule.</p>
     </div>
 
-    <h2>Has your business replaced nursing income or allowed you to cut back on shifts?</h2>
-    <p>Having enough consistent business income to choose when I work bedside is the goal. The milestone I care about is pretty ordinary. I'd like to look at an open shift, check what's happening with my family that day, and have the freedom to turn it down. That's how I think about success when I'm making decisions about the business.</p>
+    <div class="q-block">
+      <div class="q-num">Question 2</div>
+      <h2>What did you keep seeing in the ED that made you think about starting something new?</h2>
+      <p>It was the questions families asked just as someone was ready to go home. You could go over the discharge paperwork, and a daughter would still have a very practical concern. "I work tomorrow. Who's going to be there with my mom?" That's the kind of question that stayed with me. In the ED, I could see what a family was going to need once they got home, and my time with them ended right at that point. I wanted to build a way for a nurse to be there for that next part, too.</p>
+    </div>
 
-    <h2>What first steps would you recommend to a nurse with a business idea?</h2>
-    <p>Start with the question people already come to you with. Maybe you're the nurse everyone calls before a parent's appointment, or the one your coworkers ask to look over a travel contract. Write down who asks, what they need, and what you could realistically do for them. Then talk to three people who've had that problem. Ask what they did the last time it happened, what it cost them, and what they wish had been available. Their answers will teach you more about your idea than spending that first weekend picking a business name.</p>
+    <div class="q-block">
+      <div class="q-num">Question 3</div>
+      <h2>When did you go from thinking about starting a business to actually doing it?</h2>
+      <p>Putting the name Shield &amp; Shepherd Concierge Nursing on the LLC paperwork made it real for me. Until then, I could say, "Someday I'd love to do this," and go pick up another shift. Once I had to put into words exactly what a family could call me for, I started making decisions. Post-op support, a nurse at an appointment, someone to help a family understand the plan. Those were needs I understood, and they gave me somewhere to begin.</p>
+    </div>
 
-    <h2>What's your favorite work shoe, scrub, or pen brand? What's a recent purchase that made life better?</h2>
-    <p>My go-to is Nike because they are so comfy! A recent purchase I'd buy again is a <a class="aff" href="https://lddy.no/1qnad" target="_blank" rel="sponsored nofollow noopener">Joovv red light device</a>. I use it, after long shifts and it's made relaxing so much easier</p>
-    <p class="disclosure">Disclosure: the Joovv link in Megan's answer is my own affiliate link, not hers. If you buy through it, I earn a small commission, which helps cover the cost of running NursePay. Megan said I could include it.</p>
+    <div class="q-block">
+      <div class="q-num">Question 4</div>
+      <h2>What was the first thing you had to figure out yourself? How did you do it, and what did it cost?</h2>
+      <p>Pricing was one of the earliest things I had to work through. As a travel nurse, I knew how to look at an offer and decide whether I'd accept it. Setting the rate myself was a whole different experience. I had to think through a visit from the first phone call to the last note. An hour in someone's home also takes drive time, preparation, documentation, and follow-up. Working through an example visit helped me see what the rate needed to cover. For startup costs, I'd keep the dollar amount private, but business registration, insurance, and the time spent setting everything up are the pieces I'd tell another nurse to plan for.</p>
+    </div>
 
-    <h2>Where can people find you, and what would you like readers to know?</h2>
-    <p>You can find me on Instagram at @the.meganbateman. If you're a nurse looking at a travel contract or wondering what else you can do with your experience, those are conversations I love having. For families in Northeast Ohio, I'm building Shield &amp; Shepherd Concierge Nursing around the moments when it would help to have a nurse beside you, whether you're coming home after surgery or walking into an appointment with a page full of questions. Both sides of my work come from the same place. I want families to know what kind of help they can ask for, and nurses to recognize how much they already know how to offer.</p>
+    <div class="q-block">
+      <div class="q-num">Question 5</div>
+      <h2>What surprised you most about building a concierge nursing company?</h2>
+      <p>How much explaining I'd have to do around the word concierge. To me, the clearest example is an adult daughter who wants a nurse to go to her dad's appointment because she lives two hours away. She wants him to get his questions answered and, with his permission, to understand the plan herself. Describe it that way and people immediately understand where a nurse fits. That changed how I talk about the company.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Question 6</div>
+      <h2>What does a real week look like, and how do you keep up?</h2>
+      <p>Clinical work gets the first spot on my calendar. Around that, a week can include working out the details of a visit, returning calls, writing a script for a brand partnership, and filming for NurseMeggyD. I try to group the things that take the same kind of attention. If I've set aside time to film, that's a good time to record a few pieces. After a long clinical day, sometimes the only business task that gets done is returning one important call. I've learned to count that as a productive day, too.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Question 7</div>
+      <h2>Was there a moment you almost talked yourself out of it? What kept you going?</h2>
+      <p>The temptation for me was always, "I could just pick up another shift." As a nurse, you know what those 12 hours will pay. You can put 12 hours into a business and still have no idea when that work will turn into income. That's where I felt the doubt. My faith helped me sit with that uncertainty, and I kept coming back to what I wanted for my family. I wanted more say over my time. If I filled every open day on my calendar with another shift, I wasn't giving that goal much of a chance.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Question 8</div>
+      <h2>Do the reported Ohio and Florida staff rates match what you saw? How did travel nursing compare?</h2>
+      <p>I'd describe those staff ranges as higher compared with what I saw.</p>
+      <div class="numbox">
+        <div class="numbox-label">Megan's own numbers &middot; One Ohio contract she considered</div>
+        <div class="numbox-figures">
+          <div class="fig">
+            <div class="fig-num">$3,200</div>
+            <div class="fig-cap">about, gross, for three 12-hour shifts</div>
+          </div>
+          <div class="fig">
+            <div class="fig-num">$1,646</div>
+            <div class="fig-cap">roughly, in meals and lodging stipends</div>
+          </div>
+        </div>
+      </div>
+      <p>One Ohio contract I considered was about <strong>$3,200 gross</strong> for three 12-hour shifts, including roughly <strong>$1,646 in meals and lodging stipends</strong>. Before deciding whether it was a good deal, I wanted to know what it would cost me to work there and what I could actually save by the end of 13 weeks. That last number mattered most to me because I wanted travel nursing to help fund whatever came next.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Question 9</div>
+      <h2>Has your business replaced nursing income or allowed you to cut back on shifts?</h2>
+      <p>Having enough consistent business income to choose when I work bedside is the goal. The milestone I care about is pretty ordinary. I'd like to look at an open shift, check what's happening with my family that day, and have the freedom to turn it down. That's how I think about success when I'm making decisions about the business.</p>
+    </div>
+
+    <div class="pullquote" style="margin:2rem 0;">
+      <div class="pq-label">In her words</div>
+      <p class="pq-text">"Their answers will teach you more about your idea than spending that first weekend picking a business name."</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Question 10</div>
+      <h2>What first steps would you recommend to a nurse with a business idea?</h2>
+      <p>Start with the question people already come to you with. Maybe you're the nurse everyone calls before a parent's appointment, or the one your coworkers ask to look over a travel contract. Write down who asks, what they need, and what you could realistically do for them. Then talk to three people who've had that problem. Ask what they did the last time it happened, what it cost them, and what they wish had been available. Their answers will teach you more about your idea than spending that first weekend picking a business name.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Question 11</div>
+      <h2>What's your favorite work shoe, scrub, or pen brand? What's a recent purchase that made life better?</h2>
+      <p>My go-to is Nike because they are so comfy! A recent purchase I'd buy again is a <a class="aff" href="https://lddy.no/1qnad" target="_blank" rel="sponsored nofollow noopener">Joovv red light device</a>. I use it, after long shifts and it's made relaxing so much easier</p>
+      <p class="disclosure">Disclosure: the Joovv link in Megan's answer is my own affiliate link, not hers. If you buy through it, I earn a small commission, which helps cover the cost of running NursePay. Megan said I could include it.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Question 12</div>
+      <h2>Where can people find you, and what would you like readers to know?</h2>
+      <p>You can find me on Instagram at @the.meganbateman. If you're a nurse looking at a travel contract or wondering what else you can do with your experience, those are conversations I love having. For families in Northeast Ohio, I'm building Shield &amp; Shepherd Concierge Nursing around the moments when it would help to have a nurse beside you, whether you're coming home after surgery or walking into an appointment with a page full of questions. Both sides of my work come from the same place. I want families to know what kind of help they can ask for, and nurses to recognize how much they already know how to offer.</p>
+    </div>
 
   </div>
 
