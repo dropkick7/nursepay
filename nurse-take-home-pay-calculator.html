@@ -80,6 +80,10 @@
     .input-group .prefix-wrap input { padding-left: 22px; }
     .input-group .prefix-wrap.no-prefix::before { display: none; }
     .input-group .prefix-wrap.no-prefix input { padding-left: 12px; }
+    .city-unlisted-row { margin-top: 0.4rem; display: none; }
+    .city-unlisted-row.visible { display: flex; align-items: center; gap: 0.4rem; }
+    .city-unlisted-row label { font-size: 12px; color: var(--text-muted); cursor: pointer; user-select: none; }
+    .city-unlisted-row input[type="checkbox"] { width: 14px; height: 14px; cursor: pointer; accent-color: var(--blue); flex-shrink: 0; }
     .own-rent-row { margin-top: 0.25rem; }
     .own-rent-toggle { font-size: 12px; color: var(--blue); cursor: pointer; background: none; border: none; font-family: inherit; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
     .own-rent-field { display: none; margin-top: 0.6rem; }
@@ -334,6 +338,10 @@
         <select id="city-select" disabled>
           <option value="">Select state first</option>
         </select>
+        <div class="city-unlisted-row" id="city-unlisted-row">
+          <input type="checkbox" id="city-unlisted-cb">
+          <label for="city-unlisted-cb">My city isn't listed</label>
+        </div>
       </div>
       <div class="input-group">
         <label for="hours-week">Hours per week</label>
@@ -1036,15 +1044,20 @@ let rentMode = null;
 
 stateSelect.addEventListener('change', function() {
   const state = this.value;
+  const unlistedRow = document.getElementById('city-unlisted-row');
+  const cb = document.getElementById('city-unlisted-cb');
+  cb.checked = false;
   citySelect.innerHTML = '';
   if (!state) {
     citySelect.disabled = true;
     citySelect.innerHTML = '<option value="">Select state first</option>';
+    unlistedRow.classList.remove('visible');
   } else {
     const cities = (CITIES_BY_STATE[state] || []).slice().sort();
     if (cities.length === 0) {
       citySelect.disabled = true;
       citySelect.innerHTML = '<option value="">No cities in data yet</option>';
+      unlistedRow.classList.remove('visible');
     } else {
       citySelect.disabled = false;
       const opt0 = document.createElement('option');
@@ -1055,11 +1068,21 @@ stateSelect.addEventListener('change', function() {
         opt.value = c; opt.textContent = c;
         citySelect.appendChild(opt);
       });
-      // "My city is not listed" always last
-      const optUnlisted = document.createElement('option');
-      optUnlisted.value = '__unlisted__'; optUnlisted.textContent = 'My city is not listed';
-      citySelect.appendChild(optUnlisted);
+      unlistedRow.classList.add('visible');
     }
+  }
+  if (rentMode === 'data') updateDataRentDisplay();
+  maybeCalculate();
+});
+
+document.getElementById('city-unlisted-cb').addEventListener('change', function() {
+  const cb = this;
+  const state = stateSelect.value;
+  if (cb.checked) {
+    citySelect.disabled = true;
+    citySelect.value = '';
+  } else {
+    citySelect.disabled = !state || (CITIES_BY_STATE[state] || []).length === 0;
   }
   if (rentMode === 'data') updateDataRentDisplay();
   maybeCalculate();
@@ -1113,7 +1136,8 @@ function useDataRent() {
 
 function updateDataRentDisplay() {
   const state = stateSelect.value;
-  const city = citySelect.value;
+  const unlistedCb2 = document.getElementById('city-unlisted-cb');
+  const city = (unlistedCb2 && unlistedCb2.checked) ? '__unlisted__' : citySelect.value;
   const dataDisplay = document.getElementById('data-rent-display');
   const valEl = document.getElementById('data-rent-value');
   const srcEl = document.getElementById('data-rent-source');
@@ -1168,8 +1192,9 @@ function maybeCalculate() {
     return;
   }
   const hoursPerWeek = parseFloat(hoursWeekInput.value) || 36;
-  const city = citySelect.value || '';
-  const isUnlisted = (city === '__unlisted__');
+  const unlistedCb = document.getElementById('city-unlisted-cb');
+  const isUnlisted = unlistedCb && unlistedCb.checked;
+  const city = isUnlisted ? '__unlisted__' : (citySelect.value || '');
   const rentKey = (!isUnlisted && city) ? city + '|' + state : '';
   const rentEntry = rentKey ? (RENT_DATA[rentKey] || null) : null;
 
