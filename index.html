@@ -165,17 +165,39 @@
     .tool-card h3 { font-size: 14px; font-weight: 600; color: var(--teal); margin-bottom: 0.3rem; }
     .tool-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
 
-    /* ─── FROM REAL NURSES STRIP ─── */
+    /* ─── FROM REAL NURSES STRIP / CAROUSEL ─── */
     .stories-strip { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 3.5rem 2rem; }
-    .stories-strip-inner { max-width: 960px; margin: 0 auto; }
-    .stories-strip h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 1.25rem; }
-    .story-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
-    .story-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; }
-    .story-eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 0.5rem; }
-    .story-quote { font-size: 14px; color: var(--text-mid); line-height: 1.6; font-style: italic; margin-bottom: 0.75rem; }
-    .story-byline { font-size: 12px; color: var(--text-muted); }
-    .stories-footer { margin-top: 1.25rem; }
-    .stories-footer a { font-size: 14px; font-weight: 600; color: var(--teal); }
+    .stories-strip-inner { max-width: 1000px; margin: 0 auto; }
+    .stories-strip-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.5rem; gap: 1rem; }
+    .stories-strip h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.2px; margin: 0; }
+    .carousel-nav { display: flex; gap: 0.5rem; flex-shrink: 0; }
+    .carousel-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color 0.15s, box-shadow 0.15s; }
+    .carousel-btn:hover:not(:disabled) { border-color: var(--teal); box-shadow: 0 2px 8px rgba(52,97,255,0.12); }
+    .carousel-btn:disabled { opacity: 0.35; cursor: default; }
+    .carousel-btn svg { pointer-events: none; }
+    .carousel-viewport { overflow: hidden; border-radius: 12px; }
+    .carousel-track { display: flex; gap: 1rem; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); will-change: transform; }
+    .story-card { flex: 0 0 calc(33.333% - 0.667rem); background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; display: block; transition: box-shadow 0.15s, border-color 0.15s; }
+    .story-card:hover { box-shadow: 0 4px 18px rgba(52,97,255,0.10); border-color: #c5cff8; }
+    .story-card-img { height: 160px; overflow: hidden; background: linear-gradient(135deg,#EEF2FF,#dfe7ff); position: relative; }
+    .story-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .story-card-body { padding: 1.1rem 1.25rem 1.25rem; }
+    .story-eyebrow { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 0.5rem; }
+    .story-quote { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; font-style: italic; margin-bottom: 0.75rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .story-byline { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .stories-footer { margin-top: 1.25rem; text-align: right; }
+    .stories-footer a { font-size: 13.5px; font-weight: 600; color: var(--teal); }
+    .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 1rem; }
+    .carousel-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); border: none; padding: 0; cursor: pointer; transition: background 0.2s; }
+    .carousel-dot.on { background: var(--teal); }
+    @media (max-width: 700px) {
+      .story-card { flex: 0 0 calc(85% - 0.5rem); }
+      .carousel-nav { display: none; }
+      .stories-strip { padding: 2.5rem 1.25rem; }
+    }
+    @media (min-width: 701px) and (max-width: 900px) {
+      .story-card { flex: 0 0 calc(50% - 0.5rem); }
+    }
 
     /* ─── FOUNDER ─── */
     .founder-section { max-width: 680px; margin: 0 auto; padding: 3.5rem 2rem; text-align: center; }
@@ -555,25 +577,127 @@
 ════════════════════════════════════════════════ -->
 <section class="stories-strip">
   <div class="stories-strip-inner">
-    <div class="section-label">From Real Nurses</div>
-    <h2>Stories from nurses who've been there</h2>
-    <div class="story-cards">
-      <a href="story-mckenzie-postpartum-per-diem.html" class="story-card" style="text-decoration:none;color:inherit;display:block;">
-        <p class="story-eyebrow">Specialty Interview</p>
-        <p class="story-quote">"Lactation takes the most time, easily 30 to 40 minutes with one person, and it's not shown on the assignment board."</p>
-        <p class="story-byline">McKenzie, postpartum per diem nurse</p>
-      </a>
-      <a href="story-elizabeth-fertility.html" class="story-card" style="text-decoration:none;color:inherit;display:block;">
-        <p class="story-eyebrow">Specialty Interview</p>
-        <p class="story-quote">"I have a lot of patients at once, many, many more than a hospital assignment."</p>
-        <p class="story-byline">Elizabeth, fertility clinic nurse</p>
-      </a>
+    <div class="stories-strip-header">
+      <div>
+        <div class="section-label">From Real Nurses</div>
+        <h2>Stories from nurses who've been there</h2>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" id="car-prev" aria-label="Previous stories" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="carousel-btn" id="car-next" aria-label="Next stories">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
     </div>
+    <div class="carousel-viewport" id="car-viewport">
+      <div class="carousel-track" id="car-track">
+
+        <a href="story-megan-concierge-nursing.html" class="story-card">
+          <div class="story-card-img"><img src="images/stories/megan-bateman.jpg" alt="Megan Bateman, concierge nurse founder" loading="lazy" style="object-position:50% 20%;"></div>
+          <div class="story-card-body">
+            <p class="story-eyebrow">Side Hustle</p>
+            <p class="story-quote">"If I filled every open day on my calendar with another shift, I wasn't giving that goal much of a chance."</p>
+            <p class="story-byline">Megan, concierge nurse founder</p>
+          </div>
+        </a>
+
+        <a href="story-angela-nurse-restaurant.html" class="story-card">
+          <div class="story-card-img"><img src="images/stories/angela-svonavec.jpg" alt="Angela Svonavec, nurse turned restaurant owner" loading="lazy" style="object-position:50% 20%;"></div>
+          <div class="story-card-body">
+            <p class="story-eyebrow">Career Change</p>
+            <p class="story-quote">"I think the hallmark of successful business owners comes down to how well, and how quickly you can solve problems."</p>
+            <p class="story-byline">Angela, nurse turned restaurant owner</p>
+          </div>
+        </a>
+
+        <a href="story-mckenzie-postpartum-per-diem.html" class="story-card">
+          <div class="story-card-img"><img src="images/stories/postpartum.jpg" alt="A newborn sleeping in a hospital bassinet" loading="lazy" style="object-position:25% 55%;"></div>
+          <div class="story-card-body">
+            <p class="story-eyebrow">Specialty Interview</p>
+            <p class="story-quote">"Lactation takes the most time, easily 30 to 40 minutes with one person, and it's not shown on the assignment board."</p>
+            <p class="story-byline">McKenzie, postpartum per diem nurse</p>
+          </div>
+        </a>
+
+        <a href="story-elizabeth-fertility.html" class="story-card">
+          <div class="story-card-img"><img src="images/stories/fertility.jpg" alt="White tulips next to a pregnancy test on a pink background" loading="lazy"></div>
+          <div class="story-card-body">
+            <p class="story-eyebrow">Specialty Interview</p>
+            <p class="story-quote">"I have a lot of patients at once, many, many more than a hospital assignment."</p>
+            <p class="story-byline">Elizabeth, fertility clinic nurse</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+    <div class="carousel-dots" id="car-dots"></div>
     <div class="stories-footer">
       <a href="stories.html">Read all stories from real nurses →</a>
     </div>
   </div>
 </section>
+
+<script>
+(function(){
+  var track = document.getElementById('car-track');
+  var prev  = document.getElementById('car-prev');
+  var next  = document.getElementById('car-next');
+  var dots  = document.getElementById('car-dots');
+  if (!track || !prev || !next) return;
+
+  var cards  = track.querySelectorAll('.story-card');
+  var total  = cards.length;
+  var pos    = 0;
+
+  function visibleCount() {
+    var w = track.parentElement.offsetWidth;
+    return w <= 700 ? 1 : w <= 900 ? 2 : 3;
+  }
+
+  function maxPos() { return Math.max(0, total - visibleCount()); }
+
+  // Build dots
+  for (var i = 0; i < total; i++) {
+    var d = document.createElement('button');
+    d.className = 'carousel-dot' + (i === 0 ? ' on' : '');
+    d.setAttribute('aria-label', 'Go to story ' + (i + 1));
+    (function(idx){ d.addEventListener('click', function(){ go(idx); }); })(i);
+    dots.appendChild(d);
+  }
+
+  function updateDots() {
+    var ds = dots.querySelectorAll('.carousel-dot');
+    ds.forEach(function(d, i){ d.classList.toggle('on', i === pos); });
+  }
+
+  function go(n) {
+    pos = Math.max(0, Math.min(n, maxPos()));
+    var cardW = cards[0].offsetWidth;
+    var gap = parseFloat(getComputedStyle(track).gap) || 16;
+    track.style.transform = 'translateX(-' + pos * (cardW + gap) + 'px)';
+    prev.disabled = pos === 0;
+    next.disabled = pos >= maxPos();
+    updateDots();
+  }
+
+  prev.addEventListener('click', function(){ go(pos - 1); });
+  next.addEventListener('click', function(){ go(pos + 1); });
+
+  // Touch/swipe
+  var startX = 0;
+  track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(dx < 0 ? pos + 1 : pos - 1);
+  }, {passive:true});
+
+  window.addEventListener('resize', function(){ go(Math.min(pos, maxPos())); });
+
+  go(0);
+})();
+</script>
 
 
 <!-- ═══════════════════════════════════════════════
