@@ -136,6 +136,40 @@
     /* Story photos */
     .story-img { width: 100%; border-radius: 12px; display: block; }
     .story-img-pair img { width: 100%; border-radius: 10px; display: block; }
+
+    /* Visual: four-icon bridge row */
+    .omnia-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 2rem 0; }
+    .omnia-pillar { background: var(--blue-light); border-radius: 10px; padding: 1rem 0.75rem 0.9rem; text-align: center; }
+    .omnia-pillar .pillar-icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .omnia-pillar .pillar-label { font-size: 12px; font-weight: 700; color: var(--blue-dark); letter-spacing: 0.03em; line-height: 1.3; }
+    @media (max-width: 480px) { .omnia-pillars { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Visual: timeline */
+    .timeline { margin: 2rem 0; border-left: 2px solid var(--blue); padding-left: 1.25rem; }
+    .timeline-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1rem; }
+    .tl-item { position: relative; margin-bottom: 1.1rem; }
+    .tl-item::before { content: ''; position: absolute; left: -1.5rem; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue-light); border: 2px solid var(--blue); }
+    .tl-item.tl-win::before { background: var(--blue); }
+    .tl-date { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.15rem; }
+    .tl-text { font-size: 14px; color: var(--text-mid); line-height: 1.5; }
+    .tl-item.tl-win .tl-text { color: var(--text); font-weight: 600; }
+
+    /* Visual: checklist */
+    .checklist-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.4rem; margin: 2rem 0; }
+    .checklist-box .cl-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.9rem; }
+    .checklist-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .checklist-box li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 14px; color: var(--text-mid); line-height: 1.5; }
+    .checklist-box li::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    /* Visual: revenue vs profit card */
+    .rev-profit { background: var(--blue-light); border-radius: 12px; padding: 1.25rem 1.4rem; margin: 2rem 0; }
+    .rev-profit .rp-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue-dark); margin-bottom: 0.9rem; }
+    .rp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .rp-card { background: #fff; border-radius: 8px; padding: 0.9rem 1rem; }
+    .rp-card .rp-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mid); margin-bottom: 0.4rem; }
+    .rp-card .rp-def { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+    .rp-note { font-size: 13px; color: var(--text-mid); margin-top: 0.85rem; line-height: 1.5; }
+    @media (max-width: 440px) { .rp-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -246,6 +280,25 @@
     </div>
   </section>
 
+  <div class="omnia-pillars" aria-label="What OMNIA Wellness Center bridges">
+    <div class="omnia-pillar">
+      <div class="pillar-icon">💆</div>
+      <div class="pillar-label">Aesthetics</div>
+    </div>
+    <div class="omnia-pillar">
+      <div class="pillar-icon">🌿</div>
+      <div class="pillar-label">Wellness</div>
+    </div>
+    <div class="omnia-pillar">
+      <div class="pillar-icon">🩺</div>
+      <div class="pillar-label">Preventive Health</div>
+    </div>
+    <div class="omnia-pillar">
+      <div class="pillar-icon">✨</div>
+      <div class="pillar-label">Confidence</div>
+    </div>
+  </div>
+
   <p style="font-size:1.02rem;color:var(--text-mid);margin-bottom:2rem;">A nurse and her business partner open a wellness center in Encino, California, while both continue their education. I loved Yazmin's answers, and I think you will too.</p>
 
   <div class="pullquote">
@@ -311,6 +364,30 @@
       <p><strong>Yaroslava and I leaned on each other, divided responsibilities, and focused on finding solutions rather than allowing the setback to discourage us.</strong> Looking back, it strengthened our partnership and made our grand opening on August 15, 2026, even more special.</p>
     </div>
 
+    <div class="timeline">
+      <div class="timeline-label">The road to opening day</div>
+      <div class="tl-item">
+        <div class="tl-date">Week 1 after first opening</div>
+        <div class="tl-text">Air conditioning system breaks down — in the middle of summer in Encino.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Four repair attempts</div>
+        <div class="tl-text">Technicians try to fix it. None of the repairs hold.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Several weeks without AC</div>
+        <div class="tl-text">The discovery: the entire system needs to be replaced — a major unexpected expense.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Grand opening postponed</div>
+        <div class="tl-text">Yaroslava and Yazmin lean on each other, divide responsibilities, and focus on solutions.</div>
+      </div>
+      <div class="tl-item tl-win">
+        <div class="tl-date">August 15, 2026</div>
+        <div class="tl-text">Grand opening. OMNIA Wellness Center opens its doors.</div>
+      </div>
+    </div>
+
     <div class="q-block">
       <div class="q-num">Question 5</div>
       <h2>What does a real week at OMNIA look like, from the glamorous parts to the behind the scenes work?</h2>
@@ -335,6 +412,19 @@
       <p>Nursing offers opportunities far beyond traditional career paths. <strong>Your nursing license, education, experience, and leadership skills can become the foundation for something extraordinary.</strong></p>
     </div>
 
+    <div class="checklist-box">
+      <div class="cl-label">Before you open: what Yazmin says nurses need to know</div>
+      <ul>
+        <li>Aesthetics and wellness are healthcare specialties, not beauty trends — treat them that way.</li>
+        <li>Get proper clinical training in anatomy, pharmacology, and complication management.</li>
+        <li>Understand your state-specific scope of practice, prescribing requirements, and supervision rules.</li>
+        <li>Know your regulatory obligations before you treat your first patient.</li>
+        <li>Invest in education before investing in equipment.</li>
+        <li>Build your clinical foundation first; understand the business side of healthcare second.</li>
+        <li>Never compromise your professional integrity for financial gain.</li>
+      </ul>
+    </div>
+
     <div class="q-block">
       <div class="q-num">Question 7 (totally optional)</div>
       <h2>Nursing is often seen as a calling, so talking about pay can feel wrong, and most of us were never taught anything about business. At NursePay we want to normalize talking openly about compensation and designing the lives we want. Did you build OMNIA to eventually replace your nursing income, or to add to it? What financial advice would you give nurses? You decide what appears, and I will label it as your own experience.</h2>
@@ -343,6 +433,21 @@
       <p>My advice to nurses is to diversify their opportunities, understand their financial position, educate themselves about business ownership, and take calculated risks. Learn the difference between revenue and profit, understand your operating expenses, and recognize the importance of reinvesting in your business.</p>
       <p><strong>Success does not have to come at the expense of your passion for nursing.</strong> You can be compassionate, serve others, and still be financially ambitious. Those things are not mutually exclusive.</p>
       <p style="font-size:13px;color:var(--text-muted);">Yazmin's own experience.</p>
+    </div>
+
+    <div class="rev-profit">
+      <div class="rp-label">From Yazmin: learn the difference</div>
+      <div class="rp-row">
+        <div class="rp-card">
+          <div class="rp-title">Revenue</div>
+          <div class="rp-def">The total money coming into the business — what your patients or clients pay you.</div>
+        </div>
+        <div class="rp-card">
+          <div class="rp-title">Profit</div>
+          <div class="rp-def">What is left after paying every operating expense — rent, supplies, software, staff.</div>
+        </div>
+      </div>
+      <p class="rp-note">Yazmin's advice: understand your operating expenses and recognize the importance of reinvesting in your business. As nurses we are rarely taught financial literacy — that is something to fix.</p>
     </div>
 
     <div class="q-block">
