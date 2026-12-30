@@ -377,83 +377,149 @@
       <h2>Where are you now and what has been one of your favorite places to visit?</h2>
       <p>At the time of this interview, we are currently sailing back down Baja towards mainland Mexico. We left San Diego December 4th, a little later start this year. It's hard to say what place has been a favorite, so many places have their own magic. We definitely love Mexico, especially south of Puerto Vallarta, but also love Baja. We seek out places with water sport activities, whether it be surf, Spearfish, free diving, wing foiling, swimming etc. Sailing to the Galapagos was definitely a highlight. French Polynesia was amazing too and very friendly.</p>
 
-      <!-- Soft sailing route map -->
+      <!-- Sailing route map -->
       <div style="margin:1.25rem 0 0.25rem;">
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:0.6rem;">Places she's sailed</div>
-        <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map showing Josie's sailing route: San Francisco → Baja → Puerto Vallarta → Galápagos → French Polynesia → New Zealand" style="width:100%;max-width:700px;display:block;border-radius:12px;border:1px solid var(--border);">
-          <!-- Ocean background -->
-          <rect width="700" height="380" fill="#EEF2FF" rx="11"/>
+        <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map showing Josie's sailing route: San Francisco → Baja → Puerto Vallarta → Galápagos → French Polynesia → New Zealand" style="width:100%;max-width:700px;display:block;border-radius:14px;border:1px solid #c7d9f5;">
+          <defs>
+            <!-- Ocean gradient: horizon blue at top, deeper teal-blue toward bottom -->
+            <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#b8d4f0"/>
+              <stop offset="55%" stop-color="#7ab8e8"/>
+              <stop offset="100%" stop-color="#4e9fd6"/>
+            </linearGradient>
+            <!-- Land gradient: warm sandy-green -->
+            <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d4e8c2"/>
+              <stop offset="100%" stop-color="#b8d4a0"/>
+            </linearGradient>
+            <!-- Sun glow -->
+            <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe066" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ffb830" stop-opacity="0"/>
+            </radialGradient>
+            <!-- Dot pulse -->
+            <radialGradient id="dotglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#3461FF" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#3461FF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
 
-          <!-- Soft land masses (simplified, impressionistic) -->
+          <!-- Ocean -->
+          <rect width="700" height="400" fill="url(#ocean)" rx="13"/>
+
+          <!-- Subtle wave lines across the ocean -->
+          <g opacity="0.18" stroke="#fff" stroke-width="1" fill="none">
+            <path d="M 160 120 Q 200 115 240 120 Q 280 125 320 120"/>
+            <path d="M 260 170 Q 310 164 360 170 Q 410 176 460 170"/>
+            <path d="M 350 230 Q 400 224 450 230 Q 500 236 550 230"/>
+            <path d="M 200 290 Q 255 284 310 290 Q 365 296 420 290"/>
+            <path d="M 440 310 Q 490 304 540 310 Q 590 316 640 310"/>
+            <path d="M 100 340 Q 150 334 200 340 Q 250 346 300 340"/>
+            <path d="M 480 360 Q 530 354 580 360 Q 630 366 680 360"/>
+            <path d="M 50 200 Q 85 194 120 200"/>
+          </g>
+
+          <!-- Sun / horizon glow top-right -->
+          <ellipse cx="640" cy="38" rx="55" ry="55" fill="url(#sun)" opacity="0.7"/>
+          <circle cx="640" cy="38" r="18" fill="#ffe566" opacity="0.9"/>
+          <!-- Sun rays -->
+          <g stroke="#ffe566" stroke-width="1.5" opacity="0.5">
+            <line x1="640" y1="10" x2="640" y2="2"/>
+            <line x1="662" y1="16" x2="668" y2="10"/>
+            <line x1="668" y1="38" x2="676" y2="38"/>
+            <line x1="662" y1="60" x2="668" y2="66"/>
+            <line x1="618" y1="16" x2="612" y2="10"/>
+            <line x1="612" y1="38" x2="604" y2="38"/>
+          </g>
+
+          <!-- Land masses -->
           <!-- North America west coast -->
-          <path d="M 60 10 L 80 30 L 90 55 L 95 80 L 100 110 L 105 135 L 108 160 L 112 185 L 110 210 L 105 235 L 95 255 L 80 270 L 65 280 L 50 300 L 35 330 L 20 360 L 10 380 L 0 380 L 0 0 Z" fill="#dce8d4" opacity="0.7"/>
-          <!-- Baja California peninsula -->
-          <path d="M 95 160 L 102 170 L 108 185 L 112 200 L 113 220 L 108 240 L 100 255 L 92 265 L 88 258 L 90 240 L 94 220 L 96 200 L 94 185 L 90 170 Z" fill="#c8dfc0" opacity="0.8"/>
-          <!-- Central America / Mexico coast -->
-          <path d="M 100 240 L 115 250 L 128 260 L 138 272 L 145 285 L 148 300 L 140 315 L 125 325 L 110 330 L 95 338 L 85 345 L 75 355 L 65 370 L 55 380 L 30 380 L 20 360 L 35 330 L 50 300 L 65 280 L 80 270 L 95 255 Z" fill="#c8dfc0" opacity="0.7"/>
-          <!-- South America (partial) -->
-          <path d="M 148 310 L 160 320 L 175 335 L 182 355 L 180 375 L 165 380 L 148 380 L 140 370 L 138 355 L 140 338 L 145 320 Z" fill="#c8dfc0" opacity="0.6"/>
-          <!-- Australia (soft blob) -->
-          <path d="M 548 215 L 570 210 L 592 212 L 610 220 L 622 235 L 628 252 L 625 270 L 615 285 L 598 295 L 578 300 L 558 298 L 540 288 L 528 272 L 524 254 L 528 236 Z" fill="#c8dfc0" opacity="0.65"/>
-          <!-- New Zealand (two blobs) -->
-          <path d="M 618 300 L 626 294 L 635 298 L 640 310 L 638 322 L 630 330 L 620 328 L 614 318 Z" fill="#c8dfc0" opacity="0.75"/>
-          <path d="M 625 335 L 633 330 L 642 335 L 648 348 L 646 362 L 636 370 L 625 368 L 618 358 L 616 345 Z" fill="#c8dfc0" opacity="0.75"/>
-          <!-- Hawaii (small dot) -->
-          <ellipse cx="310" cy="148" rx="8" ry="5" fill="#c8dfc0" opacity="0.5"/>
+          <path d="M 60 0 L 82 28 L 90 55 L 96 82 L 100 112 L 104 138 L 107 162 L 110 188 L 108 212 L 103 236 L 92 256 L 78 268 L 62 280 L 46 302 L 30 332 L 16 362 L 8 400 L 0 400 L 0 0 Z" fill="url(#land)" opacity="0.85"/>
+          <!-- Baja California -->
+          <path d="M 94 162 L 101 172 L 107 188 L 111 204 L 112 222 L 107 242 L 99 256 L 90 265 L 86 258 L 89 240 L 93 220 L 95 202 L 93 186 L 89 172 Z" fill="#c2d8a8" opacity="0.9"/>
+          <!-- Mexico / Central America coast -->
+          <path d="M 98 242 L 114 252 L 128 262 L 140 275 L 146 290 L 148 308 L 138 322 L 122 332 L 104 338 L 86 346 L 70 358 L 56 374 L 42 400 L 20 400 L 8 376 L 16 362 L 30 332 L 46 302 L 62 280 L 78 268 L 92 256 Z" fill="#c2d8a8" opacity="0.8"/>
+          <!-- South America tip -->
+          <path d="M 148 318 L 162 328 L 178 344 L 184 364 L 180 384 L 162 400 L 144 400 L 136 384 L 136 362 L 140 342 L 146 328 Z" fill="#c2d8a8" opacity="0.7"/>
+          <!-- Australia -->
+          <path d="M 546 218 L 568 212 L 591 214 L 610 222 L 622 238 L 628 256 L 624 274 L 613 288 L 596 298 L 575 302 L 554 298 L 537 286 L 526 270 L 522 252 L 526 234 Z" fill="url(#land)" opacity="0.8"/>
+          <!-- NZ North Island -->
+          <path d="M 617 302 L 626 296 L 636 300 L 642 312 L 640 325 L 631 332 L 620 330 L 613 320 Z" fill="#c2d8a8" opacity="0.85"/>
+          <!-- NZ South Island -->
+          <path d="M 622 338 L 632 332 L 642 338 L 649 352 L 647 366 L 636 374 L 624 372 L 616 361 L 614 347 Z" fill="#c2d8a8" opacity="0.85"/>
+          <!-- Hawaii -->
+          <ellipse cx="310" cy="152" rx="10" ry="6" fill="#c2d8a8" opacity="0.55"/>
 
-          <!-- Dashed sailing route -->
-          <!-- SF → Baja → PV → Galápagos → French Polynesia → NZ -->
-          <path d="M 88 95  C 90 130, 100 155, 104 190  C 108 225, 106 245, 104 262  C 128 268, 148 275, 162 285  C 190 310, 215 330, 240 340  C 300 355, 370 350, 420 335  C 470 318, 510 305, 540 300  C 568 296, 596 300, 622 310" fill="none" stroke="#3461FF" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.6"/>
+          <!-- Sailing route — two layers: white glow + blue dash -->
+          <path d="M 88 96 C 90 132, 100 158, 104 192 C 108 228, 106 247, 115 262 C 134 270, 152 278, 164 288 C 193 314, 218 334, 244 344 C 304 360, 374 354, 422 338 C 472 320, 512 307, 542 302 C 570 298, 598 302, 624 314" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="8 7" opacity="0.35"/>
+          <path d="M 88 96 C 90 132, 100 158, 104 192 C 108 228, 106 247, 115 262 C 134 270, 152 278, 164 288 C 193 314, 218 334, 244 344 C 304 360, 374 354, 422 338 C 472 320, 512 307, 542 302 C 570 298, 598 302, 624 314" fill="none" stroke="#2347E0" stroke-width="2" stroke-dasharray="8 7" opacity="0.75"/>
+
+          <!-- Sailboat on route — proper side-view: hull + mast + two sails -->
+          <g transform="translate(318, 342)">
+            <!-- Hull -->
+            <path d="M -14 8 Q 0 14 14 8 L 10 12 Q 0 17 -10 12 Z" fill="#2347E0" opacity="0.9"/>
+            <!-- Mast -->
+            <line x1="0" y1="8" x2="0" y2="-20" stroke="#1a3acc" stroke-width="1.8"/>
+            <!-- Main sail (big triangle, billowing right) -->
+            <path d="M 0 -18 L 0 7 Q 14 2 18 -8 Z" fill="#fff" opacity="0.88"/>
+            <!-- Jib (smaller front sail) -->
+            <path d="M 0 -12 L 0 5 L -10 -4 Z" fill="#dbe8ff" opacity="0.85"/>
+            <!-- Wind ripple line above boat -->
+            <path d="M -18 -26 Q -10 -30 -2 -26" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5"/>
+          </g>
+
+          <!-- Second smaller sailboat near Galápagos -->
+          <g transform="translate(222, 328)" opacity="0.55">
+            <path d="M -8 5 Q 0 9 8 5 L 6 8 Q 0 11 -6 8 Z" fill="#2347E0"/>
+            <line x1="0" y1="5" x2="0" y2="-12" stroke="#2347E0" stroke-width="1.4"/>
+            <path d="M 0 -11 L 0 4 Q 8 1 10 -5 Z" fill="#fff" opacity="0.8"/>
+            <path d="M 0 -7 L 0 3 L -6 -2 Z" fill="#dbe8ff" opacity="0.8"/>
+          </g>
 
           <!-- Location dots + labels -->
 
-          <!-- San Francisco Bay Area -->
-          <circle cx="88" cy="92" r="6" fill="#3461FF" opacity="0.9"/>
-          <circle cx="88" cy="92" r="10" fill="#3461FF" opacity="0.15"/>
-          <text x="98" y="88" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">San Francisco</text>
-          <text x="98" y="100" font-family="Inter, sans-serif" font-size="10" fill="#777">Bay Area · home base</text>
+          <!-- San Francisco -->
+          <circle cx="88" cy="93" r="14" fill="url(#dotglow)"/>
+          <circle cx="88" cy="93" r="6" fill="#fff" stroke="#2347E0" stroke-width="2.5"/>
+          <text x="100" y="89" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">San Francisco</text>
+          <text x="100" y="102" font-family="Inter, sans-serif" font-size="10.5" fill="#2a4a80">Bay Area · home base ✈</text>
 
           <!-- Baja -->
-          <circle cx="104" cy="205" r="5" fill="#3461FF" opacity="0.9"/>
-          <circle cx="104" cy="205" r="9" fill="#3461FF" opacity="0.12"/>
-          <text x="114" y="201" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">Baja</text>
-          <text x="114" y="213" font-family="Inter, sans-serif" font-size="10" fill="#777">winters in Mexico</text>
+          <circle cx="104" cy="208" r="12" fill="url(#dotglow)"/>
+          <circle cx="104" cy="208" r="5.5" fill="#fff" stroke="#2347E0" stroke-width="2.5"/>
+          <text x="116" y="204" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1a1a1a">Baja</text>
+          <text x="116" y="216" font-family="Inter, sans-serif" font-size="10" fill="#2a4a80">winters in Mexico</text>
 
           <!-- Puerto Vallarta -->
-          <circle cx="120" cy="262" r="5" fill="#3461FF" opacity="0.9"/>
-          <circle cx="120" cy="262" r="9" fill="#3461FF" opacity="0.12"/>
-          <text x="130" y="258" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">Puerto Vallarta</text>
-          <text x="130" y="270" font-family="Inter, sans-serif" font-size="10" fill="#777">direct flight to SFO</text>
+          <circle cx="118" cy="265" r="12" fill="url(#dotglow)"/>
+          <circle cx="118" cy="265" r="5.5" fill="#fff" stroke="#2347E0" stroke-width="2.5"/>
+          <text x="130" y="261" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1a1a1a">Puerto Vallarta</text>
+          <text x="130" y="273" font-family="Inter, sans-serif" font-size="10" fill="#2a4a80">direct flight to SFO ✈</text>
 
           <!-- Galápagos -->
-          <circle cx="193" cy="308" r="5" fill="#3461FF" opacity="0.9"/>
-          <circle cx="193" cy="308" r="9" fill="#3461FF" opacity="0.12"/>
-          <text x="203" y="304" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">Galápagos</text>
-          <text x="203" y="316" font-family="Inter, sans-serif" font-size="10" fill="#777">"definitely a highlight"</text>
+          <circle cx="196" cy="314" r="12" fill="url(#dotglow)"/>
+          <circle cx="196" cy="314" r="5.5" fill="#fff" stroke="#2347E0" stroke-width="2.5"/>
+          <text x="208" y="310" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1a1a1a">Galápagos</text>
+          <text x="208" y="322" font-family="Inter, sans-serif" font-size="10" fill="#2a4a80">"definitely a highlight"</text>
 
           <!-- French Polynesia -->
-          <circle cx="405" cy="336" r="5" fill="#3461FF" opacity="0.9"/>
-          <circle cx="405" cy="336" r="9" fill="#3461FF" opacity="0.12"/>
-          <text x="338" y="328" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">French Polynesia</text>
-          <text x="338" y="340" font-family="Inter, sans-serif" font-size="10" fill="#777">"amazing and very friendly"</text>
+          <circle cx="420" cy="340" r="12" fill="url(#dotglow)"/>
+          <circle cx="420" cy="340" r="5.5" fill="#fff" stroke="#2347E0" stroke-width="2.5"/>
+          <!-- label above, so it doesn't crowd route line -->
+          <text x="348" y="326" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1a1a1a">French Polynesia</text>
+          <text x="348" y="338" font-family="Inter, sans-serif" font-size="10" fill="#2a4a80">"amazing and very friendly"</text>
 
           <!-- New Zealand -->
-          <circle cx="628" cy="313" r="5" fill="#3461FF" opacity="0.9"/>
-          <circle cx="628" cy="313" r="9" fill="#3461FF" opacity="0.12"/>
-          <text x="560" y="307" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">New Zealand</text>
-          <text x="560" y="319" font-family="Inter, sans-serif" font-size="10" fill="#777">full-time NICU, 3 years</text>
+          <circle cx="626" cy="316" r="12" fill="url(#dotglow)"/>
+          <circle cx="626" cy="316" r="5.5" fill="#fff" stroke="#2347E0" stroke-width="2.5"/>
+          <text x="554" y="308" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1a1a1a">New Zealand</text>
+          <text x="554" y="320" font-family="Inter, sans-serif" font-size="10" fill="#2a4a80">full-time NICU, 3 years</text>
 
-          <!-- Sailboat icon near middle of route -->
-          <g transform="translate(298,345)" opacity="0.55">
-            <path d="M 0 12 L 10 12 L 5 0 Z" fill="#3461FF"/>
-            <rect x="4" y="12" width="2" height="8" fill="#3461FF"/>
-            <line x1="0" y1="20" x2="10" y2="20" stroke="#3461FF" stroke-width="1.5"/>
-          </g>
-
-          <!-- Legend -->
-          <rect x="12" y="340" width="145" height="30" rx="6" fill="white" opacity="0.82"/>
-          <line x1="22" y1="358" x2="50" y2="358" stroke="#3461FF" stroke-width="1.6" stroke-dasharray="5 4"/>
-          <text x="56" y="362" font-family="Inter, sans-serif" font-size="10" fill="#444">Sailing route</text>
+          <!-- Legend pill bottom-left -->
+          <rect x="14" y="366" width="162" height="24" rx="12" fill="white" opacity="0.75"/>
+          <line x1="26" y1="378" x2="52" y2="378" stroke="#2347E0" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="58" y="382" font-family="Inter, sans-serif" font-size="10.5" fill="#2347E0" font-weight="600">Josie's sailing route</text>
         </svg>
       </div>
     </div>
