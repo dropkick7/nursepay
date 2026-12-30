@@ -377,13 +377,84 @@
       <h2>Where are you now and what has been one of your favorite places to visit?</h2>
       <p>At the time of this interview, we are currently sailing back down Baja towards mainland Mexico. We left San Diego December 4th, a little later start this year. It's hard to say what place has been a favorite, so many places have their own magic. We definitely love Mexico, especially south of Puerto Vallarta, but also love Baja. We seek out places with water sport activities, whether it be surf, Spearfish, free diving, wing foiling, swimming etc. Sailing to the Galapagos was definitely a highlight. French Polynesia was amazing too and very friendly.</p>
 
-      <div class="locations-grid">
-        <div class="loc-pill"><span class="loc-flag">🇲🇽</span>Baja Peninsula</div>
-        <div class="loc-pill"><span class="loc-flag">🇲🇽</span>Puerto Vallarta area</div>
-        <div class="loc-pill"><span class="loc-flag">🇪🇨</span>Galápagos Islands</div>
-        <div class="loc-pill"><span class="loc-flag">🇵🇫</span>French Polynesia</div>
-        <div class="loc-pill"><span class="loc-flag">🇳🇿</span>New Zealand</div>
-        <div class="loc-pill"><span class="loc-flag">🇺🇸</span>San Francisco Bay Area</div>
+      <!-- Soft sailing route map -->
+      <div style="margin:1.25rem 0 0.25rem;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:0.6rem;">Places she's sailed</div>
+        <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map showing Josie's sailing route: San Francisco → Baja → Puerto Vallarta → Galápagos → French Polynesia → New Zealand" style="width:100%;max-width:700px;display:block;border-radius:12px;border:1px solid var(--border);">
+          <!-- Ocean background -->
+          <rect width="700" height="380" fill="#EEF2FF" rx="11"/>
+
+          <!-- Soft land masses (simplified, impressionistic) -->
+          <!-- North America west coast -->
+          <path d="M 60 10 L 80 30 L 90 55 L 95 80 L 100 110 L 105 135 L 108 160 L 112 185 L 110 210 L 105 235 L 95 255 L 80 270 L 65 280 L 50 300 L 35 330 L 20 360 L 10 380 L 0 380 L 0 0 Z" fill="#dce8d4" opacity="0.7"/>
+          <!-- Baja California peninsula -->
+          <path d="M 95 160 L 102 170 L 108 185 L 112 200 L 113 220 L 108 240 L 100 255 L 92 265 L 88 258 L 90 240 L 94 220 L 96 200 L 94 185 L 90 170 Z" fill="#c8dfc0" opacity="0.8"/>
+          <!-- Central America / Mexico coast -->
+          <path d="M 100 240 L 115 250 L 128 260 L 138 272 L 145 285 L 148 300 L 140 315 L 125 325 L 110 330 L 95 338 L 85 345 L 75 355 L 65 370 L 55 380 L 30 380 L 20 360 L 35 330 L 50 300 L 65 280 L 80 270 L 95 255 Z" fill="#c8dfc0" opacity="0.7"/>
+          <!-- South America (partial) -->
+          <path d="M 148 310 L 160 320 L 175 335 L 182 355 L 180 375 L 165 380 L 148 380 L 140 370 L 138 355 L 140 338 L 145 320 Z" fill="#c8dfc0" opacity="0.6"/>
+          <!-- Australia (soft blob) -->
+          <path d="M 548 215 L 570 210 L 592 212 L 610 220 L 622 235 L 628 252 L 625 270 L 615 285 L 598 295 L 578 300 L 558 298 L 540 288 L 528 272 L 524 254 L 528 236 Z" fill="#c8dfc0" opacity="0.65"/>
+          <!-- New Zealand (two blobs) -->
+          <path d="M 618 300 L 626 294 L 635 298 L 640 310 L 638 322 L 630 330 L 620 328 L 614 318 Z" fill="#c8dfc0" opacity="0.75"/>
+          <path d="M 625 335 L 633 330 L 642 335 L 648 348 L 646 362 L 636 370 L 625 368 L 618 358 L 616 345 Z" fill="#c8dfc0" opacity="0.75"/>
+          <!-- Hawaii (small dot) -->
+          <ellipse cx="310" cy="148" rx="8" ry="5" fill="#c8dfc0" opacity="0.5"/>
+
+          <!-- Dashed sailing route -->
+          <!-- SF → Baja → PV → Galápagos → French Polynesia → NZ -->
+          <path d="M 88 95  C 90 130, 100 155, 104 190  C 108 225, 106 245, 104 262  C 128 268, 148 275, 162 285  C 190 310, 215 330, 240 340  C 300 355, 370 350, 420 335  C 470 318, 510 305, 540 300  C 568 296, 596 300, 622 310" fill="none" stroke="#3461FF" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.6"/>
+
+          <!-- Location dots + labels -->
+
+          <!-- San Francisco Bay Area -->
+          <circle cx="88" cy="92" r="6" fill="#3461FF" opacity="0.9"/>
+          <circle cx="88" cy="92" r="10" fill="#3461FF" opacity="0.15"/>
+          <text x="98" y="88" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">San Francisco</text>
+          <text x="98" y="100" font-family="Inter, sans-serif" font-size="10" fill="#777">Bay Area · home base</text>
+
+          <!-- Baja -->
+          <circle cx="104" cy="205" r="5" fill="#3461FF" opacity="0.9"/>
+          <circle cx="104" cy="205" r="9" fill="#3461FF" opacity="0.12"/>
+          <text x="114" y="201" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">Baja</text>
+          <text x="114" y="213" font-family="Inter, sans-serif" font-size="10" fill="#777">winters in Mexico</text>
+
+          <!-- Puerto Vallarta -->
+          <circle cx="120" cy="262" r="5" fill="#3461FF" opacity="0.9"/>
+          <circle cx="120" cy="262" r="9" fill="#3461FF" opacity="0.12"/>
+          <text x="130" y="258" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">Puerto Vallarta</text>
+          <text x="130" y="270" font-family="Inter, sans-serif" font-size="10" fill="#777">direct flight to SFO</text>
+
+          <!-- Galápagos -->
+          <circle cx="193" cy="308" r="5" fill="#3461FF" opacity="0.9"/>
+          <circle cx="193" cy="308" r="9" fill="#3461FF" opacity="0.12"/>
+          <text x="203" y="304" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">Galápagos</text>
+          <text x="203" y="316" font-family="Inter, sans-serif" font-size="10" fill="#777">"definitely a highlight"</text>
+
+          <!-- French Polynesia -->
+          <circle cx="405" cy="336" r="5" fill="#3461FF" opacity="0.9"/>
+          <circle cx="405" cy="336" r="9" fill="#3461FF" opacity="0.12"/>
+          <text x="338" y="328" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">French Polynesia</text>
+          <text x="338" y="340" font-family="Inter, sans-serif" font-size="10" fill="#777">"amazing and very friendly"</text>
+
+          <!-- New Zealand -->
+          <circle cx="628" cy="313" r="5" fill="#3461FF" opacity="0.9"/>
+          <circle cx="628" cy="313" r="9" fill="#3461FF" opacity="0.12"/>
+          <text x="560" y="307" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">New Zealand</text>
+          <text x="560" y="319" font-family="Inter, sans-serif" font-size="10" fill="#777">full-time NICU, 3 years</text>
+
+          <!-- Sailboat icon near middle of route -->
+          <g transform="translate(298,345)" opacity="0.55">
+            <path d="M 0 12 L 10 12 L 5 0 Z" fill="#3461FF"/>
+            <rect x="4" y="12" width="2" height="8" fill="#3461FF"/>
+            <line x1="0" y1="20" x2="10" y2="20" stroke="#3461FF" stroke-width="1.5"/>
+          </g>
+
+          <!-- Legend -->
+          <rect x="12" y="340" width="145" height="30" rx="6" fill="white" opacity="0.82"/>
+          <line x1="22" y1="358" x2="50" y2="358" stroke="#3461FF" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <text x="56" y="362" font-family="Inter, sans-serif" font-size="10" fill="#444">Sailing route</text>
+        </svg>
       </div>
     </div>
 
